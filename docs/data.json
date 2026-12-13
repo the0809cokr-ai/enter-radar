@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-13T17:35:00+09:00",
-  "version": 1,
+  "updated_at": "2026-12-13T18:30:00+09:00",
+  "version": 2,
   "items": [
     {
       "id": "poe2",
@@ -28,6 +28,31 @@
       "blogUrl": "https://gamebebe.tistory.com/24"
     },
     {
+      "id": "silver_palace",
+      "cat": "game",
+      "catLabel": "🎮 게임",
+      "era": "new",
+      "rating": "4.6",
+      "tier": "👍 기대작 추천",
+      "badges": [
+        { "text": "D-1 내일 출시", "cls": "hot" },
+        { "text": "쿠폰 코드", "cls": "free" }
+      ],
+      "title": "실버 팰리스",
+      "hook": "내일(12/14) 낮 12시 정식 오픈! 런칭 쿠폰 SILVERPALACE1214 미리 챙기기",
+      "place": "PC · 모바일 · PS5",
+      "scheduleTag": "12/14 12:00 오픈",
+      "meta1Label": "오픈 일시",
+      "meta1Val": "2026-12-14 12:00 KST",
+      "meta2Label": "필수 쿠폰",
+      "meta2Val": "SILVERPALACE1214",
+      "meta3Label": "장르/픽업",
+      "meta3Val": "탐정 액션 · 5성 신데렐라",
+      "story": "안개 자욱한 빅토리아풍 도시 실버니아에서 벌어지는 연쇄 미스터리. 말 타듯 질주하며 도시 뒷골목의 거대 음모를 파헤치는 탐정이 되어 보세요.",
+      "desc": "사전예약 3,500만을 돌파한 대형 서브컬처 RPG예요. 내일 낮 12시 오픈 직후 서버가 몰릴 수 있으니 미리 사전 다운로드를 받아두고, 웹 사전 뽑기 보상 수령(12/29 마감)과 런칭 쿠폰을 놓치지 마세요.",
+      "blogUrl": "https://gamebebe.tistory.com/"
+    },
+    {
       "id": "aot_movie",
       "cat": "movie",
       "catLabel": "🍿 영화",
@@ -53,6 +78,31 @@
       "blogUrl": "https://gamebebe.tistory.com/25"
     },
     {
+      "id": "squid_game_s3",
+      "cat": "drama",
+      "catLabel": "📺 드라마",
+      "era": "new",
+      "rating": "4.5",
+      "tier": "👍 주말 추천",
+      "badges": [
+        { "text": "OTT 화제작", "cls": "hot" }
+      ],
+      "title": "요즘 뜨는 OTT 인기 드라마 모아보기",
+      "hook": "넷플릭스·디즈니+·티빙 이번 주 차트 1위작과 몰아보기 좋은 회차 정보",
+      "place": "넷플릭스 · 티빙 · 디즈니+",
+      "scheduleTag": "8~12부작 · 전편 공개/금토",
+      "meta1Label": "편성/회차",
+      "meta1Val": "8~12부작 · OTT 전편 공개 위주",
+      "meta2Label": "주요 배우",
+      "meta2Val": "이정재 · 주지훈 · 박보검 등",
+      "meta3Label": "트렌드",
+      "meta3Val": "연말 주말 몰아보기 1순위",
+      "story": "456억을 건 목숨 게임의 끝판왕부터 어두운 골목 끝 수상한 조명가게의 비밀까지. 한 편만 틀어도 다음 화 버튼에서 손이 안 떨어지는 화제작만 모았어요.",
+      "desc": "연말을 맞아 주말 동안 끊김 없이 몰아보기 좋은 최신 OTT 시리즈들이 화제예요. 장르별로 스릴러, 로맨스, 사극 1위 작품을 골라 찜해 두면 퇴근 후나 휴일에 무엇을 볼지 고민할 시간이 줄어듭니다.",
+      "blogUrl": "https://gamebebe.tistory.com/",
+      "svg": "ott_hot"
+    },
+    {
       "id": "goblin_drama",
       "cat": "drama",
       "catLabel": "📺 드라마",
@@ -74,7 +124,133 @@
       "meta3Val": "티빙 · 넷플릭스 스트리밍",
       "story": "불멸의 삶을 끝내려면 인간 신부가 필요한 939살 도깨비. 가슴에 꽂힌 검을 뽑을 수 있는 유일한 소녀를 만나면서, 저승사자까지 얽힌 기묘하고 애틋한 동거가 시작됩니다.",
       "desc": "날이 추워지고 눈이 오기 시작하면 무조건 1화부터 다시 틀게 되는 겨울 인생 드라마예요. 김은숙 작가 특유의 티키타카와 에일리·크러쉬 OST가 지금 봐도 촌스럽지 않고 완벽합니다.",
+      "blogUrl": "https://gamebebe.tistory.com/",
+      "svg": "goblin"
+    },
+    {
+      "id": "signal_drama",
+      "cat": "drama",
+      "catLabel": "📺 드라마",
+      "era": "classic",
+      "rating": "5.0",
+      "tier": "👑 역대급 강추",
+      "badges": [
+        { "text": "🏛️ 추억의 레전드", "cls": "classic" }
+      ],
+      "title": "시그널 (2016) — 한국 수사물 끝판왕",
+      "hook": "무전기 하나로 이어진 과거와 현재, 매 회 영화 같은 몰입감",
+      "place": "티빙(TVING) · 넷플릭스",
+      "scheduleTag": "16부작 · 금토드라마(완결)",
+      "meta1Label": "편성/회차",
+      "meta1Val": "tvN 금토드라마 · 총 16부작 (완결)",
+      "meta2Label": "출연 배우",
+      "meta2Val": "이제훈 · 김혜수 · 조진웅",
+      "meta3Label": "주의점",
+      "meta3Val": "1화 틀면 새벽까지 못 잠",
+      "story": "어느 날 밤 11시 23분, 폐기 직전의 낡은 무전기에서 걸려온 목소리! 1989년의 형사와 현재의 프로파일러가 힘을 합쳐 미제 사건의 진범을 쫓기 시작하는데….",
+      "desc": "\"과거는 바뀔 수 있습니다.\" 실제 미제 사건들을 모티브로 한 치밀한 각본과 배우들의 명연기 덕분에 시간이 지나도 한국 드라마 명작 TOP 3에 빠지지 않는 작품이에요.",
+      "blogUrl": "https://gamebebe.tistory.com/",
+      "svg": "signal"
+    },
+    {
+      "id": "chiikawa_popup",
+      "cat": "anime",
+      "catLabel": "🎬 애니",
+      "era": "new",
+      "rating": "4.7",
+      "tier": "🔥 대세 추천",
+      "badges": [
+        { "text": "오픈런/예약", "cls": "hot" },
+        { "text": "2차 12/17", "cls": "free" }
+      ],
+      "title": "치이카와 클리닉 팝업 & 해피밀 2차",
+      "hook": "더현대 서울 팝업 예약부터 12월 17일 맥도날드 해피밀 2차 일정까지",
+      "place": "더현대 서울 · 전국 맥도날드",
+      "scheduleTag": "팝업 ~1/10 · 해피밀 2차 12/17",
+      "meta1Label": "원작/캐릭터",
+      "meta1Val": "나가노 · 치이카와·하치와레",
+      "meta2Label": "팝업 기간",
+      "meta2Val": "12/11 ~ 1/10 (예약제)",
+      "meta3Label": "해피밀 2차",
+      "meta3Val": "12/17(목) 오픈런 주의",
+      "story": "작고 하찮지만 열심히 풀 뽑고 알바하며 살아가는 쪼꼬미들의 힐링 일상! 현실 고단한 직장인·어른들까지 눈물 흘리며 입덕하게 만드는 치명적 귀여움.",
+      "desc": "치이카와 인기가 엄청나서 지난 맥도날드 해피밀 1차도 첫날 오전 중에 대부분 매진됐어요. 2차(12/17)를 노리신다면 아침 일찍 매장 재고를 확인하고 가셔야 성공 확률이 높습니다.",
+      "blogUrl": "https://gamebebe.tistory.com/17",
+      "svg": "chiikawa"
+    },
+    {
+      "id": "demon_slayer_2026",
+      "cat": "anime",
+      "catLabel": "🎬 애니",
+      "era": "new",
+      "rating": "4.8",
+      "tier": "🔥 기대작 강추",
+      "badges": [
+        { "text": "🔥 12/20 속보", "cls": "hot" }
+      ],
+      "title": "귀멸의 칼날: 무한성편 2부",
+      "hook": "12월 20일 점프페스타 생중계에서 개봉일 공개 유력! 3부작 타임라인 정리",
+      "place": "유튜브 생중계 · 극장판",
+      "scheduleTag": "12/20 점프페스타 발표",
+      "meta1Label": "제작/성우",
+      "meta1Val": "유포테이블 · 하나에 나츠키",
+      "meta2Label": "발표 예정",
+      "meta2Val": "2026-12-20 점프페스타",
+      "meta3Label": "유력 개봉",
+      "meta3Val": "2027년 개봉 전망",
+      "story": "무한성으로 떨어진 귀살대와 상현 혈귀들의 피할 수 없는 최후의 결전! 1부의 충격을 이어받아, 가장 화려하고 눈물 나는 클라이맥스가 이제 막을 올립니다.",
+      "desc": "전 세계 극장가를 휩쓴 무한성편 3부작의 두 번째 이야기예요. 오는 12월 20일 점프페스타 스테이지에서 공식 티저와 개봉 일정이 발표될 가능성이 높아 팬들의 관심이 쏠려 있습니다.",
       "blogUrl": "https://gamebebe.tistory.com/"
+    },
+    {
+      "id": "interstellar_movie",
+      "cat": "movie",
+      "catLabel": "🍿 영화",
+      "era": "classic",
+      "rating": "5.0",
+      "tier": "👑 인생영화 강추",
+      "badges": [
+        { "text": "🏛️ 인생 명작", "cls": "classic" }
+      ],
+      "title": "인터스텔라 (Interstellar, 2014)",
+      "hook": "우주 SF의 정점! IMAX 재개봉 때마다 매진되는 크리스토퍼 놀란 명작",
+      "place": "넷플릭스 · 쿠팡플레이",
+      "scheduleTag": "169분 · IMAX 재개봉",
+      "meta1Label": "주연 배우",
+      "meta1Val": "매튜 맥커너히 · 앤 해서웨이",
+      "meta2Label": "감독/음악",
+      "meta2Val": "크리스토퍼 놀란 · 한스 짐머",
+      "meta3Label": "러닝/쿠키",
+      "meta3Val": "169분 · 쿠키 없음",
+      "story": "식량난으로 멸망해 가는 지구. 딸을 살리기 위해 우주로 떠난 아빠는 '1시간이 지구의 7년'이 되는 행성에 발을 딛고, 시공간을 넘어 돌아올 방법을 찾는데….",
+      "desc": "한스 짐머의 웅장한 파이프 오르간 음악과 블랙홀·상대성 이론을 눈앞에 펼쳐낸 명작이에요. 개봉한 지 10년이 넘었지만 매년 겨울 다시 꺼내 보고 싶은 영화 1순위로 꼽힙니다.",
+      "blogUrl": "https://gamebebe.tistory.com/",
+      "svg": "interstellar"
+    },
+    {
+      "id": "palworld_free",
+      "cat": "game",
+      "catLabel": "🎮 게임",
+      "era": "new",
+      "rating": "4.4",
+      "tier": "👍 무료 찍먹",
+      "badges": [
+        { "text": "무료 주말", "cls": "free" }
+      ],
+      "title": "팰월드 (Palworld) 스팀 무료 주말",
+      "hook": "12월 15일 새벽 3시까지 무료 플레이 + 30% 할인! 구매 전 찍먹 기회",
+      "place": "Steam (PC)",
+      "scheduleTag": "무료 ~12/15 03:00",
+      "meta1Label": "개발사",
+      "meta1Val": "포켓페어 (Pocketpair)",
+      "meta2Label": "무료 기한",
+      "meta2Val": "~12월 15일(화) 03:00",
+      "meta3Label": "할인가",
+      "meta3Val": "30% 세일 진행 중",
+      "story": "귀여운 팰들을 포획해 함께 싸우고, 농사짓고, 공장까지 돌리는(?) 기상천외한 생존 게임! 친구들과 서버 파서 놀다 보면 하루가 순삭됩니다.",
+      "desc": "살지 말지 고민만 하셨다면 이번 주말이 딱이에요. 화요일 새벽 3시까지는 돈 안 내고 풀 버전을 해볼 수 있어서, 내 취향에 맞는지 테스트해 보고 할인 가격에 구매할지 결정할 수 있어요.",
+      "blogUrl": "https://gamebebe.tistory.com/",
+      "svg": "palworld"
     }
   ]
 }

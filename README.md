@@ -34,9 +34,13 @@ docs/data.json            앱이 읽는 목록 데이터(JSON)
 
 ## 목록 데이터
 
-`docs/data.json` 은 앱이 보여 줄 작품 목록의 원본 데이터입니다. 지금 빌드된 앱은 화면
-에셋(`app/src/main/assets/index.html`)에 목록을 함께 담아 오프라인에서도 뜨고, 이 JSON
-을 앱이 직접 받아 오는 연동은 다음 단계로 남겨 두었습니다. raw 주소는 아래와 같습니다.
+`docs/data.json` 은 앱이 보여 줄 작품 목록의 원본 데이터입니다. 앱은 켜질 때마다 이 파일을
+새로 받아(`?t=현재시각` 으로 캐시 회피) 목록을 갱신하고, 화면에 담긴 이미지·포스터는 id 가
+같은 항목에 그대로 붙입니다. 새 항목이 생겨도 기본 커버로 바로 뜹니다. 네트워크가 없으면
+화면 에셋(`app/src/main/assets/index.html`)에 함께 담긴 목록으로 그대로 동작합니다.
+
+상세 화면 아래 버튼 `게임베베에서 자세히 보기 →` 는 항목의 `blogUrl`(없으면 게임베베 홈)을
+외부 브라우저로 엽니다. 그래서 JSON 의 `blogUrl` 만 바꿔 푸시하면 앱은 새 글을 가리킵니다.
 
 ```
 https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/docs/data.json
