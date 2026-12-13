@@ -13,3 +13,6 @@ captures/
 .idea/
 *.iml
 .DS_Store
+
+# 아이콘 미리보기
+icon-preview-512.png

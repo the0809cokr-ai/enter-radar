@@ -37,7 +37,8 @@ class MainActivity : AppCompatActivity() {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                     return true
                 }
-                return false
+                // 웹 주소가 아니면(prompt: 등) 오류 화면을 띄우지 않고 그대로 둔다
+                return !(url.startsWith("http://") || url.startsWith("https://"))
             }
         }
 
