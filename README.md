@@ -55,3 +55,15 @@ https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/docs/data.json
 
 이 앱은 로그인도, 개인정보 수집도 하지 않습니다. 화면에서 고른 작품·찜 목록은 기기
 안에만 저장되고 서버로 보내지 않습니다.
+
+플레이스토어·AdMob 심사에 제출하는 개인정보처리방침은 아래 주소에서 볼 수 있습니다
+(GitHub Pages, `docs/` 폴더, `main` 브랜치).
+
+```
+https://the0809cokr-ai.github.io/enter-radar/privacy.html
+```
+
+## 문서 페이지
+
+`docs/index.html` 은 GitHub Pages 첫 화면이고, `docs/privacy.html` 은 개인정보처리방침입니다.
+`docs/data.json` 은 앱이 읽는 목록 데이터라 함께 같은 폴더에 있습니다.
