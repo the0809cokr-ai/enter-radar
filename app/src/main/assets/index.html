@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>엔터레이더 — 게임·드라마·애니·영화</title>
+<title>오늘뭐봐 — 게임·드라마·애니·영화</title>
 <style>
   :root {
     --bg: #F6F5F0;
@@ -189,6 +189,152 @@
     background: var(--gold-soft);
     color: var(--gold);
   }
+
+  /* 오늘의 픽 · 마감 임박 */
+  .pick-section {
+    max-width: 1040px;
+    margin: 12px auto 0;
+    padding: 0 16px;
+  }
+  .pick-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pick-title {
+    font-family: 'Do Hyeon', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin: 0;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .pick-sub {
+    font-family: 'Pretendard', sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 3px 7px;
+    letter-spacing: 0;
+  }
+  .pick-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+  }
+  .pick-row::-webkit-scrollbar { display: none; }
+  .pick {
+    position: relative;
+    flex: 0 0 74%;
+    max-width: 268px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-decoration: none;
+    color: #F6EFDF;
+    background: #00051C;
+    border: 1px solid rgba(231, 185, 82, 0.34);
+    border-radius: 16px;
+    padding: 13px 14px 12px;
+    overflow: hidden;
+  }
+  .pick::after {
+    content: "";
+    position: absolute;
+    top: -46px;
+    right: -34px;
+    width: 128px;
+    height: 128px;
+    background: radial-gradient(circle, rgba(231, 185, 82, 0.3), transparent 68%);
+    pointer-events: none;
+  }
+  .pick:active { transform: scale(0.985); }
+  .pick-badge {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #C08A2E;
+    color: #fff;
+    position: relative;
+    z-index: 1;
+  }
+  .pick-badge.hot { background: #E11D48; }
+  .pick-badge.soon { background: #0F766E; }
+  .pick-badge.gold { background: #C08A2E; }
+  .pick-name {
+    font-family: 'Do Hyeon', sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.25;
+    position: relative;
+    z-index: 1;
+  }
+  .pick-line {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #B6B0A2;
+    position: relative;
+    z-index: 1;
+  }
+  .pick-cta {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #E7B952;
+    position: relative;
+    z-index: 1;
+  }
+  @media (min-width: 680px) {
+    .pick-row { overflow: visible; }
+    .pick { flex: 1 1 0; max-width: none; }
+  }
+
+  /* Footer */
+  .foot {
+    max-width: 1040px;
+    margin: 26px auto 0;
+    padding: 0 16px;
+  }
+  .foot-inner {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 12.5px;
+    color: var(--text-sub);
+  }
+  .foot-brand {
+    font-family: 'Do Hyeon', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+  }
+  .foot-link {
+    margin-left: auto;
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+  .foot-link:active { background: var(--surface-2); }
 
   /* Main Grid */
   .main {
@@ -511,8 +657,8 @@
 <header class="header">
   <div class="header-top">
     <div class="brand">
-      <h1 class="brand-title">엔터레이더<span class="brand-dot"></span></h1>
-      <span class="brand-date">2026.12.13 LIVE</span>
+      <h1 class="brand-title">오늘뭐봐<span class="brand-dot"></span></h1>
+      <span class="brand-date">2026.12.14 LIVE</span>
     </div>
     <button class="fav-toggle" id="favFilterBtn" type="button">
       <span>🤍</span> <span id="favCountText">찜 0</span>
@@ -534,6 +680,14 @@
     </div>
   </div>
 </header>
+
+<section class="pick-section" id="pickSection" aria-label="오늘의 픽">
+  <div class="pick-head">
+    <h2 class="pick-title">🔥 오늘의 픽<span class="pick-sub">마감 임박</span></h2>
+    <span class="brand-date" id="pickDate">12.14 MON</span>
+  </div>
+  <div class="pick-row" id="pickRow"></div>
+</section>
 
 <div class="sub-filters" id="subFilters">
   <button class="pill active" data-era="all">전체 보기</button>
@@ -566,6 +720,14 @@
   </div>
 </div>
 
+<footer class="foot">
+  <div class="foot-inner">
+    <span class="foot-brand">오늘뭐봐</span>
+    <span>게임·드라마·애니·영화 큐레이션 by 게임베베</span>
+    <a class="foot-link" href="https://the0809cokr-ai.github.io/enter-radar/privacy.html">개인정보처리방침</a>
+  </div>
+</footer>
+
 <div class="ad-bar">
   <span class="ad-tag">AD</span>
   <span>실제 플레이스토어 출시 시 여기에 AdMob 배너 광고가 들어가 수익이 발생해요</span>
@@ -578,10 +740,12 @@ const POSTER_SVG = {
   signal: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090D16"/><stop offset="100%" stop-color="#1E293B"/></linearGradient></defs><rect width="800" height="450" fill="url(#g3)"/><circle cx="400" cy="225" r="160" fill="none" stroke="#F59E0B" stroke-opacity="0.22" stroke-width="3"/><circle cx="400" cy="225" r="110" fill="none" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="3"/><circle cx="400" cy="225" r="60" fill="none" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="4"/><rect x="372" y="155" width="56" height="125" rx="10" fill="#F59E0B" opacity="0.9"/><rect x="394" y="105" width="12" height="55" rx="4" fill="#F59E0B"/><text x="58" y="88" fill="#FBBF24" font-size="32" font-weight="800" font-family="monospace">11:23 PM · SIGNAL</text></svg>`,
   chiikawa: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF1F2"/><stop offset="50%" stop-color="#FFE4E6"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient></defs><rect width="800" height="450" fill="url(#g4)"/><circle cx="170" cy="110" r="85" fill="#FDA4AF" opacity="0.45"/><circle cx="640" cy="340" r="110" fill="#FDE047" opacity="0.4"/><circle cx="400" cy="220" r="105" fill="#fff" stroke="#FB7185" stroke-width="8"/><circle cx="325" cy="135" r="32" fill="#fff" stroke="#FB7185" stroke-width="8"/><circle cx="475" cy="135" r="32" fill="#fff" stroke="#FB7185" stroke-width="8"/><circle cx="368" cy="212" r="9" fill="#3F3F46"/><circle cx="432" cy="212" r="9" fill="#3F3F46"/><ellipse cx="350" cy="235" rx="14" ry="8" fill="#FDA4AF"/><ellipse cx="450" cy="235" rx="14" ry="8" fill="#FDA4AF"/><text x="275" y="385" fill="#E11D48" font-size="30" font-weight="900" font-family="sans-serif">POP-UP &amp; HAPPY MEAL</text></svg>`,
   interstellar: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#030712"/><ellipse cx="400" cy="225" rx="280" ry="38" fill="none" stroke="#F59E0B" stroke-width="14" opacity="0.85"/><ellipse cx="400" cy="225" rx="220" ry="26" fill="none" stroke="#FDE68A" stroke-width="6" opacity="0.9"/><circle cx="400" cy="225" r="92" fill="#000" stroke="#FBBF24" stroke-width="5"/><circle cx="130" cy="90" r="2.5" fill="#fff"/><circle cx="670" cy="120" r="2" fill="#fff"/><circle cx="210" cy="360" r="2" fill="#fff"/><circle cx="630" cy="350" r="3" fill="#fff"/><text x="48" y="72" fill="#FDE68A" font-size="26" font-weight="700" font-family="sans-serif">SPACE SCI-FI MASTERPIECE</text></svg>`,
-  palworld: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064E3B"/><stop offset="60%" stop-color="#047857"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs><rect width="800" height="450" fill="url(#g6)"/><circle cx="560" cy="220" r="120" fill="#34D399" opacity="0.25"/><path d="M0 320 L180 210 L350 310 L540 170 L800 320 L800 450 L0 450 Z" fill="#065F46"/><rect x="65" y="150" width="210" height="58" rx="12" fill="#10B981"/><text x="92" y="188" fill="#fff" font-size="28" font-weight="900" font-family="sans-serif">FREE WEEKEND</text><text x="68" y="255" fill="#D1FAE5" font-size="44" font-weight="900" font-family="sans-serif">STEAM -30%</text></svg>`
+  palworld: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064E3B"/><stop offset="60%" stop-color="#047857"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs><rect width="800" height="450" fill="url(#g6)"/><circle cx="560" cy="220" r="120" fill="#34D399" opacity="0.25"/><path d="M0 320 L180 210 L350 310 L540 170 L800 320 L800 450 L0 450 Z" fill="#065F46"/><rect x="65" y="150" width="210" height="58" rx="12" fill="#10B981"/><text x="92" y="188" fill="#fff" font-size="28" font-weight="900" font-family="sans-serif">FREE WEEKEND</text><text x="68" y="255" fill="#D1FAE5" font-size="44" font-weight="900" font-family="sans-serif">STEAM -30%</text></svg>`,
+  cinema: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B0A1F"/><stop offset="55%" stop-color="#2A1730"/><stop offset="100%" stop-color="#4A1D1D"/></linearGradient></defs><rect width="800" height="450" fill="url(#g7)"/><circle cx="690" cy="80" r="130" fill="#F59E0B" opacity="0.14"/><circle cx="110" cy="380" r="120" fill="#E11D48" opacity="0.16"/><g transform="rotate(-8 400 225)"><rect x="230" y="130" width="360" height="190" rx="16" fill="#F6EFDF"/><rect x="252" y="152" width="316" height="146" rx="8" fill="none" stroke="#0B0A1F" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="10 8"/><circle cx="230" cy="225" r="22" fill="url(#g7)"/><circle cx="590" cy="225" r="22" fill="url(#g7)"/><text x="284" y="230" fill="#0B0A1F" font-size="40" font-weight="900" font-family="sans-serif">CGV 특전</text><text x="284" y="266" fill="#6B4A2E" font-size="19" font-weight="700" font-family="sans-serif">TICKET PERK 5 STEPS</text></g><text x="48" y="72" fill="#F6EFDF" font-size="26" font-weight="800" font-family="sans-serif">MOVIE PERK GUIDE</text></svg>`,
+  headset: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0F172A"/><stop offset="60%" stop-color="#1E293B"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs><rect width="800" height="450" fill="url(#g8)"/><path d="M300 250 A 100 100 0 0 1 500 250" fill="none" stroke="#E7B952" stroke-width="16" stroke-linecap="round"/><rect x="272" y="238" width="56" height="96" rx="22" fill="#E7B952"/><rect x="472" y="238" width="56" height="96" rx="22" fill="#E7B952"/><circle cx="300" cy="286" r="9" fill="#0F172A"/><circle cx="500" cy="286" r="9" fill="#0F172A"/><text x="300" y="392" fill="#F8FAFC" font-size="27" font-weight="800" font-family="sans-serif">WIRELESS HEADSET</text><text x="300" y="424" fill="#E7B952" font-size="21" font-weight="700" font-family="sans-serif">FROM 69,000 KRW</text></svg>`
 };
 
-const DEFAULT_COVER = `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312E81"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#DB2777"/></linearGradient></defs><rect width="800" height="450" fill="url(#gd)"/><circle cx="650" cy="110" r="150" fill="#F472B6" opacity="0.22"/><circle cx="170" cy="360" r="120" fill="#38BDF8" opacity="0.18"/><rect x="70" y="120" width="250" height="165" rx="18" fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="4"/><polygon points="180,175 180,235 230,205" fill="#fff" opacity="0.9"/><text x="360" y="205" fill="#fff" font-size="44" font-weight="900" font-family="sans-serif">ENTER RADAR</text><text x="362" y="245" fill="#FBCFE8" font-size="21" font-weight="600" font-family="sans-serif">GAME · DRAMA · ANIME · MOVIE</text></svg>`;
+const DEFAULT_COVER = `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#312E81"/><stop offset="55%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#DB2777"/></linearGradient></defs><rect width="800" height="450" fill="url(#gd)"/><circle cx="650" cy="110" r="150" fill="#F472B6" opacity="0.22"/><circle cx="170" cy="360" r="120" fill="#38BDF8" opacity="0.18"/><rect x="70" y="120" width="250" height="165" rx="18" fill="none" stroke="#fff" stroke-opacity="0.28" stroke-width="4"/><polygon points="180,175 180,235 230,205" fill="#fff" opacity="0.9"/><text x="360" y="205" fill="#fff" font-size="42" font-weight="900" font-family="sans-serif">오늘뭐봐</text><text x="362" y="245" fill="#FBCFE8" font-size="20" font-weight="600" font-family="sans-serif">GAME · DRAMA · ANIME · MOVIE</text></svg>`;
 
 let ITEMS = [
   {
@@ -608,17 +772,18 @@ let ITEMS = [
     catLabel: "🎮 게임",
     era: "new",
     img: "assets/silver.png",
-    rating: "4.6", tier: "👍 기대작 추천",
-    badges: [{ text: "D-1 내일 출시", cls: "badge-hot" }, { text: "쿠폰 코드", cls: "badge-free" }],
-    title: "실버 팰리스",
-    hook: "내일(12/14) 낮 12시 정식 오픈! 런칭 쿠폰 SILVERPALACE1214 미리 챙기기",
+    rating: "4.7", tier: "🔥 오늘 오픈",
+    badges: [{ text: "오늘 12:00 오픈", cls: "badge-hot" }, { text: "쿠폰 ~12/22", cls: "badge-free" }],
+    title: "실버 팰리스 — 오늘 낮 12시 오픈",
+    hook: "사전예약 3,500만 보상은 우편함에, 신데렐라는 100회면 확정",
     place: "PC · 모바일 · PS5",
+    scheduleTag: "오늘 12:00 오픈 (KST)",
     meta1Label: "오픈 일시", meta1Val: "2026-12-14 12:00 KST",
-    meta2Label: "필수 쿠폰", meta2Val: "SILVERPALACE1214",
-    meta3Label: "장르/픽업", meta3Val: "탐정 액션 · 5성 신데렐라",
+    meta2Label: "필수 쿠폰", meta2Val: "SILVERPALACE1214 (~12/22)",
+    meta3Label: "웹 이벤트", meta3Val: "12/29 11:00까지 수령",
     story: "안개 자욱한 빅토리아풍 도시 실버니아에서 벌어지는 연쇄 미스터리. 말 타듯 질주하며 도시 뒷골목의 거대 음모를 파헤치는 탐정이 되어 보세요.",
-    desc: "사전예약 3,500만을 돌파한 대형 서브컬처 RPG예요. 내일 낮 12시 오픈 직후 서버가 몰릴 수 있으니 미리 사전 다운로드를 받아두고, 웹 사전 뽑기 보상 수령(12/29 마감)과 런칭 쿠폰을 놓치지 마세요.",
-    blogUrl: "https://gamebebe.tistory.com/"
+    desc: "PC·PS5·iOS·안드로이드가 오늘 낮 12시에 한꺼번에 열려요. 사전 다운로드를 미리 받아 두고, 12시에 들어가면 우편함부터 열어 사전예약 보상(온스 8만·만물 연구 10·재연의 탄환 20·4성 코델리아)을 챙기세요. 첫 한정 5성 신데렐라는 0.4%·종합 1.4%이고 최대 100회면 확정, 공연 기간은 내년 1월 4일까지예요.",
+    blogUrl: "https://gamebebe.tistory.com/27"
   },
   {
     id: "aot_movie",
@@ -626,16 +791,16 @@ let ITEMS = [
     catLabel: "🍿 영화",
     era: "new",
     img: "assets/aot.png",
-    rating: "4.9", tier: "👑 4DX 강추",
-    badges: [{ text: "오늘 마감", cls: "badge-hot" }, { text: "CGV 단독", cls: "badge-cat" }],
-    title: "진격의 거인: 자유의 날개 (4DX)",
-    hook: "오늘(12/13)이 4DX 마지막 날! 캐릭터 스탠드 특전은 15일까지 28곳 한정",
+    rating: "4.9", tier: "👑 극장 강추",
+    badges: [{ text: "스탠드 ~12/15", cls: "badge-hot" }, { text: "CGV 단독", cls: "badge-cat" }],
+    title: "진격의 거인: 자유의 날개",
+    hook: "4DX는 12/13 종료, 캐릭터 스탠드 특전은 15일까지 전국 28곳",
     place: "CGV 단독 상영",
     meta1Label: "성우/감독", meta1Val: "카지 유우키 · 아라키 테츠로",
-    meta2Label: "4DX 마감", meta2Val: "12월 13일(일) 오늘 끝",
+    meta2Label: "4DX 상영", meta2Val: "12/13(일) 종료",
     meta3Label: "스탠드 특전", meta3Val: "12/12~15 (전국 28곳)",
     story: "벽 밖에서 맞닥뜨린 거인들의 진짜 실체와 '여성형 거인'의 습격. 절망 속에서 인류의 반격을 외치며 거대한 숲으로 날아오르는 조사병단의 처절한 사투!",
-    desc: "2015년 개봉 후 11년 만에 돌아온 극장판이에요. 특히 이번 4DX는 입체기동 장치 액션 효과를 업그레이드했는데 오늘을 끝으로 상영이 종료돼요. 관람 후 매표소 티켓 인증으로 특전을 받을 수 있어요.",
+    desc: "4DX 상영은 12/13로 끝났고, 지금 노릴 건 전국 28곳에서 주는 캐릭터 스탠드(12/15까지)예요. 관람 당일 티켓의 종료 시각이 지난 뒤 매표소에서 받고, 용산·영등포·왕십리 등 6곳은 CGV 앱 온라인 신청에 붙은 사람만 받을 수 있어요.",
     blogUrl: "https://gamebebe.tistory.com/25"
   },
   {
@@ -766,6 +931,44 @@ let ITEMS = [
     story: "귀여운 팰들을 포획해 함께 싸우고, 농사짓고, 공장까지 돌리는(?) 기상천외한 생존 게임! 친구들과 서버 파서 놀다 보면 하루가 순삭됩니다.",
     desc: "살지 말지 고민만 하셨다면 이번 주말이 딱이에요. 화요일 새벽 3시까지는 돈 안 내고 풀 버전을 해볼 수 있어서, 내 취향에 맞는지 테스트해 보고 할인 가격에 구매할지 결정할 수 있어요.",
     blogUrl: "https://gamebebe.tistory.com/"
+  },
+  {
+    id: "cgv_perk",
+    cat: "movie",
+    catLabel: "🍿 영화",
+    era: "new",
+    svg: "cinema",
+    rating: "4.8", tier: "🎟️ 꿀팁 강추",
+    badges: [{ text: "관람 당일만", cls: "badge-hot" }, { text: "6곳 온라인", cls: "badge-free" }],
+    title: "CGV 특전 받는법 — 재고 확인부터 5단계",
+    hook: "영화 끝난 뒤 매표소에서! 용산·왕십리 등 6곳은 앱 온라인 신청만",
+    place: "CGV 전국 (6곳 온라인)",
+    scheduleTag: "관람 당일 · 종료 시각 이후",
+    meta1Label: "지급 기준", meta1Val: "티켓 종료 시각 이후 · 당일만",
+    meta2Label: "수량", meta2Val: "1좌석 1개 · 1회차 최대 8개",
+    meta3Label: "재고 확인", meta3Val: "CGV앱 → 경품현황",
+    story: "영화가 끝나고 매표소로 향하는 그 5분이 특전을 가릅니다. 극장별 재고는 앱에서 미리 보고, 온라인 신청 지점은 관람 전에 목표를 정해 두세요.",
+    desc: "CGV 특전은 관람 당일, 티켓에 찍힌 상영 종료 시각이 지난 뒤 매표소에서 받아요. 다음 날부터는 안 되고, 4DX·SCREENX 전용 포스터처럼 상영관 조건이 붙는 특전도 있어요. 용산아이파크몰·영등포타임스퀘어·왕십리·울산삼산·천안터미널·대구 6곳은 현장 수령이 아니라 앱 온라인 선착순 신청에 붙어야 받을 수 있어요.",
+    blogUrl: "https://gamebebe.tistory.com/26"
+  },
+  {
+    id: "gear_headset",
+    cat: "game",
+    catLabel: "🎮 게임",
+    era: "new",
+    svg: "headset",
+    rating: "4.4", tier: "🎧 가성비 추천",
+    badges: [{ text: "6.9만 원부터", cls: "badge-free" }, { text: "배터리 120시간", cls: "badge-cat" }],
+    title: "무선 게이밍 헤드셋 추천 3종",
+    hook: "6만 9천 원부터, 배터리 120시간까지 — 밤새 파밍하는 사람 기준",
+    place: "PC · PS5 · 콘솔",
+    scheduleTag: "12/12 가격 확인 기준",
+    meta1Label: "최저가", meta1Val: "69,000원부터",
+    meta2Label: "배터리", meta2Val: "최대 120시간",
+    meta3Label: "기준", meta3Val: "로켓배송·정품 최저가",
+    story: "무선 헤드셋은 배터리 시간이 반을 정합니다. 18시간짜리와 120시간짜리는 충전하는 습관부터 달라지니까요.",
+    desc: "쿠팡에서 실제로 결제되는 가격 세 개로만 골랐어요. 밤새 파밍하는 사람이면 배터리와 무선 지연을 먼저 보고, 가격은 글에서 표로 비교해 두었으니 결제 전에 한 번 더 확인하세요.",
+    blogUrl: "https://gamebebe.tistory.com/18"
   }
 ];
 
@@ -942,6 +1145,29 @@ const DATA_URL = "https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/m
 const BLOG_HOME = "https://gamebebe.tistory.com/";
 const BADGE_CLASS = { hot: "badge-hot", classic: "badge-classic", free: "badge-free", cat: "badge-cat" };
 
+/* 🔥 오늘의 픽 · 마감 임박 — 한 번 누르면 게임베베 상세 글로 이동 */
+const PICKS = [
+  { tag: "오늘 12:00 오픈", tone: "hot", title: "실버 팰리스", line: "사전예약 보상 + 신데렐라 100회 확정", url: "https://gamebebe.tistory.com/27" },
+  { tag: "관람 당일만", tone: "gold", title: "CGV 특전 받는법", line: "재고 확인부터 수령 5단계", url: "https://gamebebe.tistory.com/26" },
+  { tag: "12/17 2차", tone: "soon", title: "치이카와 해피밀", line: "오픈런 전날 재고부터 확인", url: "https://gamebebe.tistory.com/17" },
+  { tag: "12/12 확인", tone: "gold", title: "게이밍 기어", line: "무선 헤드셋 3종 6.9만 원부터", url: "https://gamebebe.tistory.com/18" }
+];
+
+function renderPicks(list) {
+  const row = document.getElementById("pickRow");
+  if (!row) return;
+  const picks = (Array.isArray(list) && list.length ? list : PICKS).filter(p => p && p.title);
+  row.innerHTML = picks.map(p => `
+    <a class="pick" href="${p.url || BLOG_HOME}">
+      <span class="pick-badge ${p.tone || ""}">${p.tag || ""}</span>
+      <strong class="pick-name">${p.title}</strong>
+      <span class="pick-line">${p.line || ""}</span>
+      <span class="pick-cta">${p.cta || "게임베베에서 보기 →"}</span>
+    </a>`).join("");
+}
+
+renderPicks();
+
 function normalizeBadges(badges) {
   return (Array.isArray(badges) ? badges : [])
     .filter(b => b && b.text)
@@ -1011,6 +1237,7 @@ function syncData() {
         ITEMS = merged;
         updateFavCount();
         render();
+        if (Array.isArray(data.picks) && data.picks.length) renderPicks(data.picks);
         updateBrandDate(data.updated_at);
       })
       .catch(() => { /* 네트워크·형식 오류 → 내장 ITEMS 그대로 */ });

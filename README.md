@@ -1,4 +1,4 @@
-# 엔터레이더 (Enter Radar)
+# 오늘뭐봐
 
 게임·영화·드라마 소식을 한 화면에서 골라 보는 안드로이드 앱입니다. 앱 안의 화면은 로컬 웹
 에셋(`app/src/main/assets/`)으로 그려지고, 광고는 AdMob 배너(테스트 ID)로 붙어 있습니다.
@@ -9,7 +9,7 @@
 내려받아 설치할 수 있습니다(로그인 필요 없음).
 
 ```
-https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/enter-radar-1.0.0-debug.apk
+https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.1.0-debug.apk
 ```
 
 ## 구조
