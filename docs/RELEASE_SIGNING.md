@@ -28,19 +28,23 @@ FORCE=1 tools/gen_keystore.sh  # 정말 새로 만들 때만 (기존 설치본 �
 ## 빌드·서명 흐름
 
 1. `main`에 `app/**` 변경을 푸시하면 **GitHub Actions**(`.github/workflows/android-build.yml`)가
-   - `assembleDebug`
-   - `assembleRelease` (unsigned)
+   - `assembleDebug` (debug APK)
    - `bundleRelease` (unsigned AAB)
    를 만들고 아티팩트 `enter-radar-builds`로 올린다.
-2. 로컬에서 그 아티팩트의 `app-release-unsigned.apk`를 받아 서명한다.
+   (워크플로 파일은 GitHub App 권한상 수정할 수 없어 release APK를 직접 만들지 않는다. AAB를 받아 로컬에서 APK로 바꾼다.)
+2. 아티팩트의 `bundle/release/app-release.aab`를 받아 universal APK로 바꾸면서 서명한다.
 
 ```bash
-tools/sign_release.sh app-release-unsigned.apk builds/oneulmwobwa-1.2.0.apk
+tools/aab_to_apk.sh app-release.aab builds/oneulmwobwa-1.2.0.apk
 ```
+
+   `bundletool.jar`가 필요하다(`BUNDLETOOL` 환경변수로 경로 지정, 기본 `~/.local/bundletool.jar`).
 
 3. `builds/oneulmwobwa-1.2.0.apk`를 커밋한다(`*.apk`가 ignore라 `git add -f`).
 
-로컬에 `keystore.properties`를 두면 Gradle이 직접 서명한다(이 파일도 커밋 금지).
+unsigned APK를 따로 받았다면 `tools/sign_release.sh <unsigned.apk> <out.apk>`로 zipalign + 서명할 수 있다.
+
+로컬에 `keystore.properties`를 두면 Gradle이 release 빌드를 직접 서명한다(이 파일도 커밋 금지).
 
 ```
 storeFile=/home/<user>/.keystore/oneulmwobwa-release.jks
