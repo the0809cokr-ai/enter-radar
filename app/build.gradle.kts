@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -7,7 +9,7 @@ plugins {
 // 로컬에 keystore.properties(저장소 밖)가 있을 때만 release 빌드에 서명이 붙고,
 // 없으면 지금처럼 unsigned로 빌드된다(CI는 unsigned로 뽑은 뒤 apksigner로 서명).
 val keystorePropsFile = rootProject.file("keystore.properties")
-val keystoreProps = java.util.Properties()
+val keystoreProps = Properties()
 if (keystorePropsFile.exists()) {
     keystorePropsFile.inputStream().use { keystoreProps.load(it) }
 }
