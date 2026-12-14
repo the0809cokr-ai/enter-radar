@@ -1,15 +1,15 @@
 # 오늘뭐봐
 
 게임·영화·드라마 소식을 한 화면에서 골라 보는 안드로이드 앱입니다. 앱 안의 화면은 로컬 웹
-에셋(`app/src/main/assets/`)으로 그려지고, 광고는 AdMob 배너(테스트 ID)로 붙어 있습니다.
+에셋(`app/src/main/assets/`)으로 그려지고, 광고는 AdMob 배너로 붙어 있습니다.
 
 ## APK 받기
 
-빌드된 테스트 APK를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
+빌드된 릴리스 APK(v1.2.0, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
 내려받아 설치할 수 있습니다(로그인 필요 없음).
 
 ```
-https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.1.1-debug.apk
+https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.0.apk
 ```
 
 ## 구조
@@ -26,7 +26,7 @@ docs/data.json            앱이 읽는 목록 데이터(JSON)
 
 `main` 브랜치에 푸시하면 GitHub Actions 가 자동으로 빌드합니다.
 
-- APK: `gradle assembleDebug`
+- APK: `gradle assembleDebug` (배포용 APK는 AAB에서 만든다 — `tools/aab_to_apk.sh`)
 - AAB: `gradle bundleRelease`
 
 빌드 결과는 저장소의 **Actions** 탭 → 실행 → Artifacts 의 `enter-radar-builds`
@@ -48,8 +48,9 @@ https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/docs/data.json
 
 ## 광고
 
-`AndroidManifest.xml` 과 `activity_main.xml` 의 AdMob ID 는 구글 공식 **테스트 ID** 입니다.
-출시 전에 본인 AdMob ID 로 바꿔 주세요.
+`AndroidManifest.xml`(앱 ID `ca-app-pub-3744242950439338~4768849472`)과
+`activity_main.xml`(배너 단위 `ca-app-pub-3744242950439338/7910677279`)에 실제 AdMob ID가 들어 있습니다.
+서명 키와 릴리스 절차는 [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md)를 보세요.
 
 ## 개인정보
 
