@@ -16,3 +16,8 @@ captures/
 
 # 아이콘 미리보기
 icon-preview-512.png
+
+# 릴리스 서명 키 — 절대 커밋하지 않는다
+*.jks
+*.keystore
+keystore.properties

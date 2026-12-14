@@ -10,10 +10,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
 
-        <!-- AdMob App ID (테스트 ID -> 출시 전 선민님 AdMob ID로 교체) -->
+        <!-- AdMob App ID (선민님 계정 · 2026-12-14 발급) -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-3744242950439338~4768849472" />
 
         <activity
             android:name=".MainActivity"

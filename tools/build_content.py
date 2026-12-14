@@ -1,0 +1,800 @@
+# -*- coding: utf-8 -*-
+"""
+오늘뭐봐 콘텐츠 원본.
+
+이 파일 하나가 세 곳의 원본이다.
+  - docs/data.json                      (앱이 켜질 때 받아 가는 원격 목록)
+  - app/src/main/assets/index.html      (앱에 박혀 있는 오프라인 목록 + 포스터 SVG)
+  - mini-apps/enter-radar/index.html    (미니앱 판)
+
+실행:  python3 tools/build_content.py
+"""
+import io
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BLOG = "https://gamebebe.tistory.com/"
+UPDATED_AT = "2026-12-14T12:40:00+09:00"
+VERSION = 4
+
+
+# ─────────────────────────── 포스터 SVG ───────────────────────────
+def art(kind, a):
+    """포스터 오른쪽(배지·평점과 겹치지 않는 중앙 오른쪽)에 놓는 그림."""
+    shapes = {
+        "scythe": (
+            f'<g transform="translate(612,206) rotate(-14)">'
+            f'<path d="M-86 132 L14 -104" stroke="{a}" stroke-width="14" stroke-linecap="round" fill="none"/>'
+            f'<path d="M14 -104 q96 6 122 84 q-88 -36 -146 -22 z" fill="{a}" opacity="0.9"/>'
+            f'<circle cx="14" cy="-104" r="12" fill="#fff" opacity="0.85"/></g>'
+        ),
+        "controller": (
+            f'<g transform="translate(612,206)">'
+            f'<rect x="-146" y="-64" width="292" height="128" rx="64" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<circle cx="-72" cy="0" r="24" fill="{a}"/>'
+            f'<circle cx="76" cy="-26" r="13" fill="{a}"/><circle cx="106" cy="8" r="13" fill="{a}"/>'
+            f'<rect x="-94" y="-11" width="44" height="22" rx="6" fill="{a}"/></g>'
+        ),
+        "trophy": (
+            f'<g transform="translate(612,202)">'
+            f'<path d="M-70 -70 h140 v40 a70 70 0 0 1 -140 0 z" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M-70 -54 h-34 a34 34 0 0 0 34 44 M70 -54 h34 a34 34 0 0 1 -34 44" fill="none" stroke="{a}" stroke-width="10"/>'
+            f'<rect x="-8" y="40" width="16" height="44" fill="{a}"/>'
+            f'<rect x="-52" y="84" width="104" height="16" rx="8" fill="{a}"/></g>'
+        ),
+        "jewel": (
+            f'<g transform="translate(612,206)">'
+            f'<path d="M0 -96 L92 -20 L0 118 L-92 -20 Z" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M0 -96 L0 118 M-92 -20 L92 -20 M-46 -58 L46 -58" stroke="{a}" stroke-width="6" opacity="0.6"/></g>'
+        ),
+        "signal": (
+            f'<g transform="translate(612,206)">'
+            f'<circle r="132" fill="none" stroke="{a}" stroke-width="3" opacity="0.2"/>'
+            f'<circle r="90" fill="none" stroke="{a}" stroke-width="4" opacity="0.4"/>'
+            f'<circle r="48" fill="none" stroke="{a}" stroke-width="6" opacity="0.75"/>'
+            f'<rect x="-18" y="-66" width="36" height="86" rx="8" fill="{a}"/>'
+            f'<rect x="-6" y="-108" width="12" height="46" rx="4" fill="{a}"/>'
+            f'<path d="M-30 34 l-14 40 M30 34 l14 40" stroke="{a}" stroke-width="8" stroke-linecap="round"/></g>'
+        ),
+        "mic": (
+            f'<g transform="translate(612,200)">'
+            f'<rect x="-34" y="-96" width="68" height="150" rx="34" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M56 -80 l70 40 M56 -40 l70 40" stroke="{a}" stroke-width="8" stroke-linecap="round" opacity="0.7"/>'
+            f'<path d="M0 56 v46 M-40 102 h80" stroke="{a}" stroke-width="10" stroke-linecap="round"/></g>'
+        ),
+        "baseball": (
+            f'<g transform="translate(612,206)">'
+            f'<circle r="96" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M-58 -76 q34 38 0 76 q-34 38 0 76" fill="none" stroke="{a}" stroke-width="8" opacity="0.75"/>'
+            f'<path d="M58 -76 q-34 38 0 76 q34 38 0 76" fill="none" stroke="{a}" stroke-width="8" opacity="0.75"/></g>'
+        ),
+        "mask": (
+            f'<g transform="translate(612,206)">'
+            f'<path d="M-86 -70 q86 -34 172 0 q-6 106 -86 152 q-80 -46 -86 -152 z" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M-52 -18 l44 26 M52 -18 l-44 26" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
+            f'<path d="M-26 68 q26 14 52 0" fill="none" stroke="{a}" stroke-width="8" stroke-linecap="round"/></g>'
+        ),
+        "dunes": (
+            f'<g>'
+            f'<circle cx="628" cy="140" r="66" fill="{a}" opacity="0.9"/>'
+            f'<path d="M380 330 q120 -86 250 -6 q110 62 170 10 L800 450 L380 450 Z" fill="{a}" opacity="0.18"/>'
+            f'<path d="M330 380 q150 -96 300 0 q80 46 170 -6 L800 450 L330 450 Z" fill="{a}" opacity="0.3"/></g>'
+        ),
+        "cross": (
+            f'<g transform="translate(612,206)">'
+            f'<rect x="-118" y="-22" width="236" height="44" rx="12" fill="{a}" transform="rotate(24)"/>'
+            f'<rect x="-118" y="-22" width="236" height="44" rx="12" fill="{a}" transform="rotate(-24)"/>'
+            f'<circle r="22" fill="#0B0A1F"/></g>'
+        ),
+        "forest": (
+            f'<g transform="translate(612,196)">'
+            f'<path d="M-110 110 L-56 -10 L-2 110 Z" fill="{a}" opacity="0.55"/>'
+            f'<path d="M-30 110 L38 -70 L106 110 Z" fill="{a}" opacity="0.8"/>'
+            f'<circle cx="104" cy="-70" r="26" fill="{a}" opacity="0.6"/></g>'
+        ),
+        "bottle": (
+            f'<g transform="translate(612,200)">'
+            f'<rect x="-44" y="-30" width="88" height="140" rx="16" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<rect x="-18" y="-86" width="36" height="60" rx="8" fill="none" stroke="{a}" stroke-width="10"/>'
+            f'<path d="M-74 44 h148" stroke="{a}" stroke-width="6" opacity="0.5"/>'
+            f'<circle cx="0" cy="66" r="16" fill="{a}"/></g>'
+        ),
+        "city": (
+            f'<g transform="translate(612,206)">'
+            f'<rect x="-130" y="-30" width="52" height="150" fill="{a}" opacity="0.55"/>'
+            f'<rect x="-56" y="-90" width="56" height="210" fill="{a}" opacity="0.8"/>'
+            f'<rect x="22" y="-50" width="48" height="170" fill="{a}" opacity="0.6"/>'
+            f'<rect x="88" y="-110" width="44" height="230" fill="{a}" opacity="0.4"/>'
+            f'<path d="M-26 -90 v-40 M-26 -130 h40" stroke="{a}" stroke-width="6" opacity="0.9"/></g>'
+        ),
+        "star": (
+            f'<g transform="translate(612,200)">'
+            f'<path d="M0 -104 l30 70 l76 6 l-58 50 l18 74 l-66 -42 l-66 42 l18 -74 l-58 -50 l76 -6 z" fill="{a}" opacity="0.9"/></g>'
+        ),
+        "screen": (
+            f'<g transform="translate(612,200)">'
+            f'<rect x="-140" y="-86" width="280" height="158" rx="14" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M-56 -34 l88 50 l-88 50 z" fill="{a}" opacity="0.85"/>'
+            f'<path d="M-40 96 h80" stroke="{a}" stroke-width="10" stroke-linecap="round"/></g>'
+        ),
+        "gift": (
+            f'<g transform="translate(612,204)">'
+            f'<rect x="-90" y="-24" width="180" height="116" rx="10" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<rect x="-104" y="-62" width="208" height="40" rx="8" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M0 -62 v154 M-46 -62 q-40 -8 -34 -40 q34 -6 34 40 M46 -62 q40 -8 34 -40 q-34 -6 -34 40" fill="none" stroke="{a}" stroke-width="10"/></g>'
+        ),
+        "book": (
+            f'<g transform="translate(612,204)">'
+            f'<path d="M-120 -70 q60 -26 120 0 q60 -26 120 0 v140 q-60 -26 -120 0 q-60 -26 -120 0 z" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M0 -70 v140" stroke="{a}" stroke-width="8" opacity="0.7"/></g>'
+        ),
+        "dice": (
+            f'<g transform="translate(612,204)">'
+            f'<rect x="-86" y="-86" width="172" height="172" rx="26" fill="none" stroke="{a}" stroke-width="12" transform="rotate(-10)"/>'
+            f'<circle cx="-46" cy="-46" r="12" fill="{a}"/><circle cx="46" cy="46" r="12" fill="{a}"/>'
+            f'<circle cx="0" cy="0" r="12" fill="{a}"/></g>'
+        ),
+        "anchor": (
+            f'<g transform="translate(612,206)">'
+            f'<circle cx="0" cy="-74" r="22" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M0 -52 v158 M-42 106 q42 34 84 0" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M-58 -18 h116" stroke="{a}" stroke-width="12" stroke-linecap="round"/></g>'
+        ),
+    }
+    return shapes.get(kind, "")
+
+
+def poster(key, bg1, bg2, accent, kind, label, sub):
+    gid = "pg_" + key
+    return (
+        f'<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">'
+        f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0%" stop-color="{bg1}"/><stop offset="100%" stop-color="{bg2}"/>'
+        f'</linearGradient></defs>'
+        f'<rect width="800" height="450" fill="url(#{gid})"/>'
+        f'<circle cx="668" cy="112" r="158" fill="{accent}" opacity="0.12"/>'
+        f'<circle cx="150" cy="392" r="128" fill="{accent}" opacity="0.09"/>'
+        f'{art(kind, accent)}'
+        f'<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">{label}</text>'
+        f'<text x="66" y="336" fill="{accent}" font-size="19" font-weight="700" font-family="sans-serif">{sub}</text>'
+        f'</svg>'
+    )
+
+
+POSTERS = {
+    # ── 기존 포스터(글자 위치를 배지·평점 자리에서 비켜 놓음) ──
+    "ott_hot": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#1E1B4B"/><stop offset="50%" stop-color="#4C1D95"/><stop offset="100%" stop-color="#BE185D"/></linearGradient></defs>'
+        '<rect width="800" height="450" fill="url(#g1)"/><circle cx="620" cy="140" r="140" fill="#F43F5E" opacity="0.25"/>'
+        '<circle cx="200" cy="340" r="110" fill="#38BDF8" opacity="0.2"/>'
+        '<rect x="80" y="150" width="260" height="170" rx="18" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="4"/>'
+        '<polygon points="195,205 195,265 245,235" fill="#fff" opacity="0.9"/>'
+        '<text x="380" y="232" fill="#fff" font-size="52" font-weight="900" font-family="sans-serif">TOP 10</text>'
+        '<text x="382" y="272" fill="#FBCFE8" font-size="22" font-weight="600" font-family="sans-serif">WEEKLY OTT CHART</text></svg>'
+    ),
+    "goblin": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">'
+        '<stop offset="0%" stop-color="#0B132B"/><stop offset="60%" stop-color="#1C2541"/><stop offset="100%" stop-color="#3A506B"/></linearGradient></defs>'
+        '<rect width="800" height="450" fill="url(#g2)"/><circle cx="600" cy="120" r="65" fill="#FEF08A" opacity="0.85"/>'
+        '<circle cx="140" cy="90" r="3" fill="#fff" opacity="0.8"/><circle cx="260" cy="150" r="2.5" fill="#fff" opacity="0.7"/>'
+        '<circle cx="420" cy="80" r="3.5" fill="#fff" opacity="0.9"/><circle cx="710" cy="210" r="2.5" fill="#fff" opacity="0.7"/>'
+        '<circle cx="330" cy="250" r="2" fill="#fff" opacity="0.6"/>'
+        '<path d="M0 390 Q250 350 500 385 T800 375 L800 450 L0 450 Z" fill="#0F172A"/>'
+        '<path d="M370 175 L430 175 L410 385 L390 385 Z" fill="#EF4444" opacity="0.75"/>'
+        '<text x="64" y="336" fill="#F8FAFC" font-size="40" font-weight="800" font-family="sans-serif">찬란한 겨울 명작</text></svg>'
+    ),
+    "signal": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#090D16"/><stop offset="100%" stop-color="#1E293B"/></linearGradient></defs>'
+        '<rect width="800" height="450" fill="url(#g3)"/>'
+        '<circle cx="400" cy="225" r="160" fill="none" stroke="#F59E0B" stroke-opacity="0.22" stroke-width="3"/>'
+        '<circle cx="400" cy="225" r="110" fill="none" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="3"/>'
+        '<circle cx="400" cy="225" r="60" fill="none" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="4"/>'
+        '<rect x="372" y="155" width="56" height="125" rx="10" fill="#F59E0B" opacity="0.9"/>'
+        '<rect x="394" y="105" width="12" height="55" rx="4" fill="#F59E0B"/>'
+        '<text x="64" y="404" fill="#FBBF24" font-size="26" font-weight="800" font-family="monospace">11:23 PM · SIGNAL</text></svg>'
+    ),
+    "chiikawa": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#FFF1F2"/><stop offset="50%" stop-color="#FFE4E6"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient></defs>'
+        '<rect width="800" height="450" fill="url(#g4)"/><circle cx="170" cy="110" r="85" fill="#FDA4AF" opacity="0.45"/>'
+        '<circle cx="640" cy="340" r="110" fill="#FDE047" opacity="0.4"/>'
+        '<circle cx="400" cy="216" r="105" fill="#fff" stroke="#FB7185" stroke-width="8"/>'
+        '<circle cx="325" cy="131" r="32" fill="#fff" stroke="#FB7185" stroke-width="8"/>'
+        '<circle cx="475" cy="131" r="32" fill="#fff" stroke="#FB7185" stroke-width="8"/>'
+        '<circle cx="368" cy="208" r="9" fill="#3F3F46"/><circle cx="432" cy="208" r="9" fill="#3F3F46"/>'
+        '<ellipse cx="350" cy="231" rx="14" ry="8" fill="#FDA4AF"/><ellipse cx="450" cy="231" rx="14" ry="8" fill="#FDA4AF"/>'
+        '<text x="248" y="348" fill="#E11D48" font-size="26" font-weight="900" font-family="sans-serif">POP-UP &amp; HAPPY MEAL</text></svg>'
+    ),
+    "interstellar": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#030712"/>'
+        '<ellipse cx="400" cy="225" rx="280" ry="38" fill="none" stroke="#F59E0B" stroke-width="14" opacity="0.85"/>'
+        '<ellipse cx="400" cy="225" rx="220" ry="26" fill="none" stroke="#FDE68A" stroke-width="6" opacity="0.9"/>'
+        '<circle cx="400" cy="225" r="92" fill="#000" stroke="#FBBF24" stroke-width="5"/>'
+        '<circle cx="130" cy="90" r="2.5" fill="#fff"/><circle cx="670" cy="120" r="2" fill="#fff"/>'
+        '<circle cx="210" cy="360" r="2" fill="#fff"/><circle cx="630" cy="350" r="3" fill="#fff"/>'
+        '<text x="48" y="428" fill="#FDE68A" font-size="22" font-weight="700" font-family="sans-serif">SPACE SCI-FI MASTERPIECE</text></svg>'
+    ),
+    "palworld": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#064E3B"/><stop offset="60%" stop-color="#047857"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs>'
+        '<rect width="800" height="450" fill="url(#g6)"/><circle cx="560" cy="220" r="120" fill="#34D399" opacity="0.25"/>'
+        '<path d="M0 320 L180 210 L350 310 L540 170 L800 320 L800 450 L0 450 Z" fill="#065F46"/>'
+        '<rect x="65" y="196" width="210" height="58" rx="12" fill="#10B981"/>'
+        '<text x="92" y="234" fill="#fff" font-size="28" font-weight="900" font-family="sans-serif">FREE WEEKEND</text>'
+        '<text x="68" y="300" fill="#D1FAE5" font-size="44" font-weight="900" font-family="sans-serif">STEAM -30%</text></svg>'
+    ),
+    "cinema": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#0B0A1F"/><stop offset="55%" stop-color="#2A1730"/><stop offset="100%" stop-color="#4A1D1D"/></linearGradient></defs>'
+        '<rect width="800" height="450" fill="url(#g7)"/><circle cx="690" cy="80" r="130" fill="#F59E0B" opacity="0.14"/>'
+        '<circle cx="110" cy="380" r="120" fill="#E11D48" opacity="0.16"/>'
+        '<g transform="rotate(-8 400 225)"><rect x="230" y="130" width="360" height="190" rx="16" fill="#F6EFDF"/>'
+        '<rect x="252" y="152" width="316" height="146" rx="8" fill="none" stroke="#0B0A1F" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="10 8"/>'
+        '<circle cx="230" cy="225" r="22" fill="url(#g7)"/><circle cx="590" cy="225" r="22" fill="url(#g7)"/>'
+        '<text x="284" y="230" fill="#0B0A1F" font-size="40" font-weight="900" font-family="sans-serif">CGV 특전</text>'
+        '<text x="284" y="266" fill="#6B4A2E" font-size="19" font-weight="700" font-family="sans-serif">TICKET PERK 5 STEPS</text></g>'
+        '<text x="48" y="428" fill="#F6EFDF" font-size="20" font-weight="800" font-family="sans-serif">MOVIE PERK GUIDE</text></svg>'
+    ),
+    "headset": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0%" stop-color="#0B1220"/><stop offset="60%" stop-color="#1E293B"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs>'
+        '<rect width="800" height="450" fill="url(#g8)"/><circle cx="400" cy="238" r="158" fill="#E7B952" opacity="0.10"/>'
+        '<path d="M290 250 A 110 110 0 0 1 510 250" fill="none" stroke="#E7B952" stroke-width="18" stroke-linecap="round"/>'
+        '<rect x="256" y="234" width="62" height="108" rx="26" fill="#E7B952"/>'
+        '<rect x="482" y="234" width="62" height="108" rx="26" fill="#E7B952"/>'
+        '<circle cx="287" cy="288" r="10" fill="#0B1220"/><circle cx="513" cy="288" r="10" fill="#0B1220"/>'
+        '<text x="48" y="400" fill="#E7B952" font-size="25" font-weight="800" font-family="sans-serif">FROM 69,000 KRW</text>'
+        '<text x="48" y="428" fill="#CBD5E1" font-size="19" font-weight="600" font-family="sans-serif">WIRELESS · 배터리 120시간</text></svg>'
+    ),
+    # ── 새 포스터 ──
+    "blackdesert": poster("blackdesert", "#0B0B10", "#3B2A18", "#E7B952", "scythe", "검은사막", "각성 에이전트 · 12/16"),
+    "sllwinter": poster("sllwinter", "#0A1024", "#1E3A8A", "#60A5FA", "trophy", "SLL WINTER", "8강 12/15 ~ 결승 12/27"),
+    "tga": poster("tga", "#140B2E", "#4C1D95", "#FBBF24", "gift", "GTA 6", "TGA 2026 · 8관왕"),
+    "epic": poster("epic", "#04121A", "#0E7490", "#F59E0B", "anchor", "스컬 앤 본즈", "에픽 무료 · ~12/18"),
+    "gift_drama": poster("gift_drama", "#0B132B", "#1E3A8A", "#FDE68A", "baseball", "기프트", "tvN 토일 · 12부작"),
+    "sacred_jewel": poster("sacred_jewel", "#1C1917", "#78350F", "#FCD34D", "jewel", "신의 구슬", "JTBC · 14부작"),
+    "second_signal": poster("second_signal", "#090D16", "#1E293B", "#F59E0B", "signal", "두번째 시그널", "tvN 월화 · 8부작"),
+    "tantara": poster("tantara", "#1A0B14", "#831843", "#FBCFE8", "mic", "천천히 강렬하게", "넷플릭스 · 22부작"),
+    "family_plan": poster("family_plan", "#0F172A", "#115E59", "#5EEAD4", "family", "가족계획 2", "쿠팡플레이 · 12/18"),
+    "your_ground": poster("your_ground", "#0B1220", "#1D4ED8", "#93C5FD", "baseball", "너의 그라운드", "MBC 금토 · 12/25"),
+    "dune3": poster("dune3", "#1A1206", "#C2410C", "#FDE68A", "dunes", "듄: 파트 3", "12/16 · IMAX 3주 독점"),
+    "doomsday": poster("doomsday", "#0B0F19", "#7F1D1D", "#F87171", "mask", "둠스데이", "12/16 · 인피니티 비전"),
+    "cross2": poster("cross2", "#0B0A1F", "#9F1239", "#FDA4AF", "cross", "크로스 2", "넷플릭스 · 12/25"),
+    "hope": poster("hope", "#10130F", "#14532D", "#FDE047", "forest", "호프", "나홍진 · 12/9 넷플릭스"),
+    "kusuriya": poster("kusuriya", "#141A12", "#3F6212", "#D9F99D", "bottle", "약사의 혼잣말", "극장판 · 국내 1월"),
+    "cyberpunk": poster("cyberpunk", "#0B0614", "#6D28D9", "#22D3EE", "city", "나이트 시티", "2027 · 8편 옴니버스"),
+    "changu": poster("changu", "#2A1B3D", "#9D174D", "#FDE68A", "star", "짱구 극장판", "12/3 개봉 · 100분"),
+}
+
+# family 아트가 없으므로 기본 gift 그림으로 대체하지 않고 간단한 가족 실루엣을 쓴다.
+POSTERS["family_plan"] = poster("family_plan", "#0F172A", "#115E59", "#5EEAD4", "gift", "가족계획 2", "쿠팡플레이 · 12/18")
+
+
+# ─────────────────────────── 콘텐츠 ───────────────────────────
+def item(**kw):
+    base = {
+        "cat": "game", "catLabel": "🎮 게임", "era": "new",
+        "rating": "4.5", "tier": "", "badges": [], "scheduleTag": "",
+        "blogUrl": BLOG,
+    }
+    base.update(kw)
+    return base
+
+
+ITEMS = [
+    # ══════════════ 게임 ══════════════
+    item(
+        id="silver_palace", cat="game", catLabel="🎮 게임", era="new",
+        img="assets/silver.png", rating="4.7", tier="🔥 오늘 오픈",
+        badges=[{"text": "오늘 12:00 오픈", "cls": "hot"}, {"text": "쿠폰 ~12/22", "cls": "free"}],
+        title="실버 팰리스 — 오늘 낮 12시 오픈",
+        hook="사전예약 3,500만 보상은 우편함에, 신데렐라는 100회면 확정",
+        place="PC · 모바일 · PS5",
+        scheduleTag="오늘 12:00 오픈 (KST)",
+        meta1Label="오픈 일시", meta1Val="2026-12-14 12:00 KST",
+        meta2Label="필수 쿠폰", meta2Val="SILVERPALACE1214 (~12/22)",
+        meta3Label="웹 이벤트", meta3Val="12/29 11:00까지 수령",
+        story="안개 자욱한 빅토리아풍 도시 실버니아에서 벌어지는 연쇄 미스터리. 말 타듯 질주하며 도시 뒷골목의 거대 음모를 파헤치는 탐정이 되어 보세요.",
+        desc="PC·PS5·iOS·안드로이드가 오늘 낮 12시에 한꺼번에 열렸어요. 들어가면 우편함부터 열어 사전예약 보상(온스 8만·만물 연구 10·재연의 탄환 20·4성 코델리아)을 챙기세요. 첫 한정 5성 신데렐라는 0.4%·종합 1.4%이고 최대 100회면 확정, 공연 기간은 내년 1월 4일까지예요.",
+        blogUrl=BLOG + "27",
+    ),
+    item(
+        id="poe2", cat="game", catLabel="🎮 게임", era="new",
+        img="assets/poe2.png", rating="4.8", tier="🔥 지금 강추",
+        badges=[{"text": "🔥 실시간 1위", "cls": "hot"}, {"text": "완전 무료 전환", "cls": "free"}],
+        title="패스 오브 엑자일 2 (PoE2)",
+        hook="드디어 무료 플레이 오픈! 초보자 직업 3종과 1.0 정식 출시 핵심 정리",
+        place="PC · PS5 · Xbox",
+        scheduleTag="정식 오픈 · 무료",
+        meta1Label="출시/상태", meta1Val="12/12 정식 출시 (무료)",
+        meta2Label="개발사/장르", meta2Val="GGG · 핵앤슬래시 RPG",
+        meta3Label="초보 추천", meta3Val="위치(리치) · 워리어(타이탄)",
+        story="악으로 물든 레이클라스트 대륙에 다시 깨어난 타락의 씨앗. 수백 가지 스킬 젬을 조합해 내 손으로 쓸어버리는 화끈한 타격감에 한 번 잡으면 새벽 4시까지 못 끕니다.",
+        desc="패스 오브 엑자일 2가 얼리 액세스를 마치고 1.0 정식 버전으로 무료 전환됐어요. 10개 직업, 26개 전직이 열렸고 5·6막과 신규 리그 '레이클라스트의 정복자들'이 함께 시작됐습니다. 초반에 막히지 않으려면 소환수 기반 위치(리치)나 튼튼한 워리어(타이탄)로 시작하는 게 가장 편해요.",
+        blogUrl=BLOG + "24",
+    ),
+    item(
+        id="black_desert", cat="game", catLabel="🎮 게임", era="new",
+        svg="blackdesert", rating="4.6", tier="🔥 이번 주 업데이트",
+        badges=[{"text": "12/16 각성 에이전트", "cls": "hot"}, {"text": "쿠폰 3종", "cls": "free"}],
+        title="검은사막 — 각성 에이전트 12월 16일",
+        hook="혼령낫 든 사신이 온다, 칼페온 연회에서 나온 겨울 업데이트 한 번에",
+        place="PC · 콘솔(12/24)",
+        scheduleTag="12/16 PC 업데이트 · 쿠폰 기한 있음",
+        meta1Label="업데이트", meta1Val="12/16(수) PC · 12/24 콘솔",
+        meta2Label="신규 각성", meta2Val="에이전트 · 혼령낫",
+        meta3Label="쿠폰 3종", meta3Val="~2027-02-03 / 2027-07-21",
+        story="검은 모래와 낫이 만나는 밤. 망자의 혼을 거둬 힘으로 바꾸는 사신이 되어, 낫을 휘두르는 근접전과 영혼을 쏘는 원거리를 오갑니다.",
+        desc="12월 12일 칼페온 연회에서 공개된 각성 에이전트가 16일 PC 본서버에 들어옵니다. 혼령낫으로 근접·원거리를 오가고, '영혼 강탈' 3단계에서 최대 생명력과 일부 기술이 강화돼요. 콘솔은 12/24. 쿠폰은 가문당 1회, 편지(B)로 받고 기한이 지나면 사라집니다 — RADIANTADVENTURE(크론석 5만 등, ~2027-07-21), 26FERRICAEMBLEM·26DREAMFERRICA(8세대 페리카·환상 오르피스, ~2027-02-03). 네 번째 쿠폰은 12/16 공개.",
+    ),
+    item(
+        id="sll_winter", cat="game", catLabel="🎮 게임", era="new",
+        svg="sllwinter", rating="4.5", tier="🎮 이번 주 대회",
+        badges=[{"text": "12/15 8강 시작", "cls": "hot"}, {"text": "결승 12/27", "cls": "cat"}],
+        title="SOOP SLL WINTER 8강 — 15일 개막",
+        hook="쇼메이커는 18일, 15일 A조엔 프로 식스맨이 아무도 안 나옵니다",
+        place="SOOP SLL 공식 방송국",
+        scheduleTag="12/15~27 · 매일 18:00",
+        meta1Label="8강", meta1Val="12/15 A조 · 12/16 B조",
+        meta2Label="결승", meta2Val="12/27(일) 잠실 DN 콜로세움",
+        meta3Label="우승 상금", meta3Val="2,000만 원",
+        story="이름값보다 자리 뽑기. 8팀이 A·B조로 갈리고 현역 프로 8명이 식스맨으로 숨어든 뒤, 3판 2선승의 짧은 무대에서 누가 오래 버티는지 봅니다.",
+        desc="12/12 조지명식에서 A조는 교톰사고·브리롱·정글창이·불밧따연타, B조는 팀운고트 정글·뀨퍼스타k·과거에 사는 남자·낙구리방범대가 됐어요. 쇼메이커는 교톰사고로 가 18일 승자전·패자전에 나오고, 15일 A조 두 경기엔 식스맨이 한 명도 안 나옵니다. 4강 22·23일, 결승 27일. 전 경기 하드 피어리스.",
+        blogUrl=BLOG + "23",
+    ),
+    item(
+        id="gta6_tga", cat="game", catLabel="🎮 게임", era="new",
+        svg="tga", rating="4.9", tier="🏆 올해의 게임",
+        badges=[{"text": "TGA 8관왕", "cls": "hot"}, {"text": "11/19 출시", "cls": "cat"}],
+        title="더 게임 어워드 2026 — GTA 6가 8관왕",
+        hook="올해의 게임부터 연기·음악까지, 한국은 붉은사막이 커뮤니티 지원 수상",
+        place="PC · PS5 · Xbox",
+        scheduleTag="12/11 시상식 종료",
+        meta1Label="올해의 게임", meta1Val="GTA 6 (8개 부문)",
+        meta2Label="한국 수상", meta2Val="붉은사막 · 최우수 커뮤니티 지원",
+        meta3Label="기대작상", meta3Val="위쳐 4",
+        story="22일 만에 왕좌에 오른 게임. 출시 3주 만에 시상식 여덟 개를 쓸어 담으며, 올해의 화제가 게임 안에서 게임 밖으로 넘어갔다는 걸 증명했습니다.",
+        desc="11월 19일 출시한 GTA 6가 12월 11일 TGA 2026에서 올해의 게임을 포함해 8개 부문을 가져갔어요. 펄어비스 붉은사막은 최우수 커뮤니티 지원 부문을 받았고, e스포츠 선수상은 쵸비(젠지)가 아쉽게 놓쳤습니다. 최우수 각색은 영화 '레지던트 이블', 가장 기대되는 게임은 '위쳐 4'. 수상작 10편의 한국어·가격·플랫폼은 14번 글에 표로 정리돼 있어요.",
+        blogUrl=BLOG + "13",
+    ),
+    item(
+        id="palworld_free", cat="game", catLabel="🎮 게임", era="new",
+        svg="palworld", rating="4.4", tier="👍 무료 찍먹",
+        badges=[{"text": "무료 ~12/15 03:00", "cls": "free"}, {"text": "1.1 업데이트 12/15", "cls": "hot"}],
+        title="팰월드 1.1 'Side by Side' — 무료 주말 마지막 날",
+        hook="15일 새벽 3시까지 무료, 30% 할인 22,400원, 그날 1.1 업데이트까지",
+        place="Steam (PC) · PS5 · Xbox",
+        scheduleTag="무료 ~12/15 03:00 · 할인 ~12/17",
+        meta1Label="무료 주말", meta1Val="12/11 03:00 ~ 12/15 03:00",
+        meta2Label="할인", meta2Val="30% → 22,400원 (12/12 기준)",
+        meta3Label="1.1 업데이트", meta3Val="12/15 · 타워 보스 동료 영입",
+        story="타워에서 너를 막아섰던 그 보스가 이제 내 편이 됩니다. 팰을 잡고, 농사짓고, 공장까지 돌리다 보면 어느새 새벽입니다.",
+        desc="무료 주말은 15일(화) 새벽 3시에 끝나요. 그전에 만든 세이브는 같은 스팀 계정으로 본편을 사면 그대로 이어집니다. 스팀은 30% 할인으로 22,400원(12/12 기준, 세일은 12/17까지 표시), 15일에는 1.1 'Side by Side'가 배포돼 타워 보스를 동료로 데려올 수 있어요.",
+    ),
+    item(
+        id="epic_free", cat="game", catLabel="🎮 게임", era="new",
+        svg="epic", rating="4.2", tier="🎁 무료 배포",
+        badges=[{"text": "영구 소장", "cls": "free"}, {"text": "~12/18 01:00", "cls": "hot"}],
+        title="에픽 무료 — 스컬 앤 본즈 디럭스",
+        hook="받기만 하면 내 라이브러리에 영구 소장, 18일 새벽 1시까지",
+        place="에픽게임즈 스토어 (PC)",
+        scheduleTag="~12/18 01:00 · 다음 주 미스터리",
+        meta1Label="이번 주", meta1Val="Skull and Bones 디럭스 에디션",
+        meta2Label="기한", meta2Val="12/11 01:00 ~ 12/18 01:00",
+        meta3Label="다음 주", meta3Val="12/18 01:00 미스터리 게임",
+        story="바다 위에서 배 한 척으로 시작해 함대를 키우는 해적 생활. 디럭스 구성에는 배 3척과 자원, 돈이 함께 들어옵니다.",
+        desc="에픽게임즈 스토어에서 18일 새벽 1시까지 '받기'만 누르면 계정에 남아요. 플레이하지 않아도 소장되니 지금 받아 두세요. 18일 1시부터는 연말 세일 미스터리 게임이 19일 1시까지 24시간만 열립니다.",
+    ),
+    item(
+        id="gear_headset", cat="game", catLabel="🎮 게임", era="new",
+        svg="headset", rating="4.4", tier="🎧 가성비 추천",
+        badges=[{"text": "6.9만 원부터", "cls": "free"}, {"text": "배터리 120시간", "cls": "cat"}],
+        title="무선 게이밍 헤드셋 추천 3종",
+        hook="6만 9천 원부터, 배터리 120시간까지 — 밤새 파밍하는 사람 기준",
+        place="PC · PS5 · 콘솔",
+        scheduleTag="12/12 가격 확인 기준",
+        meta1Label="최저가", meta1Val="69,600원부터",
+        meta2Label="배터리", meta2Val="최대 120시간",
+        meta3Label="기준", meta3Val="로켓배송·정품 최저가",
+        story="무선 헤드셋은 배터리 시간이 반을 정합니다. 18시간짜리와 120시간짜리는 충전하는 습관부터 달라지니까요.",
+        desc="쿠팡에서 실제로 결제되는 가격 세 개로만 골랐어요. 밤새 파밍하는 사람이면 배터리와 무선 지연을 먼저 보고, 가격은 글에서 표로 비교해 두었으니 결제 전에 한 번 더 확인하세요.",
+        blogUrl=BLOG + "18",
+    ),
+
+    # ══════════════ 드라마 ══════════════
+    item(
+        id="gift_drama", cat="drama", catLabel="📺 드라마", era="new",
+        svg="gift_drama", rating="4.7", tier="🔥 본방사수",
+        badges=[{"text": "본방 토일 21:10", "cls": "hot"}, {"text": "12부작", "cls": "cat"}],
+        title="기프트 — 전국 꼴찌 야구부의 한 시즌",
+        hook="김우빈이 선수의 재능을 등급으로 보는 감독이 됐다, 12부작 토일극",
+        place="tvN · 티빙 · 넷플릭스",
+        scheduleTag="12/5 첫방 · 토일 21:10",
+        meta1Label="편성/회차", meta1Val="tvN 토·일 21:10 · 12부작",
+        meta2Label="출연", meta2Val="김우빈 · 서은수 · 차빈 · 한시현",
+        meta3Label="종영 예정", meta3Val="2027-01-10 (결방 없을 때)",
+        story="공 하나에 인생이 걸린 아이들과, 사람의 재능이 숫자로 보이기 시작한 감독. 꼴찌를 1등으로 만드는 대신 자기 안의 규칙부터 무너지는 이야기.",
+        desc="사고 뒤 선수의 재능과 성장 가능성을 등급으로 읽는 능력을 얻은 전 프로야구 투수코치 정민용(김우빈)이 전국 최하위 덕천고 야구부 감독으로 부임해요. 카카오웹툰 원작 12부작이고 1회 3.8%·2회 6.4%(닐슨 전국, 보도 기준)로 올랐습니다. 티빙 다시보기와 넷플릭스 회차 공개, 결방 없으면 2027-01-10 종영.",
+    ),
+    item(
+        id="sacred_jewel", cat="drama", catLabel="📺 드라마", era="new",
+        svg="sacred_jewel", rating="4.6", tier="👍 사극 강추",
+        badges=[{"text": "본방 토 22:40", "cls": "hot"}, {"text": "14부작", "cls": "cat"}],
+        title="신의 구슬 — 1258년 고려, 보주 호송대",
+        hook="안보현·이성민이 한 배에 탔다, 쿠팡플레이 동시 공개 사극",
+        place="JTBC · 쿠팡플레이",
+        scheduleTag="12/5 첫방 · 토 22:40 / 일 22:30",
+        meta1Label="편성/회차", meta1Val="JTBC 토·일 · 14부작",
+        meta2Label="출연", meta2Val="안보현 · 이성민 · 수현 · 하윤경",
+        meta3Label="다음 회", meta3Val="5회 12/19(토) 22:40",
+        story="30년 전쟁 끝의 고려, 나라를 살릴 성물을 옮기는 배에 오른 사람들. 서로 다른 조직의 두 사내와 황녀가 같은 방향을 보게 되는 밤이 시작됩니다.",
+        desc="1258년 고려를 배경으로 관음보주 호송대와 그들을 구하려는 황녀의 여정을 그린 14부작 액션 멜로 사극이에요. 안보현(백결)·이성민(최구)·수현(경화궁주 왕희)·하윤경(걸승)·윤균상이 나옵니다. JTBC 토 22:40·일 22:30, 쿠팡플레이 동시 공개 및 독점 다시보기, 해외는 아마존 프라임 비디오.",
+    ),
+    item(
+        id="second_signal", cat="drama", catLabel="📺 드라마", era="new",
+        svg="second_signal", rating="4.9", tier="👑 최고 기대작",
+        badges=[{"text": "본방 월화 22:00", "cls": "hot"}, {"text": "8부작", "cls": "cat"}],
+        title="두번째 시그널 — 무전기가 다시 울린다",
+        hook="이제훈·김혜수·조진웅 10년 만의 귀환, 8부작 월화극",
+        place="tvN · 티빙",
+        scheduleTag="12/7 첫방 · 월화 22:00",
+        meta1Label="편성/회차", meta1Val="tvN 월·화 22:00 · 8부작",
+        meta2Label="출연", meta2Val="이제훈 · 김혜수 · 조진웅 · 안재홍",
+        meta3Label="마지막회", meta3Val="12/28 (편성 계산)",
+        story="11시 23분, 낡은 무전기 너머에서 다시 걸려온 목소리. 과거의 형사와 현재의 프로파일러가 각자의 시간에서 같은 진범을 쫓습니다.",
+        desc="2016년 '시그널' 이후 10년 만의 후속작이에요. 12/7 첫 방송에서 1·2회를 연달아 내보냈고 8일 3회, 이후 월·화 한 회씩 8부작으로 갑니다. 첫 주 3회 편성으로 계산하면 마지막회는 12/28(공식 발표 아님). 티빙에서 다시보기.",
+    ),
+    item(
+        id="tantara", cat="drama", catLabel="📺 드라마", era="new",
+        svg="tantara", rating="4.8", tier="🔥 화제작",
+        badges=[{"text": "파트2 12/18", "cls": "hot"}, {"text": "22부작", "cls": "cat"}],
+        title="천천히 강렬하게 — 1960~80년대 연예계",
+        hook="노희경 작가·송혜교·공유, 22부작을 3주에 나눠 공개",
+        place="넷플릭스",
+        scheduleTag="파트1 12/11 · 파트2 12/18 · 파트3 12/25",
+        meta1Label="공개", meta1Val="1~8회 12/11 · 9~15회 12/18",
+        meta2Label="출연", meta2Val="송혜교 · 공유 · 김설현 · 차승원",
+        meta3Label="제작", meta3Val="노희경 극본 · 이윤정 연출",
+        story="가난을 통과해 음악판에 발을 들인 여자와, 그 꿈을 지키려는 남자. 무대 조명이 뜨거울수록 사람 사이는 더 천천히 타들어갑니다.",
+        desc="1960~80년대 한국 연예계를 배경으로 한 넷플릭스 시리즈예요. 22부작을 12/11 1~8회, 12/18 9~15회, 12/25 16~22회로 세 번에 나눠 공개합니다. 송혜교(방민자)·공유(박동구)·김설현·차승원·이하늬·나문희가 나오고, 노희경 작가가 쓰고 이윤정 감독이 연출했어요.",
+    ),
+    item(
+        id="family_plan2", cat="drama", catLabel="📺 드라마", era="new",
+        svg="family_plan", rating="4.5", tier="👍 시즌2 기대",
+        badges=[{"text": "12/18 20:00", "cls": "hot"}, {"text": "8부작", "cls": "cat"}],
+        title="가족계획 시즌2 — 기억을 고치는 엄마",
+        hook="배두나·백윤식이 다시 뭉쳤다, 쿠팡플레이 8부작",
+        place="쿠팡플레이",
+        scheduleTag="12/18 20:00 공개",
+        meta1Label="공개", meta1Val="12/18(금) 20:00",
+        meta2Label="회차", meta2Val="8부작 (보도 기준)",
+        meta3Label="출연", meta3Val="배두나 · 백윤식 · 박병은 · 로몬",
+        story="사람의 기억을 마음대로 고칠 수 있는 엄마와, 그 능력으로 가족이 된 사람들. 나쁜 사람을 정리하는 일은 늘 칼날처럼 가족에게 돌아옵니다.",
+        desc="시즌1(6부작)에서 기억을 편집하는 엄마 영수(배두나)와 가족이 나쁜 사람들을 상대했죠. 시즌2는 12/18(금) 저녁 8시 공개, 8부작(보도 기준)이고 첫 2주는 2회씩, 이후 매주 1회씩 올라옵니다. 백윤식·박병은·로몬·이수현이 함께해요.",
+    ),
+    item(
+        id="your_ground", cat="drama", catLabel="📺 드라마", era="new",
+        svg="your_ground", rating="4.4", tier="🎄 크리스마스 첫방",
+        badges=[{"text": "12/25 첫방", "cls": "hot"}, {"text": "10부작", "cls": "cat"}],
+        title="너의 그라운드 — 한효주·공명 야구 로맨스",
+        hook="무너진 선수와 전직 변호사 에이전트, 크리스마스에 시작",
+        place="MBC · Viki",
+        scheduleTag="12/25 첫방 · 금토 21:50",
+        meta1Label="편성/회차", meta1Val="MBC 금·토 21:50 · 10부작(보도)",
+        meta2Label="출연", meta2Val="한효주 · 공명 · 성준 · 김신록",
+        meta3Label="첫방", meta3Val="12/25(금) 21:50",
+        story="한 번의 부상으로 커리어가 멈춘 선수와, 그를 다시 그라운드로 보내려는 전직 변호사. 계약서에 적히지 않은 마음이 야구보다 먼저 흔들립니다.",
+        desc="12/25(금) 밤 9시 50분 MBC에서 시작하는 금토드라마예요. 공명이 부상으로 멈춘 야구선수 강해환, 한효주가 전직 변호사 출신 에이전트 서희승을 맡습니다. 10부작(보도 기준), 성준·김신록이 함께하고 해외는 Viki에서 볼 수 있어요.",
+    ),
+    item(
+        id="goblin_drama", cat="drama", catLabel="📺 드라마", era="classic",
+        svg="goblin", rating="4.9", tier="👑 인생작 강추",
+        badges=[{"text": "🏛️ 추억의 레전드", "cls": "classic"}],
+        title="쓸쓸하고 찬란하神 - 도깨비 (2016)",
+        hook="겨울만 되면 다시 찾는 레전드! 공유·김고은·이동욱 명대사와 OST 정주행",
+        place="티빙(TVING) · 넷플릭스",
+        scheduleTag="16부작 · 금토드라마(완결)",
+        meta1Label="편성/회차", meta1Val="tvN 금토드라마 · 총 16부작 (완결)",
+        meta2Label="출연 배우", meta2Val="공유 · 김고은 · 이동욱 · 유인나",
+        meta3Label="다시보기", meta3Val="티빙 · 넷플릭스 스트리밍",
+        story="불멸의 삶을 끝내려면 인간 신부가 필요한 939살 도깨비. 가슴에 꽂힌 검을 뽑을 수 있는 유일한 소녀를 만나면서, 저승사자까지 얽힌 기묘하고 애틋한 동거가 시작됩니다.",
+        desc="날이 추워지고 눈이 오기 시작하면 무조건 1화부터 다시 틀게 되는 겨울 인생 드라마예요. 김은숙 작가 특유의 티키타카와 에일리·크러쉬 OST가 지금 봐도 촌스럽지 않고 완벽합니다.",
+    ),
+    item(
+        id="signal_drama", cat="drama", catLabel="📺 드라마", era="classic",
+        svg="signal", rating="5.0", tier="👑 역대급 강추",
+        badges=[{"text": "🏛️ 추억의 레전드", "cls": "classic"}, {"text": "후속작 방영 중", "cls": "hot"}],
+        title="시그널 (2016) — 한국 수사물 끝판왕",
+        hook="무전기 하나로 이어진 과거와 현재, 후속작 '두번째 시그널' 방영 중",
+        place="티빙(TVING) · 넷플릭스",
+        scheduleTag="16부작 · 금토드라마(완결)",
+        meta1Label="편성/회차", meta1Val="tvN 금토드라마 · 총 16부작 (완결)",
+        meta2Label="출연 배우", meta2Val="이제훈 · 김혜수 · 조진웅",
+        meta3Label="정주행 팁", meta3Val="후속작 전에 1화부터",
+        story="어느 날 밤 11시 23분, 폐기 직전의 낡은 무전기에서 걸려온 목소리! 1989년의 형사와 현재의 프로파일러가 힘을 합쳐 미제 사건의 진범을 쫓기 시작하는데….",
+        desc="\"과거는 바뀔 수 있습니다.\" 실제 미제 사건들을 모티브로 한 치밀한 각본과 배우들의 명연기 덕분에 시간이 지나도 한국 드라마 명작 TOP 3에 빠지지 않는 작품이에요. 지금 tvN에서 후속작 '두번째 시그널'이 방영 중이라, 1기부터 정주행하기 좋은 때입니다.",
+    ),
+
+    # ══════════════ 영화 ══════════════
+    item(
+        id="aot_movie", cat="movie", catLabel="🍿 영화", era="new",
+        img="assets/aot.png", rating="4.9", tier="👑 극장 강추",
+        badges=[{"text": "스탠드 ~12/15", "cls": "hot"}, {"text": "CGV 단독", "cls": "cat"}],
+        title="진격의 거인: 자유의 날개",
+        hook="4DX는 12/13 종료, 캐릭터 스탠드 특전은 15일까지 전국 28곳",
+        place="CGV 단독 상영",
+        scheduleTag="4DX 종료 · 특전 ~12/15",
+        meta1Label="성우/감독", meta1Val="카지 유우키 · 아라키 테츠로",
+        meta2Label="4DX 상영", meta2Val="12/13(일) 종료",
+        meta3Label="스탠드 특전", meta3Val="12/12~15 (전국 28곳)",
+        story="벽 밖에서 맞닥뜨린 거인들의 진짜 실체와 '여성형 거인'의 습격. 절망 속에서 인류의 반격을 외치며 거대한 숲으로 날아오르는 조사병단의 처절한 사투!",
+        desc="4DX 상영은 12/13로 끝났고, 지금 노릴 건 전국 28곳에서 주는 캐릭터 스탠드(12/15까지)예요. 관람 당일 티켓의 종료 시각이 지난 뒤 매표소에서 받고, 용산·영등포·왕십리 등 6곳은 CGV 앱 온라인 신청에 붙은 사람만 받을 수 있어요.",
+        blogUrl=BLOG + "25",
+    ),
+    item(
+        id="dune3", cat="movie", catLabel="🍿 영화", era="new",
+        svg="dune3", rating="5.0", tier="👑 연말 최대작",
+        badges=[{"text": "12/16 개봉", "cls": "hot"}, {"text": "IMAX 3주 독점", "cls": "cat"}],
+        title="듄: 파트 3 — 12월 16일, 세계 최초",
+        hook="한국이 이틀 먼저, 아이맥스는 3주 독점 · 150분",
+        place="극장 (IMAX · 4DX)",
+        scheduleTag="12/16(수) 개봉 · 150분",
+        meta1Label="감독/주연", meta1Val="드니 빌뇌브 · 티모테 샬라메",
+        meta2Label="러닝타임", meta2Val="150분 7초 · 12세",
+        meta3Label="특별관", meta3Val="IMAX 3주 독점 · 65mm 촬영",
+        story="황제가 된 폴, 그러나 권력은 그를 폭군으로 밀어붙입니다. 사막의 예언이 현실이 되는 순간, 가장 사랑한 사람과 가장 먼 곳에 서게 됩니다.",
+        desc="12/16(수) 한국에서 세계 최초로 개봉하고 북미는 12/18이에요. 드니 빌뇌브 감독, 티모테 샬라메·젠데이아·로버트 패틴슨·플로렌스 퓨·안야 테일러 조이·하비에르 바르뎀·제이슨 모모아가 나옵니다. 러닝타임 150분 7초·12세, 65mm 촬영에 150분 중 71분이 확장 화면비. 워너–IMAX 3주 독점으로 국내 아이맥스는 내년 1월 초까지 듄이 가져갑니다.",
+    ),
+    item(
+        id="doomsday", cat="movie", catLabel="🍿 영화", era="new",
+        svg="doomsday", rating="4.8", tier="🔥 같은 날 맞불",
+        badges=[{"text": "12/16 개봉", "cls": "hot"}, {"text": "IMAX 없음", "cls": "cat"}],
+        title="어벤져스: 둠스데이 — 같은 날 맞불",
+        hook="아이언맨이 닥터 둠으로, 아이맥스 대신 인피니티 비전",
+        place="극장 (인피니티 비전·4DX·스크린X)",
+        scheduleTag="12/16(수) 개봉 · 149분",
+        meta1Label="감독/주연", meta1Val="루소 형제 · 로버트 다우니 주니어",
+        meta2Label="러닝타임", meta2Val="149분 36초 · 12세",
+        meta3Label="특별관", meta3Val="IMAX 미상영 · 인피니티 비전",
+        story="여러 세계가 한 점으로 모이고, 오래 영웅이었던 얼굴이 이번엔 재앙의 얼굴로 돌아옵니다. 어벤져스·판타스틱4·엑스맨이 한 화면에 서는 날.",
+        desc="듄: 파트 3와 같은 12/16(수) 개봉이에요. 로버트 다우니 주니어가 이번엔 닥터 둠을 맡고 크리스 에번스·크리스 헴스워스가 돌아옵니다. 러닝타임 149분 36초·12세. 듄이 아이맥스관을 선점해 둠스데이는 국내 아이맥스로 볼 수 없고, 인피니티 비전·돌비·4DX·스크린X에서 상영해요.",
+    ),
+    item(
+        id="hope_movie", cat="movie", catLabel="🍿 영화", era="new",
+        svg="hope", rating="4.7", tier="👑 안방 개봉",
+        badges=[{"text": "넷플릭스 공개", "cls": "hot"}, {"text": "청룡 최우수작품", "cls": "classic"}],
+        title="호프 — 나홍진, 안방으로 온다",
+        hook="극장 460만 관객, 12월 9일 넷플릭스 공개 · 156분",
+        place="넷플릭스",
+        scheduleTag="12/9 공개 · 156분 · 15세",
+        meta1Label="감독/출연", meta1Val="나홍진 · 황정민 · 조인성 · 정호연",
+        meta2Label="러닝타임", meta2Val="156분 · 15세",
+        meta3Label="수상", meta3Val="제47회 청룡 최우수작품상",
+        story="산불이 난 밤, 통신이 끊긴 마을에 호랑이가 내려왔다는 소문. 총을 든 사람과 총이 없는 사람 사이에서 무엇이 더 무서운지 시험대에 오릅니다.",
+        desc="7월 15일 개봉해 460만 관객을 넘긴 나홍진 감독의 SF 스릴러가 12/9 넷플릭스에 올라왔어요. 비무장지대 인근 가상 마을 호포항을 배경으로 황정민(범석)·조인성(성기)·정호연(성애)이 나오고, 테일러 러셀·알리시아 비칸데르·마이클 패스벤더가 합류합니다. 칸 경쟁 부문 초청, 청룡 최우수작품상 수상작.",
+    ),
+    item(
+        id="cross2", cat="movie", catLabel="🍿 영화", era="new",
+        svg="cross2", rating="4.5", tier="👍 크리스마스 추천",
+        badges=[{"text": "12/25 넷플릭스", "cls": "hot"}, {"text": "액션 부부", "cls": "cat"}],
+        title="크로스 2 — 문화재를 되찾아라",
+        hook="황정민·염정아 부부 귀환, 이번엔 국보 환수 작전",
+        place="넷플릭스",
+        scheduleTag="12/25(금) 공개",
+        meta1Label="감독/출연", meta1Val="이명훈 · 황정민 · 염정아",
+        meta2Label="함께", meta2Val="차인표 · 윤경호 · 정만식",
+        meta3Label="전편", meta3Val="크로스 (2024) 글로벌 톱10",
+        story="주부인 척 살던 특수요원과 강력범죄수사대 에이스. 문화재가 사라진 밤, 두 사람의 평범한 저녁이 작전명으로 바뀝니다.",
+        desc="2024년 '크로스' 속편이 12/25(금) 넷플릭스에서 공개돼요. 탈취된 국보급 문화재의 해외 유출을 막는 강무(황정민)·미선(염정아) 부부 작전이고, 대통령 역에 차인표, 비밀 조직 수장에 윤경호가 붙습니다. 전편은 공개 2주 연속 글로벌 톱10 비영어 영화 1위를 했어요.",
+    ),
+    item(
+        id="cgv_perk", cat="movie", catLabel="🍿 영화", era="new",
+        svg="cinema", rating="4.8", tier="🎟️ 꿀팁 강추",
+        badges=[{"text": "관람 당일만", "cls": "hot"}, {"text": "6곳 온라인", "cls": "free"}],
+        title="CGV 특전 받는법 — 재고 확인부터 5단계",
+        hook="영화 끝난 뒤 매표소에서! 용산·왕십리 등 6곳은 앱 온라인 신청만",
+        place="CGV 전국 (6곳 온라인)",
+        scheduleTag="관람 당일 · 종료 시각 이후",
+        meta1Label="지급 기준", meta1Val="티켓 종료 시각 이후 · 당일만",
+        meta2Label="수량", meta2Val="1좌석 1개 · 1회차 최대 8개",
+        meta3Label="재고 확인", meta3Val="CGV앱 → 경품현황",
+        story="영화가 끝나고 매표소로 향하는 그 5분이 특전을 가릅니다. 극장별 재고는 앱에서 미리 보고, 온라인 신청 지점은 관람 전에 목표를 정해 두세요.",
+        desc="CGV 특전은 관람 당일, 티켓에 찍힌 상영 종료 시각이 지난 뒤 매표소에서 받아요. 다음 날부터는 안 되고, 4DX·SCREENX 전용 포스터처럼 상영관 조건이 붙는 특전도 있어요. 용산아이파크몰·영등포타임스퀘어·왕십리·울산삼산·천안터미널·대구 6곳은 현장 수령이 아니라 앱 온라인 선착순 신청에 붙어야 받을 수 있어요.",
+        blogUrl=BLOG + "26",
+    ),
+    item(
+        id="interstellar_movie", cat="movie", catLabel="🍿 영화", era="classic",
+        svg="interstellar", rating="5.0", tier="👑 인생영화 강추",
+        badges=[{"text": "🏛️ 인생 명작", "cls": "classic"}],
+        title="인터스텔라 (Interstellar, 2014)",
+        hook="우주 SF의 정점! IMAX 재개봉 때마다 매진되는 크리스토퍼 놀란 명작",
+        place="넷플릭스 · 쿠팡플레이",
+        scheduleTag="169분 · IMAX 재개봉",
+        meta1Label="주연 배우", meta1Val="매튜 맥커너히 · 앤 해서웨이",
+        meta2Label="감독/음악", meta2Val="크리스토퍼 놀란 · 한스 짐머",
+        meta3Label="러닝/쿠키", meta3Val="169분 · 쿠키 없음",
+        story="식량난으로 멸망해 가는 지구. 딸을 살리기 위해 우주로 떠난 아빠는 '1시간이 지구의 7년'이 되는 행성에 발을 딛고, 시공간을 넘어 돌아올 방법을 찾는데….",
+        desc="한스 짐머의 웅장한 파이프 오르간 음악과 블랙홀·상대성 이론을 눈앞에 펼쳐낸 명작이에요. 개봉한 지 10년이 넘었지만 매년 겨울 다시 꺼내 보고 싶은 영화 1순위로 꼽힙니다.",
+    ),
+
+    # ══════════════ 애니 ══════════════
+    item(
+        id="chiikawa_popup", cat="anime", catLabel="🎬 애니", era="new",
+        svg="chiikawa", rating="4.7", tier="🔥 대세 추천",
+        badges=[{"text": "오픈런/예약", "cls": "hot"}, {"text": "2차 12/17", "cls": "free"}],
+        title="치이카와 클리닉 팝업 & 해피밀 2차",
+        hook="더현대 서울 팝업 예약부터 12월 17일 맥도날드 해피밀 2차까지",
+        place="더현대 서울 · 전국 맥도날드",
+        scheduleTag="팝업 ~1/10 · 해피밀 2차 12/17",
+        meta1Label="원작/캐릭터", meta1Val="나가노 · 치이카와·하치와레",
+        meta2Label="팝업 기간", meta2Val="12/11 ~ 1/10 (예약제)",
+        meta3Label="해피밀 2차", meta3Val="12/17(목) · 4종",
+        story="작고 하찮지만 열심히 풀 뽑고 알바하며 살아가는 쪼꼬미들의 힐링 일상! 현실 고단한 직장인·어른들까지 눈물 흘리며 입덕하게 만드는 치명적 귀여움.",
+        desc="1차(12/10)는 오전 4시에 시작해 오전 중 대부분 매장에서 끝났어요. 2차는 12/17(목)이고 토끼(우사기)·하늘다람쥐(몽가)·시사·헌책방(카니) 4종입니다. 판매 시각과 1인 구매 제한은 아직 확정 발표가 없으니, 전날 밤 매장 재고를 확인하고 가세요.",
+        blogUrl=BLOG + "17",
+    ),
+    item(
+        id="demon_slayer_2026", cat="anime", catLabel="🎬 애니", era="new",
+        img="assets/demon.png", rating="4.8", tier="🔥 기대작",
+        badges=[{"text": "12/20 점프페스타", "cls": "hot"}],
+        title="귀멸의 칼날: 무한성편 2부",
+        hook="12월 20일 점프페스타 무대, 개봉일은 아직 미정 — 3부작 타임라인",
+        place="점프페스타 2027 (12/20)",
+        scheduleTag="12/20 14:40~15:10 (JST)",
+        meta1Label="제작/성우", meta1Val="유포테이블 · 하나에 나츠키",
+        meta2Label="무대 일정", meta2Val="2026-12-20 14:40 JST",
+        meta3Label="개봉", meta3Val="2026년 아님 · 2027년 이후 전망",
+        story="무한성으로 떨어진 귀살대와 상현 혈귀들의 피할 수 없는 최후의 결전! 1부의 충격을 이어받아, 가장 화려하고 눈물 나는 클라이맥스가 이제 막을 올립니다.",
+        desc="전 세계 극장가를 휩쓴 무한성편 3부작의 두 번째 이야기예요. 12월 20일 점프페스타 2027 슈퍼 스테이지(14:40~15:10 JST)는 연재 10주년을 돌아보는 자리이고, 개봉일·티저 공개는 공식 예고가 없습니다. 유포테이블은 2026년 개봉이 아니라고 밝혔으니 2027년 이후로 보세요.",
+    ),
+    item(
+        id="kusuriya_movie", cat="anime", catLabel="🎬 애니", era="new",
+        svg="kusuriya", rating="4.8", tier="🔥 국내 1월 개봉",
+        badges=[{"text": "국내 2027-01", "cls": "free"}, {"text": "일본 12/11", "cls": "cat"}],
+        title="극장판 약사의 혼잣말: 망비의 비보",
+        hook="일본은 12월 11일 개봉, 국내는 내년 1월 — 첫 오리지널 극장판",
+        place="극장 (국내 2027-01)",
+        scheduleTag="일본 12/11 · 국내 1월",
+        meta1Label="원작/제작", meta1Val="일향하 · TOHO animation STUDIO",
+        meta2Label="국내 배급", meta2Val="NEW · 2027-01 개봉",
+        meta3Label="성우", meta3Val="유키 아오이 · 오오츠카 타케오",
+        story="후궁을 떠나 물 위의 도시로. 독을 사랑하는 약사와 가면 쓴 미남이 이번엔 보물의 주인과 시신의 비밀을 따라갑니다.",
+        desc="TV 애니메이션 '약사의 혼잣말' 첫 극장판이에요. 일본에서 12/11 개봉했고 국내는 NEW 배급으로 2027년 1월 개봉이 확정됐습니다(구체적 날짜 미정). 원작자 일향하가 쓴 완전 신작 오리지널 스토리로, 5년 전 후궁에서 숨진 비의 마지막 소원에서 시작해 남쪽 수상도시로 향해요.",
+        blogUrl=BLOG + "12",
+    ),
+    item(
+        id="cyberpunk_nc", cat="anime", catLabel="🎬 애니", era="new",
+        svg="cyberpunk", rating="4.6", tier="🔥 2027 기대작",
+        badges=[{"text": "2027 넷플릭스", "cls": "free"}, {"text": "8편 옴니버스", "cls": "cat"}],
+        title="사이버펑크: 나이트 시티 스토리즈",
+        hook="엣지러너 2가 아니다, 키아누 리브스가 존니 실버핸드로 귀환",
+        place="넷플릭스 (2027)",
+        scheduleTag="2027 공개 · 8편",
+        meta1Label="공개", meta1Val="2027 넷플릭스 독점",
+        meta2Label="구성", meta2Val="8편 옴니버스 · 7개 스튜디오",
+        meta3Label="한국 참여", meta3Val="레드독컬처하우스 · 조영광 감독",
+        story="나이트 시티의 밤은 한 이야기로 끝나지 않습니다. 여덟 개의 단편이 같은 도시를 다른 각도에서 비추고, 그중 한 편에 전설의 록커보이가 다시 섭니다.",
+        desc="TGA 2026에서 처음 공개된 넷플릭스 애니메이션 시리즈예요. '엣지러너 2'와는 다른 8편 옴니버스이고, 키아누 리브스가 'The Pen & The Sword' 편에서 존니 실버핸드로 돌아옵니다. 세계 7개 스튜디오가 나눠 만들었고 국내에서는 레드독컬처하우스와 조영광 감독이 한 편을 맡았어요.",
+        blogUrl=BLOG + "22",
+    ),
+    item(
+        id="changu_movie", cat="anime", catLabel="🎬 애니", era="new",
+        svg="changu", rating="4.3", tier="👨‍👩‍👧 연말 가족",
+        badges=[{"text": "12/3 개봉", "cls": "classic"}, {"text": "전체관람가", "cls": "free"}],
+        title="극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
+        hook="12월 3일 개봉, 100분 · 아이와 같이 보기 좋은 연말 극장 애니",
+        place="극장",
+        scheduleTag="12/3 개봉 · 100분",
+        meta1Label="개봉", meta1Val="2026-12-03",
+        meta2Label="러닝타임", meta2Val="100분 · 전체관람가",
+        meta3Label="장르", meta3Val="애니메이션 · 코미디",
+        story="여름이 아니라 겨울에 찾아온 요괴 바캉스. 짱구와 떡잎마을 친구들이 낯선 세계에서 벌이는 소동이 시작됩니다.",
+        desc="12월 3일 개봉한 극장판이에요. 100분·전체관람가라 연말에 아이와 함께 보기 좋습니다. 극장가에 가족 애니가 드문 시기라 상영관 고르기도 수월해요.",
+    ),
+]
+
+
+PICKS = [
+    {"tag": "오늘 12:00 오픈", "tone": "hot", "title": "실버 팰리스", "line": "사전예약 보상 + 신데렐라 100회 확정", "url": BLOG + "27"},
+    {"tag": "12/16 개봉", "tone": "gold", "title": "듄: 파트 3", "line": "아이맥스 3주 독점 · 150분 7초", "url": BLOG},
+    {"tag": "12/17 2차", "tone": "soon", "title": "치이카와 해피밀", "line": "4종 · 판매 시각은 아직 미정", "url": BLOG + "17"},
+    {"tag": "12/16 업데이트", "tone": "soon", "title": "검은사막 각성 에이전트", "line": "혼령낫 · 쿠폰 3종 기한 확인", "url": BLOG},
+    {"tag": "12/18 파트2", "tone": "gold", "title": "천천히 강렬하게", "line": "9~15회 · 25일 완결", "url": BLOG},
+]
+
+
+# ─────────────────────────── 출력 ───────────────────────────
+def js(v):
+    return json.dumps(v, ensure_ascii=False)
+
+
+def data_items():
+    out = []
+    for it in ITEMS:
+        row = {k: v for k, v in it.items() if k != "img"}
+        out.append(row)
+    return out
+
+
+def data_json():
+    return {
+        "updated_at": UPDATED_AT,
+        "version": VERSION,
+        "picks": PICKS,
+        "items": data_items(),
+    }
+
+
+ITEM_KEYS = [
+    "id", "cat", "catLabel", "era", "img", "svg", "rating", "tier", "badges",
+    "title", "hook", "place", "scheduleTag",
+    "meta1Label", "meta1Val", "meta2Label", "meta2Val", "meta3Label", "meta3Val",
+    "story", "desc", "blogUrl",
+]
+
+
+def js_items():
+    lines = ["let ITEMS = ["]
+    for it in ITEMS:
+        lines.append("  {")
+        for k in ITEM_KEYS:
+            if k == "badges":
+                parts = ["{ text: %s, cls: %s }" % (js(b["text"]), js("badge-" + b["cls"])) for b in it.get("badges", [])]
+                lines.append("    badges: [%s]," % ", ".join(parts))
+            elif k in it and it[k] not in (None, ""):
+                lines.append("    %s: %s," % (k, js(it[k])))
+        lines.append("  },")
+    lines.append("];")
+    return "\n".join(lines)
+
+
+def js_posters():
+    lines = ["const POSTER_SVG = {"]
+    keys = list(POSTERS.keys())
+    for i, k in enumerate(keys):
+        comma = "," if i < len(keys) - 1 else ""
+        lines.append("  %s: `%s`%s" % (k, POSTERS[k], comma))
+    lines.append("};")
+    return "\n".join(lines)
+
+
+def js_picks():
+    lines = ["const PICKS = ["]
+    for i, p in enumerate(PICKS):
+        comma = "," if i < len(PICKS) - 1 else ""
+        lines.append("  { tag: %s, tone: %s, title: %s, line: %s, url: %s }%s" % (
+            js(p["tag"]), js(p["tone"]), js(p["title"]), js(p["line"]), js(p["url"]), comma))
+    lines.append("];")
+    return "\n".join(lines)
+
+
+def splice_html(path):
+    src = io.open(path, encoding="utf-8").read()
+    src, n1 = re.subn(r"const POSTER_SVG = \{.*?\n\};\s*\n\s*const DEFAULT_COVER",
+                      js_posters() + "\n\nconst DEFAULT_COVER", src, count=1, flags=re.S)
+    src, n2 = re.subn(r"let ITEMS = \[.*?\n\];\s*\n\s*// 내장 목록 원본",
+                      js_items() + "\n\n// 내장 목록 원본", src, count=1, flags=re.S)
+    src, n3 = re.subn(r"const PICKS = \[.*?\n\];\n",
+                      js_picks() + "\n", src, count=1, flags=re.S)
+    assert n1 == 1 and n2 == 1 and n3 == 1, (path, n1, n2, n3)
+    io.open(path, "w", encoding="utf-8").write(src)
+
+
+def main():
+    with io.open(os.path.join(ROOT, "docs", "data.json"), "w", encoding="utf-8") as f:
+        json.dump(data_json(), f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    for rel in ("app/src/main/assets/index.html", "../../mini-apps/enter-radar/index.html"):
+        splice_html(os.path.join(ROOT, rel))
+    print("items:", len(ITEMS))
+    for c in ("game", "drama", "movie", "anime"):
+        print(" ", c, sum(1 for i in ITEMS if i["cat"] == c))
+    print("posters:", len(POSTERS))
+
+
+if __name__ == "__main__":
+    main()

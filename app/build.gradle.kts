@@ -3,6 +3,15 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+// 릴리스 서명 키는 저장소에 두지 않는다.
+// 로컬에 keystore.properties(저장소 밖)가 있을 때만 release 빌드에 서명이 붙고,
+// 없으면 지금처럼 unsigned로 빌드된다(CI는 unsigned로 뽑은 뒤 apksigner로 서명).
+val keystorePropsFile = rootProject.file("keystore.properties")
+val keystoreProps = java.util.Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.inputStream().use { keystoreProps.load(it) }
+}
+
 android {
     namespace = "com.gamebebe.enterradar"
     compileSdk = 34
@@ -11,8 +20,19 @@ android {
         applicationId = "com.gamebebe.enterradar"
         minSdk = 24
         targetSdk = 34
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.2.0"
+    }
+
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
@@ -22,6 +42,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (keystorePropsFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
     compileOptions {
