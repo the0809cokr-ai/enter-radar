@@ -16,14 +16,14 @@ if (keystorePropsFile.exists()) {
 
 android {
     namespace = "com.gamebebe.enterradar"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.gamebebe.enterradar"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 4
-        versionName = "1.2.0"
+        targetSdk = 36
+        versionCode = 5
+        versionName = "1.2.1"
     }
 
     signingConfigs {
