@@ -2103,7 +2103,8 @@ function render() {
       if (currentEra === "new" && item.era !== "new") return false;
       if (currentEra === "classic" && item.era !== "classic") return false;
       if (currentEra === "week") {
-        if (!d || d.state === "past" || d.state === "later") return false;
+        if (!d) return false;
+        if (d.state !== "today" && d.state !== "tomorrow" && d.state !== "week" && d.state !== "closing") return false;
       }
       if (favOnly && !isFav(item.id)) return false;
       if (!matchesQuery(item, q)) return false;
