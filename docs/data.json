@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-18T02:00:00+09:00",
-  "version": 7,
+  "version": 8,
   "picks": [
     {
       "tag": "오늘 03:00",
@@ -78,7 +78,10 @@
       "platform": [
         "pc",
         "mobile"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/genshin_73.jpg",
+      "meta4Label": "개발·배급",
+      "meta4Val": "호요버스(HoYoverse)"
     },
     {
       "cat": "game",
@@ -119,7 +122,10 @@
       "platform": [
         "pc",
         "mobile"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/black_desert.jpg",
+      "meta4Label": "개발·배급",
+      "meta4Val": "펄어비스"
     },
     {
       "cat": "game",
@@ -159,7 +165,10 @@
       "keywords": "메이플 메이플스토리 350 울티마 챌린저스",
       "platform": [
         "pc"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/maple_winter.jpg",
+      "meta4Label": "개발·배급",
+      "meta4Val": "넥슨(넥슨코리아)"
     },
     {
       "cat": "game",
@@ -199,7 +208,10 @@
       "keywords": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
       "platform": [
         "pc"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/epic_free.jpg",
+      "meta4Label": "운영",
+      "meta4Val": "밸브(Valve) · 스팀 스토어"
     },
     {
       "cat": "game",
@@ -239,7 +251,10 @@
       "keywords": "에픽 무료게임 마이타임앳샌드락 샌드락 미스터리게임 에픽게임즈",
       "platform": [
         "pc"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/epic_sandrock.jpg",
+      "meta4Label": "개발·배포",
+      "meta4Val": "Pathea Games · 에픽게임즈 스토어"
     },
     {
       "cat": "game",
@@ -279,7 +294,10 @@
       "keywords": "로아 로스트아크 신들의전쟁 사전등록",
       "platform": [
         "pc"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/lostark_showcase.jpg",
+      "meta4Label": "개발·배급",
+      "meta4Val": "스마일게이트 RPG"
     },
     {
       "cat": "game",
@@ -320,7 +338,10 @@
       "platform": [
         "pc",
         "mobile"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/wuwa_40.jpg",
+      "meta4Label": "개발·배급",
+      "meta4Val": "쿠로게임즈(Kuro Games)"
     },
     {
       "cat": "game",
@@ -361,7 +382,10 @@
       "platform": [
         "pc",
         "mobile"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/hsr_48.jpg",
+      "meta4Label": "개발·배급",
+      "meta4Val": "호요버스(HoYoverse)"
     },
     {
       "cat": "game",
@@ -401,7 +425,10 @@
       "keywords": "롤 리그오브레전드 이스포츠 e스포츠 8강 결승 쇼메이커",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/sll_winter.jpg",
+      "meta4Label": "주최·중계",
+      "meta4Val": "SOOP · 종목 리그 오브 레전드(라이엇 게임즈)"
     },
     {
       "cat": "game",
@@ -441,7 +468,10 @@
       "platform": [
         "pc",
         "mobile"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/silver_palace.jpg",
+      "meta4Label": "개발·배급",
+      "meta4Val": "엘리멘타(Elementa)"
     },
     {
       "cat": "game",
@@ -480,7 +510,10 @@
       "keywords": "패스오브엑자일 피오이2 무료",
       "platform": [
         "pc"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/poe2.jpg",
+      "meta4Label": "개발·배급",
+      "meta4Val": "그라인딩 기어 게임즈(GGG)"
     },
     {
       "cat": "game",
@@ -521,7 +554,10 @@
       "platform": [
         "pc",
         "mobile"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/gta6_tga.jpg",
+      "meta4Label": "개발·배급",
+      "meta4Val": "록스타 게임즈 · 테이크투 인터랙티브"
     },
     {
       "cat": "game",
@@ -558,7 +594,10 @@
       "platform": [
         "pc",
         "mobile"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/gear_headset.jpg",
+      "meta4Label": "제조사",
+      "meta4Val": "로지텍 · 하이퍼엑스 · 스틸시리즈"
     },
     {
       "cat": "drama",
@@ -598,7 +637,10 @@
       "keywords": "천천히강렬하게 넷플릭스 송혜교 공유 노희경",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/tantara.jpg",
+      "meta4Label": "유통·플랫폼",
+      "meta4Val": "넷플릭스 (극본 노희경 · 연출 이윤정)"
     },
     {
       "cat": "drama",
@@ -638,7 +680,10 @@
       "keywords": "가족계획 배두나 백윤식 쿠팡플레이",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/family_plan2.jpg",
+      "meta4Label": "유통·플랫폼",
+      "meta4Val": "쿠팡플레이"
     },
     {
       "cat": "drama",
@@ -678,7 +723,10 @@
       "keywords": "기프트 김우빈 야구 웹툰 tvN",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/gift_drama.jpg",
+      "meta4Label": "유통·플랫폼",
+      "meta4Val": "tvN · 티빙 · 넷플릭스 (원작 카카오웹툰)"
     },
     {
       "cat": "drama",
@@ -718,7 +766,10 @@
       "keywords": "신의구슬 안보현 이성민 사극 JTBC",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/sacred_jewel.jpg",
+      "meta4Label": "유통·플랫폼",
+      "meta4Val": "JTBC · 쿠팡플레이 · 아마존 프라임 비디오"
     },
     {
       "cat": "drama",
@@ -758,7 +809,10 @@
       "keywords": "두번째시그널 시그널 이제훈 김혜수 조진웅",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/second_signal.jpg",
+      "meta4Label": "유통·플랫폼",
+      "meta4Val": "tvN · 티빙"
     },
     {
       "cat": "drama",
@@ -798,7 +852,10 @@
       "keywords": "너의그라운드 한효주 공명 야구 MBC",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/your_ground.jpg",
+      "meta4Label": "유통·플랫폼",
+      "meta4Val": "MBC · Viki"
     },
     {
       "cat": "drama",
@@ -830,7 +887,10 @@
       "keywords": "도깨비 공유 김고은 이동욱 겨울",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/goblin_drama.jpg",
+      "meta4Label": "제작·방송",
+      "meta4Val": "화앤담픽처스 · tvN"
     },
     {
       "cat": "drama",
@@ -866,7 +926,10 @@
       "keywords": "시그널 이제훈 김혜수 수사물",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/signal_drama.jpg",
+      "meta4Label": "유통·플랫폼",
+      "meta4Val": "tvN · 티빙 · 넷플릭스"
     },
     {
       "cat": "movie",
@@ -906,7 +969,10 @@
       "keywords": "듄 파트3 듄3 티모테 샬라메 젠데이아 아이맥스 IMAX",
       "platform": [
         "theater"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/dune3.jpg",
+      "meta4Label": "제작·배급",
+      "meta4Val": "레전더리 픽처스 · 워너브라더스"
     },
     {
       "cat": "movie",
@@ -946,7 +1012,10 @@
       "keywords": "어벤져스 마블 닥터둠 다우니 아이언맨",
       "platform": [
         "theater"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/doomsday.jpg",
+      "meta4Label": "제작·배급",
+      "meta4Val": "마블 스튜디오 · 월트디즈니"
     },
     {
       "cat": "movie",
@@ -986,7 +1055,10 @@
       "keywords": "러브액츄얼리 크리스마스 팝업 재개봉",
       "platform": [
         "theater"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/love_actually.jpg",
+      "meta4Label": "제작·배급",
+      "meta4Val": "워킹 타이틀 필름스 · 유니버설"
     },
     {
       "cat": "movie",
@@ -1026,7 +1098,10 @@
       "keywords": "크로스 황정민 염정아 액션",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/cross2.jpg",
+      "meta4Label": "유통·플랫폼",
+      "meta4Val": "넷플릭스 독점"
     },
     {
       "cat": "movie",
@@ -1066,7 +1141,10 @@
       "keywords": "호프 나홍진 조인성 정호연",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/hope_movie.jpg",
+      "meta4Label": "유통·플랫폼",
+      "meta4Val": "넷플릭스 (나홍진 연출)"
     },
     {
       "cat": "movie",
@@ -1102,7 +1180,10 @@
       "keywords": "CGV 특전 굿즈 포스터 재고",
       "platform": [
         "theater"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/cgv_perk.jpg",
+      "meta4Label": "운영",
+      "meta4Val": "CJ CGV"
     },
     {
       "cat": "movie",
@@ -1134,7 +1215,10 @@
       "keywords": "인터스텔라 놀란 한스짐머",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/interstellar_movie.jpg",
+      "meta4Label": "제작·배급",
+      "meta4Val": "싱크로피 픽처스·레전더리 · 파라마운트"
     },
     {
       "cat": "anime",
@@ -1174,7 +1258,10 @@
       "keywords": "스파이패밀리 팝업 합정 부산 애니플러스",
       "platform": [
         "theater"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/spy_family_popup.jpg",
+      "meta4Label": "운영·원작",
+      "meta4Val": "애니플러스샵 · 원작 제작 WIT STUDIO"
     },
     {
       "cat": "anime",
@@ -1214,7 +1301,10 @@
       "keywords": "치이카와 먼작귀 맥도날드 우사기 모몽가 카니 시사",
       "platform": [
         "theater"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/chiikawa_popup.jpg",
+      "meta4Label": "운영",
+      "meta4Val": "한국맥도날드"
     },
     {
       "cat": "anime",
@@ -1254,7 +1344,10 @@
       "keywords": "점프페스타 JUMP 원피스 귀멸 주술회전 나루토",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/jump_festa.jpg",
+      "meta4Label": "주최",
+      "meta4Val": "슈에이샤(주간 소년점프) · 생중계 유튜브·ABEMA"
     },
     {
       "cat": "anime",
@@ -1294,7 +1387,10 @@
       "keywords": "주술회전 전시 홍대 덕스 사멸회유",
       "platform": [
         "theater"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/jujutsu_exhibition.jpg",
+      "meta4Label": "주최·주관",
+      "meta4Val": "애니메이션 주술회전展 홍대 (DUEX) · 예매 YES24·NOL"
     },
     {
       "cat": "anime",
@@ -1329,7 +1425,10 @@
       "keywords": "귀멸의칼날 무한성 2부 유포테이블",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/demon_slayer_2026.jpg",
+      "meta4Label": "제작",
+      "meta4Val": "유포테이블(ufotable)"
     },
     {
       "cat": "anime",
@@ -1369,7 +1468,10 @@
       "keywords": "천사의알 오시이마모루 아마노 4K",
       "platform": [
         "theater"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/angels_egg.jpg",
+      "meta4Label": "제작·배급",
+      "meta4Val": "Studio DEEN · 국내 수입·배급 판씨네마"
     },
     {
       "cat": "anime",
@@ -1405,7 +1507,10 @@
       "keywords": "약사의혼잣말 극장판 망비",
       "platform": [
         "theater"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/kusuriya_movie.jpg",
+      "meta4Label": "제작·배급",
+      "meta4Val": "TOHO animation STUDIO · 국내 배급 NEW"
     },
     {
       "cat": "anime",
@@ -1445,7 +1550,10 @@
       "keywords": "짱구 극장판 요괴 가족",
       "platform": [
         "theater"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/changu_movie.jpg",
+      "meta4Label": "제작·배급",
+      "meta4Val": "신에이 동화·ADK · 국내 배급 CJ ENM"
     },
     {
       "cat": "anime",
@@ -1481,7 +1589,10 @@
       "keywords": "사이버펑크 나이트시티 엣지러너 키아누리브스",
       "platform": [
         "ott"
-      ]
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/cyberpunk_nc.jpg",
+      "meta4Label": "유통·제작",
+      "meta4Val": "넷플릭스 · 7개 스튜디오(국내 레드독컬처하우스)"
     }
   ]
 }

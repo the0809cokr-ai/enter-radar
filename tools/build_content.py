@@ -18,7 +18,10 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
 UPDATED_AT = "2026-12-18T02:00:00+09:00"
-VERSION = 7
+VERSION = 8
+
+# 카드 썸네일 이미지: docs/images/<id>.jpg (800x450 JPEG)
+IMG_BASE = "https://the0809cokr-ai.github.io/enter-radar/images/"
 
 
 # ─────────────────────────── 포스터 SVG ───────────────────────────
@@ -1024,6 +1027,56 @@ for _it in ITEMS:
         _it["platform"] = _pt
 
 
+# ──────────────────── 카드 썸네일 · 제작/개발사 ────────────────────
+# 썸네일은 docs/images/<id>.jpg 로 전부 넣어 두었다(37편 전부).
+# company = 상세 창의 추가 정보 행 (라벨, 값).
+COMPANY = {
+    "genshin_73": ("개발·배급", "호요버스(HoYoverse)"),
+    "black_desert": ("개발·배급", "펄어비스"),
+    "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
+    "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
+    "epic_sandrock": ("개발·배포", "Pathea Games · 에픽게임즈 스토어"),
+    "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
+    "wuwa_40": ("개발·배급", "쿠로게임즈(Kuro Games)"),
+    "hsr_48": ("개발·배급", "호요버스(HoYoverse)"),
+    "sll_winter": ("주최·중계", "SOOP · 종목 리그 오브 레전드(라이엇 게임즈)"),
+    "silver_palace": ("개발·배급", "엘리멘타(Elementa)"),
+    "poe2": ("개발·배급", "그라인딩 기어 게임즈(GGG)"),
+    "gta6_tga": ("개발·배급", "록스타 게임즈 · 테이크투 인터랙티브"),
+    "gear_headset": ("제조사", "로지텍 · 하이퍼엑스 · 스틸시리즈"),
+    "tantara": ("유통·플랫폼", "넷플릭스 (극본 노희경 · 연출 이윤정)"),
+    "family_plan2": ("유통·플랫폼", "쿠팡플레이"),
+    "gift_drama": ("유통·플랫폼", "tvN · 티빙 · 넷플릭스 (원작 카카오웹툰)"),
+    "sacred_jewel": ("유통·플랫폼", "JTBC · 쿠팡플레이 · 아마존 프라임 비디오"),
+    "second_signal": ("유통·플랫폼", "tvN · 티빙"),
+    "your_ground": ("유통·플랫폼", "MBC · Viki"),
+    "goblin_drama": ("제작·방송", "화앤담픽처스 · tvN"),
+    "signal_drama": ("유통·플랫폼", "tvN · 티빙 · 넷플릭스"),
+    "dune3": ("제작·배급", "레전더리 픽처스 · 워너브라더스"),
+    "doomsday": ("제작·배급", "마블 스튜디오 · 월트디즈니"),
+    "love_actually": ("제작·배급", "워킹 타이틀 필름스 · 유니버설"),
+    "cross2": ("유통·플랫폼", "넷플릭스 독점"),
+    "hope_movie": ("유통·플랫폼", "넷플릭스 (나홍진 연출)"),
+    "cgv_perk": ("운영", "CJ CGV"),
+    "interstellar_movie": ("제작·배급", "싱크로피 픽처스·레전더리 · 파라마운트"),
+    "spy_family_popup": ("운영·원작", "애니플러스샵 · 원작 제작 WIT STUDIO"),
+    "chiikawa_popup": ("운영", "한국맥도날드"),
+    "jump_festa": ("주최", "슈에이샤(주간 소년점프) · 생중계 유튜브·ABEMA"),
+    "jujutsu_exhibition": ("주최·주관", "애니메이션 주술회전展 홍대 (DUEX) · 예매 YES24·NOL"),
+    "demon_slayer_2026": ("제작", "유포테이블(ufotable)"),
+    "angels_egg": ("제작·배급", "Studio DEEN · 국내 수입·배급 판씨네마"),
+    "kusuriya_movie": ("제작·배급", "TOHO animation STUDIO · 국내 배급 NEW"),
+    "changu_movie": ("제작·배급", "신에이 동화·ADK · 국내 배급 CJ ENM"),
+    "cyberpunk_nc": ("유통·제작", "넷플릭스 · 7개 스튜디오(국내 레드독컬처하우스)"),
+}
+
+for _it in ITEMS:
+    _it["imageUrl"] = IMG_BASE + _it["id"] + ".jpg"
+    _co = COMPANY.get(_it["id"])
+    if _co:
+        _it["meta4Label"], _it["meta4Val"] = _co
+
+
 # ─────────────────────────── 출력 ───────────────────────────
 def js(v):
     return json.dumps(v, ensure_ascii=False)
@@ -1047,9 +1100,10 @@ def data_json():
 
 
 ITEM_KEYS = [
-    "id", "cat", "catLabel", "era", "img", "svg", "rating", "tier", "badges",
+    "id", "cat", "catLabel", "era", "img", "imageUrl", "svg", "rating", "tier", "badges",
     "title", "hook", "place", "scheduleTag",
     "meta1Label", "meta1Val", "meta2Label", "meta2Val", "meta3Label", "meta3Val",
+    "meta4Label", "meta4Val",
     "story", "desc", "keywords", "platform", "eventDate", "eventEnd", "eventLabel", "eventOpen", "blogUrl",
 ]
 
