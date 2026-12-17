@@ -144,7 +144,7 @@
         }
       ],
       "scheduleTag": "12/17(목) 03:00~09:00 점검",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/35",
       "id": "maple_winter",
       "svg": "maple",
       "title": "메이플스토리 겨울 업데이트 — 12월 17일 점검 완료, 최고 레벨 350",
@@ -166,6 +166,7 @@
       "platform": [
         "pc"
       ],
+      "blogCta": "메이플 점검 글 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/maple_winter.jpg",
       "meta4Label": "개발·배급",
       "meta4Val": "넥슨(넥슨코리아)"
@@ -187,7 +188,7 @@
         }
       ],
       "scheduleTag": "12/18 03:00 ~ 2027-01-05 03:00 · 18일",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/40",
       "id": "epic_free",
       "svg": "epic",
       "title": "스팀 겨울세일 — 12월 18일 새벽 3시 시작, 18일간",
@@ -209,6 +210,7 @@
       "platform": [
         "pc"
       ],
+      "blogCta": "12월 총정리에서 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/epic_free.jpg",
       "meta4Label": "운영",
       "meta4Val": "밸브(Valve) · 스팀 스토어"
@@ -273,7 +275,7 @@
         }
       ],
       "scheduleTag": "12/19(토) 16:00 콘서트 · 16:40 업데이트 발표",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/category/%EC%8B%A0%EC%9E%91%C2%B7%ED%8C%A8%EC%B9%98%20%EC%86%8C%EC%8B%9D",
       "id": "lostark_showcase",
       "svg": "lostark",
       "title": "로스트아크 2026 윈터 쇼케이스 — 12/19 16:40 '신들의 전쟁'",
@@ -295,6 +297,7 @@
       "platform": [
         "pc"
       ],
+      "blogCta": "신작·패치 소식 더 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/lostark_showcase.jpg",
       "meta4Label": "개발·배급",
       "meta4Val": "스마일게이트 RPG"
@@ -316,7 +319,7 @@
         }
       ],
       "scheduleTag": "사전 다운로드 12/20 11:00 · 점검 12/22 05:00~12:00",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/category/%EC%8B%A0%EC%9E%91%C2%B7%ED%8C%A8%EC%B9%98%20%EC%86%8C%EC%8B%9D",
       "id": "wuwa_40",
       "svg": "wuwa40",
       "title": "명조 4.0 — 사전 다운로드 12/20 11시, 점검 12/22 05~12시",
@@ -339,6 +342,7 @@
         "pc",
         "mobile"
       ],
+      "blogCta": "신작·패치 소식 더 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/wuwa_40.jpg",
       "meta4Label": "개발·배급",
       "meta4Val": "쿠로게임즈(Kuro Games)"
@@ -360,7 +364,7 @@
         }
       ],
       "scheduleTag": "12/23(수) 업데이트 · 픽업 ~2027-02-01",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/category/%EC%8B%A0%EC%9E%91%C2%B7%ED%8C%A8%EC%B9%98%20%EC%86%8C%EC%8B%9D",
       "id": "hsr_48",
       "svg": "hsr48",
       "title": "스타레일 4.8 '필름에서 온 여행객' — 12/23, 젠레스 존 제로 콜라보",
@@ -383,6 +387,7 @@
         "pc",
         "mobile"
       ],
+      "blogCta": "신작·패치 소식 더 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/hsr_48.jpg",
       "meta4Label": "개발·배급",
       "meta4Val": "호요버스(HoYoverse)"
@@ -616,7 +621,7 @@
         }
       ],
       "scheduleTag": "파트2 12/18(금) 17:00 · 파트3 12/25(금) 17:00 · 매주 금 공개",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "tantara",
       "svg": "tantara",
       "title": "천천히 강렬하게 — 파트2 12월 18일 17시 공개",
@@ -638,6 +643,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/tantara.jpg",
       "meta4Label": "유통·플랫폼",
       "meta4Val": "넷플릭스 (극본 노희경 · 연출 이윤정)"
@@ -659,7 +665,7 @@
         }
       ],
       "scheduleTag": "12/18(금) 20:00 공개 · 매주 금요일",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "family_plan2",
       "svg": "family_plan",
       "title": "가족계획 시즌2 — 오늘 저녁 8시 공개, 기억을 고치는 엄마",
@@ -681,6 +687,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/family_plan2.jpg",
       "meta4Label": "유통·플랫폼",
       "meta4Val": "쿠팡플레이"
@@ -702,7 +709,7 @@
         }
       ],
       "scheduleTag": "12/5 첫방 · 토일 21:10 · 5회 12/19",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "gift_drama",
       "svg": "gift_drama",
       "title": "기프트 — 전국 꼴찌 야구부의 한 시즌",
@@ -724,6 +731,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/gift_drama.jpg",
       "meta4Label": "유통·플랫폼",
       "meta4Val": "tvN · 티빙 · 넷플릭스 (원작 카카오웹툰)"
@@ -745,7 +753,7 @@
         }
       ],
       "scheduleTag": "12/5 첫방 · 토 22:40 / 일 22:30",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "sacred_jewel",
       "svg": "sacred_jewel",
       "title": "신의 구슬 — 1258년 고려, 보주 호송대",
@@ -767,6 +775,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/sacred_jewel.jpg",
       "meta4Label": "유통·플랫폼",
       "meta4Val": "JTBC · 쿠팡플레이 · 아마존 프라임 비디오"
@@ -788,7 +797,7 @@
         }
       ],
       "scheduleTag": "12/7 첫방 · 월화 22:00 · 6회 12/21",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "second_signal",
       "svg": "second_signal",
       "title": "두번째 시그널 — 무전기가 다시 울린다",
@@ -810,6 +819,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/second_signal.jpg",
       "meta4Label": "유통·플랫폼",
       "meta4Val": "tvN · 티빙"
@@ -831,7 +841,7 @@
         }
       ],
       "scheduleTag": "12/25 첫방 · 금토 21:50",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "your_ground",
       "svg": "your_ground",
       "title": "너의 그라운드 — 한효주·공명 야구 로맨스",
@@ -853,6 +863,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/your_ground.jpg",
       "meta4Label": "유통·플랫폼",
       "meta4Val": "MBC · Viki"
@@ -870,7 +881,7 @@
         }
       ],
       "scheduleTag": "금·토 20:00 · 16부작(완결)",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "goblin_drama",
       "svg": "goblin",
       "title": "쓸쓸하고 찬란하神 - 도깨비 (2016)",
@@ -888,6 +899,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/goblin_drama.jpg",
       "meta4Label": "제작·방송",
       "meta4Val": "화앤담픽처스 · tvN"
@@ -909,7 +921,7 @@
         }
       ],
       "scheduleTag": "금·토 20:30 · 16부작(완결)",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "signal_drama",
       "svg": "signal",
       "title": "시그널 (2016) — 한국 수사물 끝판왕",
@@ -927,6 +939,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/signal_drama.jpg",
       "meta4Label": "유통·플랫폼",
       "meta4Val": "tvN · 티빙 · 넷플릭스"
@@ -1034,7 +1047,7 @@
         }
       ],
       "scheduleTag": "12/23(수) 재개봉 · 130분 · 15세",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/36",
       "id": "love_actually",
       "svg": "loveactually",
       "title": "러브 액츄얼리 재개봉 12월 23일 — GV 20일, 팝업도 20일까지",
@@ -1056,6 +1069,7 @@
       "platform": [
         "theater"
       ],
+      "blogCta": "러브 액츄얼리 재개봉 글 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/love_actually.jpg",
       "meta4Label": "제작·배급",
       "meta4Val": "워킹 타이틀 필름스 · 유니버설"
@@ -1077,7 +1091,7 @@
         }
       ],
       "scheduleTag": "12/25(금) 공개 · 113분 · 15세",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "cross2",
       "svg": "cross2",
       "title": "크로스 2 — 12월 25일 넷플릭스, 113분 액션",
@@ -1099,6 +1113,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/cross2.jpg",
       "meta4Label": "유통·플랫폼",
       "meta4Val": "넷플릭스 독점"
@@ -1120,7 +1135,7 @@
         }
       ],
       "scheduleTag": "12/9 공개 · 156분 · 15세",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "hope_movie",
       "svg": "hope",
       "title": "호프 — 나홍진, 안방으로 온다",
@@ -1142,6 +1157,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/hope_movie.jpg",
       "meta4Label": "유통·플랫폼",
       "meta4Val": "넷플릭스 (나홍진 연출)"
@@ -1198,7 +1214,7 @@
         }
       ],
       "scheduleTag": "169분 · IMAX 재개봉",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
       "id": "interstellar_movie",
       "svg": "interstellar",
       "title": "인터스텔라 (Interstellar, 2014)",
@@ -1216,6 +1232,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/interstellar_movie.jpg",
       "meta4Label": "제작·배급",
       "meta4Val": "싱크로피 픽처스·레전더리 · 파라마운트"
@@ -1323,7 +1340,7 @@
         }
       ],
       "scheduleTag": "12/19(토)~20(일) · 마쿠하리 멧세",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/28",
       "id": "jump_festa",
       "svg": "jumpfesta",
       "title": "점프페스타 2027 — 내일 개막, 12월 19~20일 시간표·무료 생중계",
@@ -1345,6 +1362,7 @@
       "platform": [
         "ott"
       ],
+      "blogCta": "점프페스타 무대 소식 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/jump_festa.jpg",
       "meta4Label": "주최",
       "meta4Val": "슈에이샤(주간 소년점프) · 생중계 유튜브·ABEMA"
@@ -1366,7 +1384,7 @@
         }
       ],
       "scheduleTag": "전시 ~2027-02-28 · 팝업 ~12/27",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/pages/collab-popup-calendar",
       "id": "jujutsu_exhibition",
       "svg": "jujutsu",
       "title": "주술회전 전시회 홍대 — 성인 26,000원, 팝업은 27일까지",
@@ -1388,6 +1406,7 @@
       "platform": [
         "theater"
       ],
+      "blogCta": "콜라보·팝업 달력 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/jujutsu_exhibition.jpg",
       "meta4Label": "주최·주관",
       "meta4Val": "애니메이션 주술회전展 홍대 (DUEX) · 예매 YES24·NOL"
@@ -1447,7 +1466,7 @@
         }
       ],
       "scheduleTag": "12/30(수) 개봉 · 프리미어 GV 12/23",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/category/%EC%95%A0%EB%8B%88%C2%B7%EC%84%9C%EB%B8%8C%EC%BB%AC%EC%B2%98",
       "id": "angels_egg",
       "svg": "angelsegg",
       "title": "천사의 알 4K — 12월 30일 국내 첫 극장 개봉",
@@ -1469,6 +1488,7 @@
       "platform": [
         "theater"
       ],
+      "blogCta": "애니 소식 더 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/angels_egg.jpg",
       "meta4Label": "제작·배급",
       "meta4Val": "Studio DEEN · 국내 수입·배급 판씨네마"
@@ -1529,7 +1549,7 @@
         }
       ],
       "scheduleTag": "12/3 개봉 · 100분",
-      "blogUrl": "https://gamebebe.tistory.com/",
+      "blogUrl": "https://gamebebe.tistory.com/category/%EC%95%A0%EB%8B%88%C2%B7%EC%84%9C%EB%B8%8C%EC%BB%AC%EC%B2%98",
       "id": "changu_movie",
       "svg": "changu",
       "title": "극장판 짱구는 못말려: 기기괴괴! 나의 요괴 바캉스",
@@ -1551,6 +1571,7 @@
       "platform": [
         "theater"
       ],
+      "blogCta": "애니 소식 더 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/changu_movie.jpg",
       "meta4Label": "제작·배급",
       "meta4Val": "신에이 동화·ADK · 국내 배급 CJ ENM"

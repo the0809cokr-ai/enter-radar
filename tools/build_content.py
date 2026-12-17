@@ -1084,7 +1084,45 @@ SLOT_KW = {
     "jump_festa": "토요일 일요일 토일 12/19 12/20 생중계",
 }
 
+# 블로그 첫 화면으로 가던 카드를 실제 관련 페이지로 보낸다.
+# (개별 글이 있으면 그 글 번호, 없으면 달력 허브·카테고리 — 모두 200 OK 확인)
+CAT_NEW = "https://gamebebe.tistory.com/category/%EC%8B%A0%EC%9E%91%C2%B7%ED%8C%A8%EC%B9%98%20%EC%86%8C%EC%8B%9D"
+CAT_ANIME = "https://gamebebe.tistory.com/category/%EC%95%A0%EB%8B%88%C2%B7%EC%84%9C%EB%B8%8C%EC%BB%AC%EC%B2%98"
+MONTH_HUB = BLOG + "pages/hyeyeok-2026-12"
+POPUP_CAL = BLOG + "pages/collab-popup-calendar"
+BLOG_LINK = {
+    # 개별 글 (실제 발행됨)
+    "maple_winter": (BLOG + "35", "메이플 점검 글 보기 →"),
+    "love_actually": (BLOG + "36", "러브 액츄얼리 재개봉 글 보기 →"),
+    "epic_free": (BLOG + "40", "12월 총정리에서 보기 →"),
+    "jump_festa": (BLOG + "28", "점프페스타 무대 소식 보기 →"),
+    # 게임 업데이트 소식 허브
+    "lostark_showcase": (CAT_NEW, "신작·패치 소식 더 보기 →"),
+    "wuwa_40": (CAT_NEW, "신작·패치 소식 더 보기 →"),
+    "hsr_48": (CAT_NEW, "신작·패치 소식 더 보기 →"),
+    # 애니 소식 허브
+    "angels_egg": (CAT_ANIME, "애니 소식 더 보기 →"),
+    "changu_movie": (CAT_ANIME, "애니 소식 더 보기 →"),
+    # 팝업·전시 달력
+    "jujutsu_exhibition": (POPUP_CAL, "콜라보·팝업 달력 보기 →"),
+    # 아직 개별 글이 없는 드라마·영화 → 12월 총정리 허브
+    "tantara": (MONTH_HUB, "12월 총정리 보기 →"),
+    "family_plan2": (MONTH_HUB, "12월 총정리 보기 →"),
+    "gift_drama": (MONTH_HUB, "12월 총정리 보기 →"),
+    "sacred_jewel": (MONTH_HUB, "12월 총정리 보기 →"),
+    "second_signal": (MONTH_HUB, "12월 총정리 보기 →"),
+    "your_ground": (MONTH_HUB, "12월 총정리 보기 →"),
+    "goblin_drama": (MONTH_HUB, "12월 총정리 보기 →"),
+    "signal_drama": (MONTH_HUB, "12월 총정리 보기 →"),
+    "cross2": (MONTH_HUB, "12월 총정리 보기 →"),
+    "hope_movie": (MONTH_HUB, "12월 총정리 보기 →"),
+    "interstellar_movie": (MONTH_HUB, "12월 총정리 보기 →"),
+}
+
 for _it in ITEMS:
+    _bl = BLOG_LINK.get(_it["id"])
+    if _bl:
+        _it["blogUrl"], _it["blogCta"] = _bl
     _kw = SLOT_KW.get(_it["id"])
     if _kw:
         _it["keywords"] = ((_it.get("keywords") or "") + " " + _kw).strip()
@@ -1121,7 +1159,7 @@ ITEM_KEYS = [
     "title", "hook", "place", "scheduleTag",
     "meta1Label", "meta1Val", "meta2Label", "meta2Val", "meta3Label", "meta3Val",
     "meta4Label", "meta4Val",
-    "story", "desc", "keywords", "platform", "eventDate", "eventEnd", "eventLabel", "eventOpen", "blogUrl",
+    "story", "desc", "keywords", "platform", "eventDate", "eventEnd", "eventLabel", "eventOpen", "blogUrl", "blogCta",
 ]
 
 
