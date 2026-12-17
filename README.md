@@ -5,19 +5,30 @@
 
 ## APK 받기
 
-빌드된 릴리스 APK(v1.2.0, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
+빌드된 릴리스 APK(v1.2.3, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
 내려받아 설치할 수 있습니다(로그인 필요 없음).
 
 ```
-https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.0.apk
+https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.3.apk
 ```
+
+## v1.2.3에서 달라진 것
+
+- **실시간 검색**: 제목·줄거리·배우·OTT·키워드(예: 김우빈, 넷플릭스, 스팀)를 치는 대로 걸러요.
+  카테고리 탭·서브 필터와 같이 동작하고, 결과 편수·검색어 지우기·빈 결과 안내(추천 키워드)가 붙었습니다.
+- **D-day 배지**: 일정 카드 왼쪽 아래에 `오늘`·`내일`·`이번 주 · D-3`·`D-12`·`진행 중`·`지난 일정`이 뜨고,
+  지난 일정은 목록 아래 `🗂️ 지난 일정`으로 모입니다. `📅 이번 주 일정` 필터도 추가했습니다.
+- **공유하기**: 카드 상세에서 `📤 공유하기`를 누르면 Android `Intent.ACTION_SEND`로 카톡·문자에
+  제목·날짜·장소·한 줄 소개·링크가 바로 들어갑니다(웹에서는 Web Share/복사로 대체).
+- 일정은 `docs/data.json`의 `eventDate`(다음 일정) · `eventEnd`(기간 끝) · `eventLabel`(일정 이름)로 관리합니다.
+  `eventOpen: true`는 개봉·공개처럼 날짜가 지나도 계속되는 항목이라 `지난 일정`으로 밀지 않습니다.
 
 ## 구조
 
 ```
-app/                      안드로이드 앱 (Kotlin, AGP 8.5.2, compileSdk 34)
+app/                      안드로이드 앱 (Kotlin, AGP 8.5.2, compileSdk 36)
   src/main/assets/        앱 화면(HTML/CSS/JS) + 작품 이미지
-  src/main/java/...       WebView 를 띄우는 MainActivity
+  src/main/java/...       WebView 를 띄우는 MainActivity (+ 공유 JS 브리지)
 docs/data.json            앱이 읽는 목록 데이터(JSON)
 .github/workflows/        푸시할 때마다 APK/AAB 를 만드는 GitHub Actions
 ```

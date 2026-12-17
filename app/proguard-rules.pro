@@ -3,4 +3,8 @@
 -keep class com.google.android.gms.ads.** { *; }
 -dontwarn com.google.android.gms.ads.**
 
-# WebView에서 JavaScript 인터페이스를 쓰지 않으므로 추가 규칙 없음
+# WebView 페이지가 window.AndroidShare.shareText(...) 로 부르는 메서드가
+# R8에서 이름이 바뀌거나 지워지지 않게 유지한다(공유하기 버튼).
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
