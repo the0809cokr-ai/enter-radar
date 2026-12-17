@@ -14,8 +14,11 @@
     --border: #E4E1D8;
     --accent: #E11D48;
     --accent-soft: #FFE4E6;
-    --gold: #C08A2E;
-    --gold-soft: #FEF3C7;
+    --gold: #A5711A;
+    --gold-soft: #F7E7B4;
+    --gold-light: #8A5F12;
+    --gold-line: rgba(192, 138, 46, 0.42);
+    --gold-glow: rgba(192, 138, 46, 0.16);
     --teal: #0F766E;
     --teal-soft: #CCFBF1;
     --ad-bg: #E7E5E4;
@@ -31,8 +34,11 @@
       --border: #272B3A;
       --accent: #FB7185;
       --accent-soft: rgba(225, 29, 72, 0.22);
-      --gold: #FBBF24;
-      --gold-soft: rgba(251, 191, 36, 0.18);
+      --gold: #C08A2E;
+      --gold-soft: rgba(192, 138, 46, 0.18);
+      --gold-light: #F7E7B4;
+      --gold-line: rgba(192, 138, 46, 0.46);
+      --gold-glow: rgba(247, 231, 180, 0.14);
       --teal: #2DD4BF;
       --teal-soft: rgba(45, 212, 191, 0.18);
       --ad-bg: #1E222D;
@@ -43,7 +49,8 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    background: var(--bg);
+    background: radial-gradient(140% 52% at 50% -8%, rgba(192, 138, 46, 0.10), rgba(192, 138, 46, 0) 72%), var(--bg);
+    background-attachment: fixed; background-repeat: no-repeat;
     color: var(--text);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     line-height: 1.5;
@@ -59,6 +66,14 @@
     border-bottom: 1px solid var(--border);
     padding: 14px 16px 10px;
     backdrop-filter: blur(10px);
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(192, 138, 46, 0.75), rgba(247, 231, 180, 0.35), transparent);
+    pointer-events: none;
   }
   .header-top {
     display: flex;
@@ -78,20 +93,29 @@
     font-size: 24px;
     letter-spacing: -0.02em;
     margin: 0;
+    background: linear-gradient(96deg, #F7E7B4 0%, #E2B765 38%, #C08A2E 72%, #A5711A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.22));
   }
   .brand-dot {
     display: inline-block;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--accent);
+    background: linear-gradient(180deg, #F7E7B4, #C08A2E);
+    box-shadow: 0 0 0 3px var(--gold-glow), 0 0 9px rgba(192, 138, 46, 0.55);
     margin-left: 2px;
   }
   .brand-date {
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 13px;
-    color: var(--text-sub);
-    font-weight: 600;
+    color: var(--gold-light);
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    opacity: 0.92;
   }
   .fav-toggle {
     border: 1px solid var(--border);
@@ -107,9 +131,10 @@
     gap: 5px;
   }
   .fav-toggle.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
+    background: linear-gradient(180deg, #E7C071, #C08A2E);
+    color: #1A1206;
+    border-color: #C08A2E;
+    box-shadow: 0 2px 10px rgba(192, 138, 46, 0.3);
   }
 
   /* Search & Tabs */
@@ -132,7 +157,7 @@
     font-family: inherit;
     outline: none;
   }
-  .search-input:focus { border-color: var(--accent); }
+  .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-glow); }
   .search-icon {
     position: absolute;
     left: 12px;
@@ -162,9 +187,10 @@
     cursor: pointer;
   }
   .tab.active {
-    background: var(--text);
-    color: var(--bg);
-    border-color: var(--text);
+    background: linear-gradient(180deg, #EDD08F, #C08A2E);
+    color: #241705;
+    border-color: #C08A2E;
+    box-shadow: 0 2px 10px rgba(192, 138, 46, 0.28);
   }
 
   .sub-filters {
@@ -192,7 +218,8 @@
   }
   .pill.active {
     background: var(--gold-soft);
-    color: var(--gold);
+    color: var(--gold-light);
+    box-shadow: inset 0 0 0 1px var(--gold-line);
   }
 
   /* 오늘의 픽 · 마감 임박 */
@@ -222,11 +249,12 @@
     font-family: 'Pretendard', sans-serif;
     font-size: 11.5px;
     font-weight: 800;
-    color: var(--accent);
-    background: var(--accent-soft);
+    color: var(--gold-light);
+    background: var(--gold-glow);
     border-radius: 6px;
     padding: 3px 7px;
     letter-spacing: 0;
+    box-shadow: inset 0 0 0 1px var(--gold-line);
   }
   .pick-row {
     display: flex;
@@ -247,9 +275,10 @@
     gap: 6px;
     text-decoration: none;
     color: #F6EFDF;
-    background: #00051C;
-    border: 1px solid rgba(231, 185, 82, 0.34);
+    background: linear-gradient(158deg, #080B1D 0%, #0A0E22 58%, #14100A 100%);
+    border: 1px solid rgba(192, 138, 46, 0.5);
     border-radius: 16px;
+    box-shadow: inset 0 0 0 1px rgba(247, 231, 180, 0.07), 0 6px 18px rgba(0, 0, 0, 0.26);
     padding: 13px 14px 12px;
     overflow: hidden;
   }
@@ -260,7 +289,7 @@
     right: -34px;
     width: 128px;
     height: 128px;
-    background: radial-gradient(circle, rgba(231, 185, 82, 0.3), transparent 68%);
+    background: radial-gradient(circle, rgba(247, 231, 180, 0.26), transparent 68%);
     pointer-events: none;
   }
   .pick:active { transform: scale(0.985); }
@@ -299,7 +328,7 @@
     padding-top: 4px;
     font-size: 12px;
     font-weight: 800;
-    color: #E7B952;
+    color: #F7E7B4;
     position: relative;
     z-index: 1;
   }
@@ -379,6 +408,7 @@
     aspect-ratio: 16 / 9;
     background: #111;
     overflow: hidden;
+    box-shadow: inset 0 -1px 0 rgba(192, 138, 46, 0.26);
   }
   .card-cover img,
   .card-cover svg {
@@ -417,8 +447,8 @@
     position: absolute;
     bottom: 10px;
     right: 10px;
-    background: rgba(15, 15, 20, 0.84);
-    color: #FBBF24;
+    background: rgba(12, 11, 8, 0.84);
+    color: #F7E7B4;
     font-size: 12px;
     font-weight: 800;
     padding: 4px 9px;
@@ -427,7 +457,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    border: 1px solid rgba(251, 191, 36, 0.35);
+    border: 1px solid rgba(192, 138, 46, 0.55);
   }
   .rating-pill .tier {
     color: #fff;
@@ -532,7 +562,7 @@
     position: absolute;
     top: 12px;
     right: 12px;
-    border: none;
+    border: 1px solid rgba(247, 231, 180, 0.28);
     background: rgba(0,0,0,0.6);
     color: #fff;
     width: 34px;
@@ -604,8 +634,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--accent);
-    color: #fff;
+    background: linear-gradient(180deg, #EDD08F, #C08A2E);
+    color: #201403;
+    box-shadow: 0 4px 14px rgba(192, 138, 46, 0.28);
     text-decoration: none;
     border: none;
     border-radius: 12px;
@@ -716,7 +747,8 @@
     margin: 8px 0 0;
     font-size: 12.5px;
     font-weight: 800;
-    color: var(--text-sub);
+    color: var(--gold-light);
+    opacity: 0.9;
   }
   .grid-sep::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 
