@@ -615,15 +615,15 @@
           "cls": "cat"
         }
       ],
-      "scheduleTag": "파트2 12/18 17:00 · 파트3 12/25 (모두 17:00)",
+      "scheduleTag": "파트2 12/18(금) 17:00 · 파트3 12/25(금) 17:00 · 매주 금 공개",
       "blogUrl": "https://gamebebe.tistory.com/",
       "id": "tantara",
       "svg": "tantara",
       "title": "천천히 강렬하게 — 파트2 12월 18일 17시 공개",
-      "hook": "노희경 작가·송혜교·공유, 오늘 9~15화 7편이 한 번에 · 전 회차 청불",
+      "hook": "노희경 작가·송혜교·공유, 9~15화 7편 한 번에 · 매주 금 17:00 통공개",
       "place": "넷플릭스",
       "meta1Label": "공개",
-      "meta1Val": "파트2 9~15화 12/18 · 파트3 16~22화 12/25",
+      "meta1Val": "파트2 9~15화 12/18(금) · 파트3 16~22화 12/25(금) · 모두 17:00",
       "meta2Label": "출연",
       "meta2Val": "송혜교 · 공유 · 김설현 · 차승원",
       "meta3Label": "제작",
@@ -634,7 +634,7 @@
       "eventEnd": "2026-12-25",
       "eventLabel": "파트2 공개",
       "eventOpen": false,
-      "keywords": "천천히강렬하게 넷플릭스 송혜교 공유 노희경",
+      "keywords": "천천히강렬하게 넷플릭스 송혜교 공유 노희경 넷플릭스 금요일 금 17:00 공개 파트 공개",
       "platform": [
         "ott"
       ],
@@ -658,15 +658,15 @@
           "cls": "cat"
         }
       ],
-      "scheduleTag": "12/18 20:00 공개",
+      "scheduleTag": "12/18(금) 20:00 공개 · 매주 금요일",
       "blogUrl": "https://gamebebe.tistory.com/",
       "id": "family_plan2",
       "svg": "family_plan",
       "title": "가족계획 시즌2 — 오늘 저녁 8시 공개, 기억을 고치는 엄마",
-      "hook": "배두나·백윤식이 다시 뭉쳤다, 쿠팡플레이 8부작 · 첫 주 2회",
+      "hook": "배두나·백윤식이 다시 뭉쳤다 · 쿠팡플레이 8부작, 매주 금 20:00",
       "place": "쿠팡플레이",
       "meta1Label": "공개",
-      "meta1Val": "12/18(금) 20:00",
+      "meta1Val": "12/18(금) 20:00 · 이후 매주 금 20:00",
       "meta2Label": "회차",
       "meta2Val": "8부작 (보도 기준)",
       "meta3Label": "출연",
@@ -677,7 +677,7 @@
       "eventEnd": "",
       "eventLabel": "시즌2 공개",
       "eventOpen": false,
-      "keywords": "가족계획 배두나 백윤식 쿠팡플레이",
+      "keywords": "가족계획 배두나 백윤식 쿠팡플레이 쿠팡플레이 금요일 금 20:00 공개",
       "platform": [
         "ott"
       ],
@@ -720,7 +720,7 @@
       "eventEnd": "",
       "eventLabel": "5회 방영",
       "eventOpen": false,
-      "keywords": "기프트 김우빈 야구 웹툰 tvN",
+      "keywords": "기프트 김우빈 야구 웹툰 tvN tvN 토일 토요일 일요일 21:10 편성",
       "platform": [
         "ott"
       ],
@@ -749,10 +749,10 @@
       "id": "sacred_jewel",
       "svg": "sacred_jewel",
       "title": "신의 구슬 — 1258년 고려, 보주 호송대",
-      "hook": "안보현·이성민이 한 배에 탔다, 쿠팡플레이 동시 공개 사극",
+      "hook": "안보현·이성민 사극 · 토 22:40 / 일 22:30, 쿠팡플레이 동시 공개",
       "place": "JTBC · 쿠팡플레이",
       "meta1Label": "편성/회차",
-      "meta1Val": "JTBC 토·일 · 14부작",
+      "meta1Val": "JTBC 토 22:40 / 일 22:30 · 14부작",
       "meta2Label": "출연",
       "meta2Val": "안보현 · 이성민 · 수현 · 하윤경",
       "meta3Label": "다음 회",
@@ -763,7 +763,7 @@
       "eventEnd": "",
       "eventLabel": "5회 방영",
       "eventOpen": false,
-      "keywords": "신의구슬 안보현 이성민 사극 JTBC",
+      "keywords": "신의구슬 안보현 이성민 사극 JTBC JTBC 토일 토요일 22:40 일요일 22:30 편성",
       "platform": [
         "ott"
       ],
@@ -792,7 +792,7 @@
       "id": "second_signal",
       "svg": "second_signal",
       "title": "두번째 시그널 — 무전기가 다시 울린다",
-      "hook": "이제훈·김혜수·조진웅 10년 만의 귀환, 5회 6.0% 자체 최고",
+      "hook": "이제훈·김혜수 귀환 · 월·화 22:00, 5회 6.0% 자체 최고",
       "place": "tvN · 티빙",
       "meta1Label": "편성/회차",
       "meta1Val": "tvN 월·화 22:00 · 8부작",
@@ -806,7 +806,7 @@
       "eventEnd": "",
       "eventLabel": "6회 방영",
       "eventOpen": false,
-      "keywords": "두번째시그널 시그널 이제훈 김혜수 조진웅",
+      "keywords": "두번째시그널 시그널 이제훈 김혜수 조진웅 tvN 월화 월요일 화요일 22:00 편성",
       "platform": [
         "ott"
       ],
@@ -835,7 +835,7 @@
       "id": "your_ground",
       "svg": "your_ground",
       "title": "너의 그라운드 — 한효주·공명 야구 로맨스",
-      "hook": "무너진 선수와 전직 변호사 에이전트, 크리스마스에 시작",
+      "hook": "무너진 선수와 전직 변호사 · 금·토 21:50, 크리스마스 첫방",
       "place": "MBC · Viki",
       "meta1Label": "편성/회차",
       "meta1Val": "MBC 금·토 21:50 · 10부작(보도)",
@@ -849,7 +849,7 @@
       "eventEnd": "",
       "eventLabel": "첫방",
       "eventOpen": false,
-      "keywords": "너의그라운드 한효주 공명 야구 MBC",
+      "keywords": "너의그라운드 한효주 공명 야구 MBC MBC 금토 금요일 토요일 21:50 편성",
       "platform": [
         "ott"
       ],
@@ -869,22 +869,22 @@
           "cls": "classic"
         }
       ],
-      "scheduleTag": "16부작 · 금토드라마(완결)",
+      "scheduleTag": "금·토 20:00 · 16부작(완결)",
       "blogUrl": "https://gamebebe.tistory.com/",
       "id": "goblin_drama",
       "svg": "goblin",
       "title": "쓸쓸하고 찬란하神 - 도깨비 (2016)",
-      "hook": "겨울만 되면 다시 찾는 레전드! 공유·김고은·이동욱 명대사와 OST 정주행",
+      "hook": "겨울만 되면 다시 찾는 레전드 · 공유·김고은, 금·토 20:00 방영작",
       "place": "티빙(TVING) · 넷플릭스",
       "meta1Label": "편성/회차",
-      "meta1Val": "tvN 금토드라마 · 총 16부작 (완결)",
+      "meta1Val": "tvN 금·토 20:00 · 총 16부작 (완결)",
       "meta2Label": "출연 배우",
       "meta2Val": "공유 · 김고은 · 이동욱 · 유인나",
       "meta3Label": "다시보기",
       "meta3Val": "티빙 · 넷플릭스 스트리밍",
       "story": "불멸의 삶을 끝내려면 인간 신부가 필요한 939살 도깨비. 가슴에 꽂힌 검을 뽑을 수 있는 유일한 소녀를 만나면서, 저승사자까지 얽힌 기묘하고 애틋한 동거가 시작됩니다.",
       "desc": "날이 추워지고 눈이 오기 시작하면 무조건 1화부터 다시 틀게 되는 겨울 인생 드라마예요. 김은숙 작가 특유의 티키타카와 에일리·크러쉬 OST가 지금 봐도 촌스럽지 않고 완벽합니다.",
-      "keywords": "도깨비 공유 김고은 이동욱 겨울",
+      "keywords": "도깨비 공유 김고은 이동욱 겨울 tvN 금토 금요일 토요일 20:00 편성 완결",
       "platform": [
         "ott"
       ],
@@ -908,22 +908,22 @@
           "cls": "hot"
         }
       ],
-      "scheduleTag": "16부작 · 금토드라마(완결)",
+      "scheduleTag": "금·토 20:30 · 16부작(완결)",
       "blogUrl": "https://gamebebe.tistory.com/",
       "id": "signal_drama",
       "svg": "signal",
       "title": "시그널 (2016) — 한국 수사물 끝판왕",
-      "hook": "무전기 하나로 이어진 과거와 현재, 후속작 '두번째 시그널' 방영 중",
+      "hook": "무전기 하나로 이어진 과거와 현재 · 금·토 20:30, 후속작 방영 중",
       "place": "티빙(TVING) · 넷플릭스",
       "meta1Label": "편성/회차",
-      "meta1Val": "tvN 금토드라마 · 총 16부작 (완결)",
+      "meta1Val": "tvN 금·토 20:30 · 총 16부작 (완결)",
       "meta2Label": "출연 배우",
       "meta2Val": "이제훈 · 김혜수 · 조진웅",
       "meta3Label": "정주행 팁",
       "meta3Val": "후속작 전에 1화부터",
       "story": "어느 날 밤 11시 23분, 폐기 직전의 낡은 무전기에서 걸려온 목소리! 1989년의 형사와 현재의 프로파일러가 힘을 합쳐 미제 사건의 진범을 쫓기 시작하는데….",
       "desc": "\"과거는 바뀔 수 있습니다.\" 실제 미제 사건들을 모티브로 한 치밀한 각본과 배우들의 명연기 덕분에 시간이 지나도 한국 드라마 명작 TOP 3에 빠지지 않는 작품이에요. 지금 tvN에서 후속작 '두번째 시그널'이 방영 중이라, 1기부터 정주행하기 좋은 때입니다.",
-      "keywords": "시그널 이제훈 김혜수 수사물",
+      "keywords": "시그널 이제훈 김혜수 수사물 tvN 금토 금요일 토요일 20:30 편성 완결",
       "platform": [
         "ott"
       ],
@@ -1341,7 +1341,7 @@
       "eventEnd": "2026-12-20",
       "eventLabel": "점프페스타",
       "eventOpen": false,
-      "keywords": "점프페스타 JUMP 원피스 귀멸 주술회전 나루토",
+      "keywords": "점프페스타 JUMP 원피스 귀멸 주술회전 나루토 토요일 일요일 토일 12/19 12/20 생중계",
       "platform": [
         "ott"
       ],
@@ -1404,11 +1404,11 @@
           "cls": "hot"
         }
       ],
-      "scheduleTag": "12/20 14:40~15:10 (JST)",
+      "scheduleTag": "12/20(일) 14:40~15:10 (JST)",
       "blogUrl": "https://gamebebe.tistory.com/28",
       "id": "demon_slayer_2026",
       "title": "귀멸의 칼날: 무한성편 2부",
-      "hook": "12월 20일 점프페스타 무대, 개봉일은 아직 미정 — 3부작 타임라인",
+      "hook": "12/20(일) 14:40 점프페스타 무대, 개봉일은 미정 — 3부작 타임라인",
       "place": "점프페스타 2027 (12/20)",
       "meta1Label": "제작/성우",
       "meta1Val": "유포테이블 · 하나에 나츠키",
@@ -1422,7 +1422,7 @@
       "eventEnd": "",
       "eventLabel": "점프페스타 무대",
       "eventOpen": false,
-      "keywords": "귀멸의칼날 무한성 2부 유포테이블",
+      "keywords": "귀멸의칼날 무한성 2부 유포테이블 점프페스타 일요일 일 14:40 무대",
       "platform": [
         "ott"
       ],
