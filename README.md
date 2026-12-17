@@ -5,12 +5,19 @@
 
 ## APK 받기
 
-빌드된 릴리스 APK(v1.2.6, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
+빌드된 릴리스 APK(v1.2.7, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
 내려받아 설치할 수 있습니다(로그인 필요 없음).
 
 ```
-https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.6.apk
+https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.7.apk
 ```
+
+## v1.2.7에서 달라진 것
+
+- **뒤로 가기가 상세 창을 100% 닫습니다(앱 안 꺼짐)**: `targetSdk 36`에서는 예전 `override fun onBackPressed()`가
+  호출되지 않고 시스템이 앱을 바로 종료합니다(삼성 갤럭시·Android 14~16에서 발생). 이것을
+  `OnBackPressedDispatcher`의 `OnBackPressedCallback`으로 바꿨습니다. 상세 바텀시트가 열려 있는 동안만 콜백을 켜 두고,
+  뒤로 가기 버튼·제스처가 들어오면 상세 창(과 하단 배너)만 닫습니다. 상세가 닫혀 있을 때는 평소처럼 앱이 종료됩니다.
 
 ## v1.2.6에서 달라진 것
 
@@ -87,6 +94,7 @@ https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/docs/data.json
 `AndroidManifest.xml`(앱 ID `ca-app-pub-3744242950439338~4768849472`)과
 `activity_main.xml`(배너 단위 `ca-app-pub-3744242950439338/7910677279`)에 실제 AdMob ID가 들어 있습니다.
 배너는 `adContainer`(광고 + × 닫기 버튼) 안에 들어 있고, 상세를 열 때만 펴집니다(v1.2.6).
+뒤로 가기는 `OnBackPressedCallback`으로 받아(v1.2.7) 상세가 열려 있을 때 그 창만 닫습니다.
 서명 키와 릴리스 절차는 [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md)를 보세요.
 
 ## 개인정보

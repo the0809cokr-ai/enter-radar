@@ -12,6 +12,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import com.google.android.gms.ads.AdRequest
@@ -28,6 +29,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adCloseBtn: ImageButton
     // 하단 배너를 한 번이라도 요청했는지. 처음 상세를 열 때 크기가 잡힌 뒤에 요청한다.
     private var adRequested = false
+    // v1.2.7: 상세 바텀시트가 열려 있는지. 뒤로 가기 콜백의 켜고 끄기를 이 값으로 맞춘다.
+    private var isDetailOpen = false
+    private lateinit var detailBackCallback: OnBackPressedCallback
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +51,20 @@ class MainActivity : AppCompatActivity() {
         adCloseBtn.setOnClickListener {
             adContainer.visibility = View.GONE
         }
+
+        // v1.2.7: 뒤로 가기를 OnBackPressedDispatcher 로 받는다.
+        //         targetSdk 36 에서는 override fun onBackPressed() 가 불리지 않고 시스템이 앱을 바로 끈다.
+        //         상세가 열려 있는 동안에만 콜백을 켜 두어, 뒤로 가기 버튼·제스처가 100% 상세만 닫는다.
+        detailBackCallback = object : OnBackPressedCallback(false) {
+            override fun handleOnBackPressed() {
+                isDetailOpen = false
+                isEnabled = false
+                adContainer.visibility = View.GONE
+                adView.visibility = View.GONE
+                webView.evaluateJavascript("if(typeof closeModal==='function')closeModal();", null)
+            }
+        }
+        onBackPressedDispatcher.addCallback(this, detailBackCallback)
 
         webView = findViewById(R.id.webView)
         webView.settings.javaScriptEnabled = true
@@ -76,22 +94,6 @@ class MainActivity : AppCompatActivity() {
         webView.loadUrl("file:///android_asset/index.html")
     }
 
-    override fun onBackPressed() {
-        // 상세 바텀시트가 열려 있으면 뒤로 가기는 먼저 그 시트를 닫는다.
-        // (닫힐 때 페이지가 AndroidAds.setDetailAdVisible(false)를 불러 배너도 함께 숨는다.)
-        webView.evaluateJavascript(
-            "(function(){var b=document.getElementById('modalBackdrop');" +
-                "if(b&&b.classList.contains('open')){closeModal();return '1';}return '0';})()"
-        ) { result ->
-            if (result != null && result.contains("1")) return@evaluateJavascript
-            if (webView.canGoBack()) {
-                webView.goBack()
-            } else {
-                finish()
-            }
-        }
-    }
-
     /**
      * 페이지의 window.AndroidAds.setDetailAdVisible(true/false) — 하단 배너 표시 제어.
      *  - true  : 상세 바텀시트를 열 때. × 로 접어 둔 상태여도 다시 펴고, 처음이면 광고를 요청한다.
@@ -101,6 +103,9 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface
         fun setDetailAdVisible(visible: Boolean) {
             runOnUiThread {
+                // v1.2.7: 상세가 열리고 닫히는 지점에서 뒤로 가기 콜백을 함께 켜고 끈다.
+                isDetailOpen = visible
+                detailBackCallback.isEnabled = visible
                 if (visible) {
                     // 크기가 잡힌 뒤에 보여 주고, 첫 요청은 이때 보낸다
                     adContainer.visibility = View.VISIBLE
