@@ -5,12 +5,18 @@
 
 ## APK 받기
 
-빌드된 릴리스 APK(v1.2.5, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
+빌드된 릴리스 APK(v1.2.6, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
 내려받아 설치할 수 있습니다(로그인 필요 없음).
 
 ```
-https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.5.apk
+https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.6.apk
 ```
+
+## v1.2.6에서 달라진 것
+
+- **하단 배너에 × 접기 버튼**: 배너 오른쪽 위에 광고와 겹치지 않는 24dp 상단 바를 두고 그 안에 `×` 버튼을 넣었습니다.
+  누르면 배너 묶음이 그 자리에서 바로 접히고, 목록으로 돌아갔다가 **다른 작품의 상세를 새로 열면 다시 나타납니다**.
+  광고를 가리지 않도록 버튼은 광고 픽셀 바깥(위쪽 바)에만 두었습니다(AdMob 정책).
 
 ## v1.2.5에서 달라진 것
 
@@ -80,6 +86,7 @@ https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/docs/data.json
 
 `AndroidManifest.xml`(앱 ID `ca-app-pub-3744242950439338~4768849472`)과
 `activity_main.xml`(배너 단위 `ca-app-pub-3744242950439338/7910677279`)에 실제 AdMob ID가 들어 있습니다.
+배너는 `adContainer`(광고 + × 닫기 버튼) 안에 들어 있고, 상세를 열 때만 펴집니다(v1.2.6).
 서명 키와 릴리스 절차는 [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md)를 보세요.
 
 ## 개인정보

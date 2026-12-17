@@ -12,12 +12,47 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- 하단 배너: 목록 화면에서는 숨김(gone). 작품 상세를 열 때 JS 브리지(AndroidAds)가 visible 로 바꾼다. -->
-    <com.google.android.gms.ads.AdView
-        android:id="@+id/adView"
+    <!--
+      하단 광고 묶음 (v1.2.6): 광고와 닫기 버튼을 한 덩어리로 접었다 편다.
+      - 목록 화면에서는 통째로 숨김(gone). 작품 상세를 열 때 JS 브리지(AndroidAds)가 visible 로 바꾼다.
+      - × 버튼은 광고 픽셀과 겹치지 않도록 광고 '위' 24dp 바의 오른쪽 끝에 둔다(AdMob 정책: 광고 가림 금지).
+      - × 를 누르면 이 컨테이너가 즉시 gone 이 되고, 다른 작품의 상세를 새로 열면 다시 보인다.
+    -->
+    <LinearLayout
+        android:id="@+id/adContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
-        ads:adSize="BANNER"
-        ads:adUnitId="ca-app-pub-3744242950439338/7910677279" />
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- 광고와 겹치지 않는 24dp 상단 바. 배경을 두지 않아 앱 테마(라이트/다크)를 그대로 따른다. -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="24dp">
+
+            <ImageButton
+                android:id="@+id/adCloseBtn"
+                android:layout_width="48dp"
+                android:layout_height="24dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/ad_close"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_ad_close" />
+        </FrameLayout>
+
+        <!-- 하단 배너: 기본은 숨김. 작품 상세를 열 때만 보인다. -->
+        <com.google.android.gms.ads.AdView
+            android:id="@+id/adView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            ads:adSize="BANNER"
+            ads:adUnitId="ca-app-pub-3744242950439338/7910677279" />
+    </LinearLayout>
 </LinearLayout>

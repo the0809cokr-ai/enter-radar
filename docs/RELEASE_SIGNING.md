@@ -1,6 +1,6 @@
 # 오늘뭐봐 릴리스 서명 안내
 
-앱 ID `com.gamebebe.enterradar`, 현재 버전 **1.2.5 (versionCode 9)**.
+앱 ID `com.gamebebe.enterradar`, 현재 버전 **1.2.6 (versionCode 10)**.
 
 ## 키는 어디에 있나
 
@@ -35,12 +35,12 @@ FORCE=1 tools/gen_keystore.sh  # 정말 새로 만들 때만 (기존 설치본 �
 2. 아티팩트의 `bundle/release/app-release.aab`를 받아 universal APK로 바꾸면서 서명한다.
 
 ```bash
-tools/aab_to_apk.sh app-release.aab builds/oneulmwobwa-1.2.5.apk
+tools/aab_to_apk.sh app-release.aab builds/oneulmwobwa-1.2.6.apk
 ```
 
    `bundletool.jar`가 필요하다(`BUNDLETOOL` 환경변수로 경로 지정, 기본 `~/.local/bundletool.jar`).
 
-3. `builds/oneulmwobwa-1.2.5.apk`를 커밋한다(`*.apk`가 ignore라 `git add -f`).
+3. `builds/oneulmwobwa-1.2.6.apk`를 커밋한다(`*.apk`가 ignore라 `git add -f`).
 
 unsigned APK를 따로 받았다면 `tools/sign_release.sh <unsigned.apk> <out.apk>`로 zipalign + 서명할 수 있다.
 
@@ -56,7 +56,7 @@ keyPassword=...
 ## 서명 확인
 
 ```bash
-apksigner verify --print-certs builds/oneulmwobwa-1.2.5.apk
+apksigner verify --print-certs builds/oneulmwobwa-1.2.6.apk
 ```
 
 - 서명이 다르면 기존 앱 위에 설치되지 않는다. **이전 debug APK를 설치한 폰은 앱을 지우고 새로 설치**해야 한다.

@@ -10,6 +10,8 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.widget.ImageButton
+import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import com.google.android.gms.ads.AdRequest
@@ -20,7 +22,10 @@ import java.io.File
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
+    // v1.2.6: 광고 배너와 × 닫기 버튼을 함께 담는 컨테이너. 접었다 펴는 단위가 이 컨테이너 하나다.
+    private lateinit var adContainer: LinearLayout
     private lateinit var adView: AdView
+    private lateinit var adCloseBtn: ImageButton
     // 하단 배너를 한 번이라도 요청했는지. 처음 상세를 열 때 크기가 잡힌 뒤에 요청한다.
     private var adRequested = false
 
@@ -30,10 +35,18 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         MobileAds.initialize(this) {}
+        adContainer = findViewById(R.id.adContainer)
         adView = findViewById(R.id.adView)
-        // v1.2.5: 배너는 목록 화면에서 숨겨 두고, 작품 상세를 열 때만 보여 준다.
+        adCloseBtn = findViewById(R.id.adCloseBtn)
+        // v1.2.5:  배너는 목록 화면에서 숨겨 두고, 작품 상세를 열 때만 보여 준다.
         //          (광고 요청도 그때 처음 보낸다 — 숨은 0dp 상태로 요청하면 광고가 붙지 않는다.)
+        // v1.2.6:  배너와 × 버튼을 함께 담은 adContainer 를 접는 단위로 쓴다.
+        adContainer.visibility = View.GONE
         adView.visibility = View.GONE
+        // × 를 누르면 광고 묶음이 즉시 접힌다. 다른 작품의 상세를 새로 열면 다시 나타난다.
+        adCloseBtn.setOnClickListener {
+            adContainer.visibility = View.GONE
+        }
 
         webView = findViewById(R.id.webView)
         webView.settings.javaScriptEnabled = true
@@ -81,7 +94,7 @@ class MainActivity : AppCompatActivity() {
 
     /**
      * 페이지의 window.AndroidAds.setDetailAdVisible(true/false) — 하단 배너 표시 제어.
-     *  - true  : 상세 바텀시트를 열 때. 처음이면 광고를 요청한 뒤 보여 준다.
+     *  - true  : 상세 바텀시트를 열 때. × 로 접어 둔 상태여도 다시 펴고, 처음이면 광고를 요청한다.
      *  - false : 시트를 닫거나 뒤로 가기로 목록에 돌아왔을 때.
      */
     inner class AdsBridge {
@@ -90,12 +103,14 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 if (visible) {
                     // 크기가 잡힌 뒤에 보여 주고, 첫 요청은 이때 보낸다
+                    adContainer.visibility = View.VISIBLE
                     adView.visibility = View.VISIBLE
                     if (!adRequested) {
                         adRequested = true
                         adView.loadAd(AdRequest.Builder().build())
                     }
                 } else {
+                    adContainer.visibility = View.GONE
                     adView.visibility = View.GONE
                 }
             }

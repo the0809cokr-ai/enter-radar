@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">오늘뭐봐</string>
+    <string name="ad_close">광고 닫기</string>
 </resources>
