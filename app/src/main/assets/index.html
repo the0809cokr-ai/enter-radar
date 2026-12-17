@@ -762,7 +762,15 @@
   .card-title { font-size: 18.5px; line-height: 1.32; letter-spacing: -.01em; }
   .card-hook { font-size: 13px; line-height: 1.52; }
   .card-footer { gap: 8px; padding-top: 11px; font-size: 12px; }
-  .meta-place { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta-place {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
   .btn-heart { flex: 0 0 auto; border-radius: 999px; padding: 4px 6px; transition: transform .16s ease, background .16s; }
   .btn-heart:active { transform: scale(1.28); background: var(--accent-soft); }
   .btn-heart.is-on { animation: heartPop .34s ease; }
@@ -1789,7 +1797,7 @@ let ITEMS = [
     era: "new",
     svg: "spyfamily",
     rating: "4.7",
-    tier: "🔥 오늘 오픈",
+    tier: "🔥 진행 중 · 1/6까지",
     badges: [{ text: "12/16~2027-01-06", cls: "badge-hot" }, { text: "3만 원마다 카드", cls: "badge-free" }],
     title: "스파이패밀리 팝업 — 12월 16일 오픈, 합정·부산",
     hook: "가면무도회 콘셉트 WIT STUDIO 팝업, 3만 원 단일 영수증마다 일러스트 카드",

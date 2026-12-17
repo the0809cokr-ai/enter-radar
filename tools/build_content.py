@@ -745,7 +745,7 @@ ITEMS = [
     # ══════════════ 애니 ══════════════
     item(
         id="spy_family_popup", cat="anime", catLabel="🎬 애니", era="new",
-        svg="spyfamily", rating="4.7", tier="🔥 오늘 오픈",
+        svg="spyfamily", rating="4.7", tier="🔥 진행 중 · 1/6까지",
         badges=[{"text": "12/16~2027-01-06", "cls": "hot"}, {"text": "3만 원마다 카드", "cls": "free"}],
         title="스파이패밀리 팝업 — 12월 16일 오픈, 합정·부산",
         hook="가면무도회 콘셉트 WIT STUDIO 팝업, 3만 원 단일 영수증마다 일러스트 카드",
