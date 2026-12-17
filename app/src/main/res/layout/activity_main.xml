@@ -12,10 +12,12 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
+    <!-- 하단 배너: 목록 화면에서는 숨김(gone). 작품 상세를 열 때 JS 브리지(AndroidAds)가 visible 로 바꾼다. -->
     <com.google.android.gms.ads.AdView
         android:id="@+id/adView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         ads:adSize="BANNER"
         ads:adUnitId="ca-app-pub-3744242950439338/7910677279" />
 </LinearLayout>

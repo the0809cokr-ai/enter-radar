@@ -5,12 +5,20 @@
 
 ## APK 받기
 
-빌드된 릴리스 APK(v1.2.4, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
+빌드된 릴리스 APK(v1.2.5, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
 내려받아 설치할 수 있습니다(로그인 필요 없음).
 
 ```
-https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.4.apk
+https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.5.apk
 ```
+
+## v1.2.5에서 달라진 것
+
+- **하단 광고 배너는 작품 상세에서만**: 첫 화면·목록에서는 배너 자리를 아예 비워 두고(`View.GONE`),
+  카드를 눌러 상세 바텀시트를 열었을 때만 배너가 올라옵니다. 시트를 닫거나 뒤로 가기로 목록에 돌아오면 다시 숨습니다.
+  화면 쪽은 `window.AndroidAds.setDetailAdVisible(true/false)` JS 브리지로 앱에 알리고, 광고 요청은
+  배너가 처음 보일 때 한 번만 보냅니다(숨은 0dp 상태로 요청하면 광고가 붙지 않기 때문).
+- **뒤로 가기**: 상세가 열려 있으면 뒤로 가기가 앱을 닫지 않고 그 시트를 먼저 닫습니다.
 
 ## v1.2.4에서 달라진 것
 

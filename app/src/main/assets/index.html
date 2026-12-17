@@ -2373,6 +2373,8 @@ function openModal(item) {
   blogBtn.setAttribute("href", item.blogUrl || BLOG_HOME);
 
   document.getElementById("modalBackdrop").classList.add("open");
+  // 상세를 열면 하단 배너를 띄운다 (앱에서만 동작, 웹에서는 아무 일도 없음)
+  setDetailAdVisible(true);
 }
 
 /* ───────── 공유하기 (카톡·문자) ───────── */
@@ -2544,9 +2546,17 @@ function toast(msg) {
   toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
 }
 
+function setDetailAdVisible(visible) {
+  if (window.AndroidAds && typeof window.AndroidAds.setDetailAdVisible === "function") {
+    try { window.AndroidAds.setDetailAdVisible(!!visible); } catch (e) { /* 브리지가 없으면 무시 */ }
+  }
+}
+
 function closeModal() {
   document.getElementById("modalBackdrop").classList.remove("open");
   activeModalItem = null;
+  // 목록으로 돌아오면 하단 배너를 다시 숨긴다 (앱에서만 동작)
+  setDetailAdVisible(false);
 }
 
 document.getElementById("modalBackdrop").addEventListener("click", (e) => {

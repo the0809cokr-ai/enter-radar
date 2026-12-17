@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.provider.CalendarContract
+import android.view.View
 import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -20,6 +21,8 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private lateinit var adView: AdView
+    // 하단 배너를 한 번이라도 요청했는지. 처음 상세를 열 때 크기가 잡힌 뒤에 요청한다.
+    private var adRequested = false
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,7 +31,9 @@ class MainActivity : AppCompatActivity() {
 
         MobileAds.initialize(this) {}
         adView = findViewById(R.id.adView)
-        adView.loadAd(AdRequest.Builder().build())
+        // v1.2.5: 배너는 목록 화면에서 숨겨 두고, 작품 상세를 열 때만 보여 준다.
+        //          (광고 요청도 그때 처음 보낸다 — 숨은 0dp 상태로 요청하면 광고가 붙지 않는다.)
+        adView.visibility = View.GONE
 
         webView = findViewById(R.id.webView)
         webView.settings.javaScriptEnabled = true
@@ -37,6 +42,8 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(ShareBridge(), "AndroidShare")
         // 상세 화면의 '캘린더에 추가'·'.ics 저장' 버튼
         webView.addJavascriptInterface(CalendarBridge(), "AndroidCalendar")
+        // 상세 바텀시트를 열고 닫을 때 하단 배너를 보이거나 숨긴다
+        webView.addJavascriptInterface(AdsBridge(), "AndroidAds")
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
@@ -57,10 +64,41 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        if (webView.canGoBack()) {
-            webView.goBack()
-        } else {
-            super.onBackPressed()
+        // 상세 바텀시트가 열려 있으면 뒤로 가기는 먼저 그 시트를 닫는다.
+        // (닫힐 때 페이지가 AndroidAds.setDetailAdVisible(false)를 불러 배너도 함께 숨는다.)
+        webView.evaluateJavascript(
+            "(function(){var b=document.getElementById('modalBackdrop');" +
+                "if(b&&b.classList.contains('open')){closeModal();return '1';}return '0';})()"
+        ) { result ->
+            if (result != null && result.contains("1")) return@evaluateJavascript
+            if (webView.canGoBack()) {
+                webView.goBack()
+            } else {
+                finish()
+            }
+        }
+    }
+
+    /**
+     * 페이지의 window.AndroidAds.setDetailAdVisible(true/false) — 하단 배너 표시 제어.
+     *  - true  : 상세 바텀시트를 열 때. 처음이면 광고를 요청한 뒤 보여 준다.
+     *  - false : 시트를 닫거나 뒤로 가기로 목록에 돌아왔을 때.
+     */
+    inner class AdsBridge {
+        @JavascriptInterface
+        fun setDetailAdVisible(visible: Boolean) {
+            runOnUiThread {
+                if (visible) {
+                    // 크기가 잡힌 뒤에 보여 주고, 첫 요청은 이때 보낸다
+                    adView.visibility = View.VISIBLE
+                    if (!adRequested) {
+                        adRequested = true
+                        adView.loadAd(AdRequest.Builder().build())
+                    }
+                } else {
+                    adView.visibility = View.GONE
+                }
+            }
         }
     }
 
