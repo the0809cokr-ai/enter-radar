@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18T14:00:00+09:00",
-  "version": 9,
+  "updated_at": "2026-12-18T23:45:00+09:00",
+  "version": 10,
   "picks": [
     {
       "tag": "오늘 03:00",
@@ -216,7 +216,8 @@
       "blogCta": "스팀 겨울세일 글 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/epic_free.jpg",
       "meta4Label": "운영",
-      "meta4Val": "밸브(Valve) · 스팀 스토어"
+      "meta4Val": "밸브(Valve) · 스팀 스토어",
+      "trailerUrl": "https://www.youtube.com/watch?v=0VV4ioVUtcU"
     },
     {
       "cat": "game",
@@ -260,7 +261,8 @@
       "blogCta": "에픽 무료 게임 글 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/epic_sandrock.jpg",
       "meta4Label": "개발·배포",
-      "meta4Val": "Pathea Games · 에픽게임즈 스토어"
+      "meta4Val": "Pathea Games · 에픽게임즈 스토어",
+      "trailerUrl": "https://www.youtube.com/watch?v=IIQZflk78BM"
     },
     {
       "cat": "game",
@@ -439,7 +441,8 @@
       ],
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/sll_winter.jpg",
       "meta4Label": "주최·중계",
-      "meta4Val": "SOOP · 종목 리그 오브 레전드(라이엇 게임즈)"
+      "meta4Val": "SOOP · 종목 리그 오브 레전드(라이엇 게임즈)",
+      "trailerUrl": "https://www.youtube.com/watch?v=X7gW4FUWH0Y"
     },
     {
       "cat": "game",
@@ -570,7 +573,8 @@
       ],
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/gta6_tga.jpg",
       "meta4Label": "개발·배급",
-      "meta4Val": "록스타 게임즈 · 테이크투 인터랙티브"
+      "meta4Val": "록스타 게임즈 · 테이크투 인터랙티브",
+      "trailerUrl": "https://www.youtube.com/watch?v=qiQQC3mxq_E"
     },
     {
       "cat": "game",
@@ -916,7 +920,8 @@
       "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/goblin_drama.jpg",
       "meta4Label": "제작·방송",
-      "meta4Val": "화앤담픽처스 · tvN"
+      "meta4Val": "화앤담픽처스 · tvN",
+      "trailerUrl": "https://www.youtube.com/watch?v=QKo8j4QQFfc"
     },
     {
       "cat": "drama",
@@ -956,7 +961,8 @@
       "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/signal_drama.jpg",
       "meta4Label": "유통·플랫폼",
-      "meta4Val": "tvN · 티빙 · 넷플릭스"
+      "meta4Val": "tvN · 티빙 · 넷플릭스",
+      "trailerUrl": "https://www.youtube.com/watch?v=LVNFVj6j-ms"
     },
     {
       "cat": "movie",
@@ -1178,7 +1184,8 @@
       "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/hope_movie.jpg",
       "meta4Label": "유통·플랫폼",
-      "meta4Val": "넷플릭스 (나홍진 연출)"
+      "meta4Val": "넷플릭스 (나홍진 연출)",
+      "trailerUrl": "https://www.youtube.com/watch?v=DrNM5QhAr_M"
     },
     {
       "cat": "movie",
@@ -1253,7 +1260,8 @@
       "blogCta": "12월 총정리 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/interstellar_movie.jpg",
       "meta4Label": "제작·배급",
-      "meta4Val": "싱크로피 픽처스·레전더리 · 파라마운트"
+      "meta4Val": "싱크로피 픽처스·레전더리 · 파라마운트",
+      "trailerUrl": "https://www.youtube.com/watch?v=d2VN6NNa9BE"
     },
     {
       "cat": "anime",
@@ -1485,7 +1493,7 @@
         }
       ],
       "scheduleTag": "12/30(수) 개봉 · 프리미어 GV 12/23",
-      "blogUrl": "https://gamebebe.tistory.com/category/%EC%95%A0%EB%8B%88%C2%B7%EC%84%9C%EB%B8%8C%EC%BB%AC%EC%B2%98",
+      "blogUrl": "https://gamebebe.tistory.com/42",
       "id": "angels_egg",
       "svg": "angelsegg",
       "title": "천사의 알 4K — 12월 30일 국내 첫 극장 개봉",
@@ -1507,7 +1515,7 @@
       "platform": [
         "theater"
       ],
-      "blogCta": "애니 소식 더 보기 →",
+      "blogCta": "천사의 알 개봉 글 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/angels_egg.jpg",
       "meta4Label": "제작·배급",
       "meta4Val": "Studio DEEN · 국내 수입·배급 판씨네마",
@@ -1635,7 +1643,8 @@
       ],
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/cyberpunk_nc.jpg",
       "meta4Label": "유통·제작",
-      "meta4Val": "넷플릭스 · 7개 스튜디오(국내 레드독컬처하우스)"
+      "meta4Val": "넷플릭스 · 7개 스튜디오(국내 레드독컬처하우스)",
+      "trailerUrl": "https://www.youtube.com/watch?v=mRmIINaUnmg"
     }
   ]
 }
