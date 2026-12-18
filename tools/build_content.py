@@ -17,8 +17,8 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-18T02:00:00+09:00"
-VERSION = 8
+UPDATED_AT = "2026-12-18T14:00:00+09:00"
+VERSION = 9
 
 # 카드 썸네일 이미지: docs/images/<id>.jpg (800x450 JPEG)
 IMG_BASE = "https://the0809cokr-ai.github.io/enter-radar/images/"
@@ -379,18 +379,18 @@ ITEMS = [
     ),
     item(
         id="epic_free", cat="game", catLabel="🎮 게임", era="new",
-        svg="epic", rating="4.7", tier="🔥 오늘 새벽 3시 시작",
-        badges=[{"text": "12/18 03:00 시작", "cls": "hot"}, {"text": "18일간 ~1/5", "cls": "free"}],
+        svg="epic", rating="4.7", tier="🔥 진행 중 · 1/5까지",
+        badges=[{"text": "12/18 03:00 세일 시작", "cls": "hot"}, {"text": "어워드 투표 ~1/3", "cls": "free"}],
         title="스팀 겨울세일 — 12월 18일 새벽 3시 시작, 18일간",
-        hook="1월 5일 새벽 3시까지 · 같은 시각 스팀 어워드 투표도 열려요(14개 부문, ~1/3)",
+        hook="1월 5일 새벽 3시까지 · 스팀 어워드 14개 부문+명예의 전당 투표(~1/3)도 함께",
         place="Steam (PC·맥·스팀덱)",
         scheduleTag="12/18 03:00 ~ 2027-01-05 03:00 · 18일",
         meta1Label="세일 기간", meta1Val="2026-12-18 03:00 ~ 2027-01-05 03:00",
-        meta2Label="스팀 어워드", meta2Val="12/18 03:00 ~ 2027-01-03 03:00 · 14개 부문",
-        meta3Label="함께 열린 세일", meta3Val="에픽 연말 세일 ~2027-01-07 · 최대 75%",
+        meta2Label="스팀 어워드", meta2Val="12/18 03:00 ~ 2027-01-03 03:00 · 14개 부문+명예의 전당",
+        meta3Label="함께 열린 세일", meta3Val="에픽 연말 세일 ~2027-01-08 01:00 · 최대 75%",
         story="연말 지갑을 열기 전에 장바구니부터 정리하는 밤. 18일 동안 이어지는 세일이라 서두를 필요는 없지만, 어워드 투표는 1월 3일에 먼저 닫힙니다.",
-        desc="스팀 겨울세일이 12월 18일(금) 새벽 3시(태평양 시간 12/17 오전 10시)에 시작해 2027년 1월 5일(화) 새벽 3시까지 18일간 열려요. 같은 시각 2026 스팀 어워드 투표도 함께 열리는데, 부문별 결선 후보 5개 중 하나를 고르는 14개 부문(올해 10회째라 '지난 10년 최고의 게임' 명예의 전당이 새로 생겼어요)이고 1월 3일 새벽 3시에 마감·발표돼요. 투표는 미화 5달러 이상 결제한 제한 없는 계정만 가능해요. 할인 목록은 시작 시각에 스팀 공식 페이지에 공개돼요.",
-        blogUrl=BLOG,
+        desc="스팀 겨울세일이 12월 18일(금) 새벽 3시에 열려 2027년 1월 5일(화) 새벽 3시까지 18일간 이어져요. 같은 시각 2026 스팀 어워드 투표도 열렸는데, 부문별 결선 후보 5개 중 하나를 고르는 14개 부문이고 1월 3일 새벽 3시에 마감과 동시에 결과가 발표돼요. 올해 10회째를 맞아 '지난 10년 최고의 게임' 명예의 전당이 새로 생겼고 후보는 위쳐 3·발더스 게이트 3·레드 데드 리뎀션 2·엘든 링·GTA 5예요. 올해의 게임 후보에는 붉은사막이 포르자 호라이즌 6·바이오하자드 레퀴엠·007 퍼스트 라이트·팬텀 블레이드 제로와 함께 올랐어요. 투표는 미화 5달러 이상 결제한 제한 없는 계정만 가능해요. 에픽 연말 세일은 1월 8일 새벽 1시까지 최대 75%, 이미 가진 게임을 빼고 계산하는 번들도 함께 열렸어요.",
+        blogUrl=BLOG + "41",
     ),
     item(
         id="epic_sandrock", cat="game", catLabel="🎮 게임", era="new",
@@ -404,8 +404,8 @@ ITEMS = [
         meta2Label="다음 무료", meta2Val="12/19 01:00 '미스터리 게임 3'",
         meta3Label="정가/평점", meta3Val="39.99달러 · 메타크리틱 80",
         story="물이 귀하고 모래바람이 몰아치는 마을, 샌드락. 부서진 다리를 고치고 이웃의 부탁을 받아 주다 보면 어느새 마을의 다음 계절이 눈에 그려집니다.",
-        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 18일 새벽 1시부터 24시간 동안은 'My Time at Sandrock'(마이 타임 앳 샌드락)이에요. 'My Time at Portia'를 만든 팀의 생활 시뮬레이션 RPG로, 사막 마을의 건설가가 되어 채집·제작·전투·농사·관계 시스템을 즐길 수 있고 정가는 39.99달러(메타크리틱 80)예요. 에픽 계정으로 '받기(Get)'를 눌러 0원 결제를 하면 기간이 지나도 라이브러리에 남아요. 다음 무료작은 12월 19일 새벽 1시에 '미스터리 게임 3'으로 교체되고, 이름은 그 시각에 공개돼요.",
-        blogUrl=BLOG + "35",
+        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 18일 새벽 1시부터 24시간 동안은 'My Time at Sandrock'(마이 타임 앳 샌드락)이에요. 전날 무료였던 '스컬 앤 본즈 디럭스 에디션'은 18일 새벽 1시에 끝났어요. 'My Time at Portia'를 만든 팀의 생활 시뮬레이션 RPG로, 사막 마을의 건설가가 되어 채집·제작·전투·농사·관계 시스템을 즐길 수 있고 정가는 39.99달러(메타크리틱 80)예요. 에픽 계정으로 '받기(Get)'를 눌러 0원 결제를 하면 설치하지 않아도 기간이 지나도 라이브러리에 남아요. 다음 무료작은 12월 19일 새벽 1시에 '미스터리 게임 3'으로 교체되고, 이름은 그 시각에 공개돼요.",
+        blogUrl=BLOG + "41",
     ),
     item(
         id="lostark_showcase", cat="game", catLabel="🎮 게임", era="new",
@@ -882,10 +882,10 @@ ITEMS = [
 
 
 PICKS = [
-    {"tag": "오늘 03:00", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표도 함께", "url": BLOG},
-    {"tag": "오늘 01:00", "tone": "soon", "title": "에픽 무료 샌드락", "line": "24시간 · 19일 01:00 교체", "url": BLOG + "35"},
+    {"tag": "오늘 03:00", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표도 함께", "url": BLOG + "41"},
+    {"tag": "오늘 01:00", "tone": "soon", "title": "에픽 무료 샌드락", "line": "24시간 · 19일 01:00 교체", "url": BLOG + "41"},
     {"tag": "오늘 18:00", "tone": "gold", "title": "SLL A조 승자전", "line": "쇼메이커 vs 듀로", "url": BLOG + "23"},
-    {"tag": "내일~20일", "tone": "soon", "title": "점프페스타 2027", "line": "원피스·귀멸 무료 생중계", "url": BLOG},
+    {"tag": "내일~20일", "tone": "soon", "title": "점프페스타 2027", "line": "원피스·귀멸 무료 생중계", "url": BLOG + "28"},
     {"tag": "누적 105만", "tone": "hot", "title": "어벤져스: 둠스데이", "line": "둠스데이 37만 · 듄3 7.4만", "url": BLOG + "32"},
 ]
 
@@ -1094,7 +1094,8 @@ BLOG_LINK = {
     # 개별 글 (실제 발행됨)
     "maple_winter": (BLOG + "35", "메이플 점검 글 보기 →"),
     "love_actually": (BLOG + "36", "러브 액츄얼리 재개봉 글 보기 →"),
-    "epic_free": (BLOG + "40", "12월 총정리에서 보기 →"),
+    "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
+    "epic_sandrock": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "jump_festa": (BLOG + "28", "점프페스타 무대 소식 보기 →"),
     # 게임 업데이트 소식 허브
     "lostark_showcase": (CAT_NEW, "신작·패치 소식 더 보기 →"),
@@ -1131,6 +1132,45 @@ for _it in ITEMS:
     if _co:
         _it["meta4Label"], _it["meta4Val"] = _co
 
+# 공식 채널(tvN DRAMA·쿠팡플레이·MBCdrama·Netflix Korea 등)에서 확인한 예고편만.
+# 유튜브 oEmbed로 채널명을 대조하고 watch?v= 주소가 200 OK인 영상만 적는다.
+TRAILERS = {
+    "genshin_73": "QmlpZjYQAak",
+    "black_desert": "FDFNOsLqVbI",
+    "maple_winter": "1ddYR2UQtZ8",
+    "wuwa_40": "lhfmkjzVQ-4",
+    "hsr_48": "eYPJqHbbYZM",
+    "dune3": "kikZn258jvE",
+    "doomsday": "Oae1ZnQ15gQ",
+    "love_actually": "6TIv6l5V0uA",
+    "spy_family_popup": "kca1wvko9mU",
+    "angels_egg": "TQUJda_xDfQ",
+    "kusuriya_movie": "rIpRDUp25yg",
+    "changu_movie": "1PlABXle2PA",
+    "poe2": "NpK-q2hoazc",
+    "silver_palace": "A_kHc4l5gwU",
+    "cross2": "KtoOnubCMWg",
+    "tantara": "Xd3euvJgCPU",
+    "family_plan2": "cBHXKJiXFJs",
+    # v1.2.11: 국내 드라마 4편 공식 예고편 추가
+    "gift_drama": "DrUWWPN8-9g",
+    "sacred_jewel": "-XrnClLiOLE",
+    "second_signal": "4BoKOq43TD0",
+    "your_ground": "M6j4wXGRJ18",
+}
+for _it in ITEMS:
+    _vid = TRAILERS.get(_it["id"])
+    if _vid:
+        _it["trailerUrl"] = "https://www.youtube.com/watch?v=" + _vid
+
+# 필수 칸 검증: 모든 항목에 개발·배급/제작·유통 행(meta4), 드라마에는 요일·시각 편성
+for _it in ITEMS:
+    assert _it.get("meta4Label") and _it.get("meta4Val"), "meta4 missing: " + _it["id"]
+    if _it["cat"] == "drama":
+        _slot = (_it.get("meta1Val") or "") + " " + (_it.get("scheduleTag") or "")
+        assert re.search(r"(월|화|수|목|금|토|일)", _slot), "drama weekday missing: " + _it["id"]
+        assert re.search(r"\d{1,2}:\d{2}", _slot), "drama time missing: " + _it["id"]
+
 
 # ─────────────────────────── 출력 ───────────────────────────
 def js(v):
@@ -1159,7 +1199,7 @@ ITEM_KEYS = [
     "title", "hook", "place", "scheduleTag",
     "meta1Label", "meta1Val", "meta2Label", "meta2Val", "meta3Label", "meta3Val",
     "meta4Label", "meta4Val",
-    "story", "desc", "keywords", "platform", "eventDate", "eventEnd", "eventLabel", "eventOpen", "blogUrl", "blogCta",
+    "story", "desc", "keywords", "platform", "eventDate", "eventEnd", "eventLabel", "eventOpen", "blogUrl", "trailerUrl", "blogCta",
 ]
 
 
