@@ -17,8 +17,8 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-18T14:00:00+09:00"
-VERSION = 9
+UPDATED_AT = "2026-12-18T23:45:00+09:00"
+VERSION = 10
 
 # 카드 썸네일 이미지: docs/images/<id>.jpg (800x450 JPEG)
 IMG_BASE = "https://the0809cokr-ai.github.io/enter-radar/images/"
@@ -1102,7 +1102,7 @@ BLOG_LINK = {
     "wuwa_40": (CAT_NEW, "신작·패치 소식 더 보기 →"),
     "hsr_48": (CAT_NEW, "신작·패치 소식 더 보기 →"),
     # 애니 소식 허브
-    "angels_egg": (CAT_ANIME, "애니 소식 더 보기 →"),
+    "angels_egg": (BLOG + "42", "천사의 알 개봉 글 보기 →"),
     "changu_movie": (CAT_ANIME, "애니 소식 더 보기 →"),
     # 팝업·전시 달력
     "jujutsu_exhibition": (POPUP_CAL, "콜라보·팝업 달력 보기 →"),
@@ -1157,6 +1157,16 @@ TRAILERS = {
     "sacred_jewel": "-XrnClLiOLE",
     "second_signal": "4BoKOq43TD0",
     "your_ground": "M6j4wXGRJ18",
+    # v10: 공식 예고편 9편 추가 (docs/data.json 221673d)
+    "epic_free": "0VV4ioVUtcU",
+    "epic_sandrock": "IIQZflk78BM",
+    "sll_winter": "X7gW4FUWH0Y",
+    "gta6_tga": "qiQQC3mxq_E",
+    "goblin_drama": "QKo8j4QQFfc",
+    "signal_drama": "LVNFVj6j-ms",
+    "hope_movie": "DrNM5QhAr_M",
+    "interstellar_movie": "d2VN6NNa9BE",
+    "cyberpunk_nc": "mRmIINaUnmg",
 }
 for _it in ITEMS:
     _vid = TRAILERS.get(_it["id"])
