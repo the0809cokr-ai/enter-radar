@@ -1,30 +1,30 @@
 {
-  "updated_at": "2026-12-18T23:45:00+09:00",
-  "version": 10,
+  "updated_at": "2026-12-19T01:15:00+09:00",
+  "version": 11,
   "picks": [
     {
-      "tag": "오늘 03:00",
+      "tag": "1/5까지",
       "tone": "hot",
       "title": "스팀 겨울세일",
       "line": "18일간 · 어워드 투표도 함께",
       "url": "https://gamebebe.tistory.com/41"
     },
     {
-      "tag": "오늘 01:00",
-      "tone": "soon",
-      "title": "에픽 무료 샌드락",
-      "line": "24시간 · 19일 01:00 교체",
+      "tag": "지금 무료",
+      "tone": "hot",
+      "title": "에픽 무료 PlateUp!",
+      "line": "24시간 · 20일 01:00 교체",
       "url": "https://gamebebe.tistory.com/41"
     },
     {
       "tag": "오늘 18:00",
       "tone": "gold",
-      "title": "SLL A조 승자전",
-      "line": "쇼메이커 vs 듀로",
+      "title": "SLL B조 승자전",
+      "line": "팀운고트 정글 vs 낙구리방범대",
       "url": "https://gamebebe.tistory.com/23"
     },
     {
-      "tag": "내일~20일",
+      "tag": "오늘~20일",
       "tone": "soon",
       "title": "점프페스타 2027",
       "line": "원피스·귀멸 무료 생중계",
@@ -223,46 +223,46 @@
       "cat": "game",
       "catLabel": "🎮 게임",
       "era": "new",
-      "rating": "4.5",
+      "rating": "4.6",
       "tier": "🎁 24시간만 무료",
       "badges": [
         {
-          "text": "12/18 01:00 시작",
+          "text": "12/19 01:00 시작",
           "cls": "hot"
         },
         {
-          "text": "정가 39.99달러",
+          "text": "정가 20,400원",
           "cls": "free"
         }
       ],
-      "scheduleTag": "12/18 01:00 ~ 12/19 01:00 · 24시간",
+      "scheduleTag": "12/19 01:00 ~ 12/20 01:00 · 24시간",
       "blogUrl": "https://gamebebe.tistory.com/41",
       "id": "epic_sandrock",
-      "svg": "sandrock",
-      "title": "에픽 무료 — My Time at Sandrock, 12월 19일 새벽 1시까지",
-      "hook": "사막 마을의 건설가가 되는 생활 시뮬, 24시간 안에 담아야 내 것이 돼요",
-      "place": "에픽게임즈 스토어 (PC)",
+      "svg": "plateup",
+      "title": "에픽 무료 — PlateUp!, 12월 20일 새벽 1시까지",
+      "hook": "최대 4인 협동으로 15일간 레스토랑을 굴리는 쿠킹 로그라이트, 24시간 안에 담아야 내 것이 돼요",
+      "place": "에픽게임즈 스토어 (PC · Windows)",
       "meta1Label": "무료 기간",
-      "meta1Val": "2026-12-18 01:00 ~ 12-19 01:00 (KST)",
+      "meta1Val": "2026-12-19 01:00 ~ 12-20 01:00 (KST)",
       "meta2Label": "다음 무료",
-      "meta2Val": "12/19 01:00 '미스터리 게임 3'",
+      "meta2Val": "12/20 01:00 '미스터리 게임 4'",
       "meta3Label": "정가/평점",
-      "meta3Val": "39.99달러 · 메타크리틱 80",
-      "story": "물이 귀하고 모래바람이 몰아치는 마을, 샌드락. 부서진 다리를 고치고 이웃의 부탁을 받아 주다 보면 어느새 마을의 다음 계절이 눈에 그려집니다.",
-      "desc": "연말 하루씩 바뀌는 에픽 무료 게임, 12월 18일 새벽 1시부터 24시간 동안은 'My Time at Sandrock'(마이 타임 앳 샌드락)이에요. 전날 무료였던 '스컬 앤 본즈 디럭스 에디션'은 18일 새벽 1시에 끝났어요. 'My Time at Portia'를 만든 팀의 생활 시뮬레이션 RPG로, 사막 마을의 건설가가 되어 채집·제작·전투·농사·관계 시스템을 즐길 수 있고 정가는 39.99달러(메타크리틱 80)예요. 에픽 계정으로 '받기(Get)'를 눌러 0원 결제를 하면 설치하지 않아도 기간이 지나도 라이브러리에 남아요. 다음 무료작은 12월 19일 새벽 1시에 '미스터리 게임 3'으로 교체되고, 이름은 그 시각에 공개돼요.",
-      "eventDate": "2026-12-18",
-      "eventEnd": "2026-12-19",
+      "meta3Val": "20,400원 · 에픽 플레이어 4.6",
+      "story": "끓는 수프, 타는 스테이크, 줄 선 손님. 좁은 주방을 요리와 설거지로 채우다 보면 어느새 15일이 지나고, 다음 지점의 문이 열립니다.",
+      "desc": "연말 하루씩 바뀌는 에픽 무료 게임, 12월 19일 새벽 1시부터 24시간 동안은 'PlateUp!'(플레이트업!)이에요. 전날 무료였던 'My Time at Sandrock'은 19일 새벽 1시에 끝났어요. 요리와 서빙, 레스토랑 경영을 섞은 쿠킹 로그라이트로 최대 4명이 로컬·온라인 협동으로 15일간 가게를 굴려 나가고, 정가는 20,400원(에픽 플레이어 평점 4.6, 한국어 지원)이에요. 에픽 계정으로 '받기(Get)'를 눌러 0원 결제를 하면 설치하지 않아도 기간이 지나도 라이브러리에 남아요. 다음 무료작은 12월 20일 새벽 1시에 '미스터리 게임 4'로 교체되고, 이름은 그 시각에 공개돼요.",
+      "eventDate": "2026-12-19",
+      "eventEnd": "2026-12-20",
       "eventLabel": "에픽 무료",
       "eventOpen": false,
-      "keywords": "에픽 무료게임 마이타임앳샌드락 샌드락 미스터리게임 에픽게임즈",
+      "keywords": "에픽 무료게임 플레이트업 PlateUp 쿠킹 로그라이트 미스터리게임 에픽게임즈",
       "platform": [
         "pc"
       ],
       "blogCta": "에픽 무료 게임 글 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/epic_sandrock.jpg",
-      "meta4Label": "개발·배포",
-      "meta4Val": "Pathea Games · 에픽게임즈 스토어",
-      "trailerUrl": "https://www.youtube.com/watch?v=IIQZflk78BM"
+      "meta4Label": "개발·배급",
+      "meta4Val": "It's happening · Yogscast Games",
+      "trailerUrl": "https://www.youtube.com/watch?v=0LbK7MHm8g4"
     },
     {
       "cat": "game",
