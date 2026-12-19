@@ -17,8 +17,8 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-20T00:02:00+09:00"
-VERSION = 12
+UPDATED_AT = "2026-12-20T01:30:00+09:00"
+VERSION = 13
 
 # 카드 썸네일 이미지: docs/images/<id>.jpg (800x450 JPEG)
 IMG_BASE = "https://the0809cokr-ai.github.io/enter-radar/images/"
@@ -176,6 +176,15 @@ def art(kind, a):
             f'<circle cx="0" cy="-14" r="16" fill="{a}"/>'
             f'<path d="M-128 56 a140 96 0 0 1 54 -78" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.35"/></g>'
         ),
+        "clone": (
+            f'<g transform="translate(612,206)">'
+            f'<circle r="136" fill="{a}" opacity="0.10"/>'
+            f'<circle cx="0" cy="-56" r="46" fill="none" stroke="{a}" stroke-width="10"/>'
+            f'<circle cx="-56" cy="44" r="46" fill="none" stroke="{a}" stroke-width="10" opacity="0.85"/>'
+            f'<circle cx="56" cy="44" r="46" fill="none" stroke="{a}" stroke-width="10" opacity="0.85"/>'
+            f'<circle cx="0" cy="10" r="13" fill="{a}"/>'
+            f'<path d="M0 -10 L0 -56 M-30 22 L-56 44 M30 22 L56 44" stroke="{a}" stroke-width="6" opacity="0.6"/></g>'
+        ),
         "film": (
             f'<g transform="translate(612,206)">'
             f'<rect x="-130" y="-80" width="260" height="160" rx="16" fill="none" stroke="{a}" stroke-width="12"/>'
@@ -299,6 +308,7 @@ POSTERS = {
     "epic": poster("epic", "#04121A", "#0E7490", "#F59E0B", "anchor", "스팀 겨울세일", "12/18 03:00 · 18일간"),
     "sandrock": poster("sandrock", "#2A1608", "#B45309", "#FDE68A", "wrench", "샌드락", "에픽 무료 · 24시간"),
     "plateup": poster("plateup", "#2B1208", "#B45309", "#FDE68A", "plate", "플레이트업!", "에픽 무료 · 24시간"),
+    "resist": poster("resist", "#140A1F", "#7C2D5E", "#F9A8D4", "clone", "1000xRESIST", "에픽 무료 · 24시간 · 한국 잠김"),
     "gift_drama": poster("gift_drama", "#0B132B", "#1E3A8A", "#FDE68A", "baseball", "기프트", "tvN 토일 · 12부작"),
     "sacred_jewel": poster("sacred_jewel", "#1C1917", "#78350F", "#FCD34D", "jewel", "신의 구슬", "JTBC · 14부작"),
     "second_signal": poster("second_signal", "#090D16", "#1E293B", "#F59E0B", "signal", "두번째 시그널", "tvN 월화 · 8부작"),
@@ -402,17 +412,17 @@ ITEMS = [
     ),
     item(
         id="epic_sandrock", cat="game", catLabel="🎮 게임", era="new",
-        svg="plateup", rating="4.6", tier="🎁 24시간만 무료",
-        badges=[{"text": "12/19 01:00 시작", "cls": "hot"}, {"text": "정가 20,400원", "cls": "free"}],
-        title="에픽 무료 — PlateUp!, 12월 20일 새벽 1시까지",
-        hook="최대 4인 협동으로 15일간 레스토랑을 굴리는 쿠킹 로그라이트, 24시간 안에 담아야 내 것이 돼요",
-        place="에픽게임즈 스토어 (PC · Windows)",
-        scheduleTag="12/19 01:00 ~ 12/20 01:00 · 24시간",
-        meta1Label="무료 기간", meta1Val="2026-12-19 01:00 ~ 12-20 01:00 (KST)",
-        meta2Label="다음 무료", meta2Val="12/20 01:00 '미스터리 게임 4'",
-        meta3Label="정가/평점", meta3Val="20,400원 · 에픽 플레이어 4.6",
-        story="끓는 수프, 타는 스테이크, 줄 선 손님. 좁은 주방을 요리와 설거지로 채우다 보면 어느새 15일이 지나고, 다음 지점의 문이 열립니다.",
-        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 19일 새벽 1시부터 24시간 동안은 'PlateUp!'(플레이트업!)이에요. 전날 무료였던 'My Time at Sandrock'은 19일 새벽 1시에 끝났어요. 요리와 서빙, 레스토랑 경영을 섞은 쿠킹 로그라이트로 최대 4명이 로컬·온라인 협동으로 15일간 가게를 굴려 나가고, 정가는 20,400원(에픽 플레이어 평점 4.6, 한국어 지원)이에요. 에픽 계정으로 '받기(Get)'를 눌러 0원 결제를 하면 설치하지 않아도 기간이 지나도 라이브러리에 남아요. 다음 무료작은 12월 20일 새벽 1시에 '미스터리 게임 4'로 교체되고, 이름은 그 시각에 공개돼요.",
+        svg="resist", rating="4.8", tier="🎁 24시간만 무료 · 한국 잠김",
+        badges=[{"text": "12/20 01:00 공개", "cls": "hot"}, {"text": "한국 스토어 잠김", "cls": "cat"}],
+        title="에픽 무료 — 1000xRESIST, 12월 21일 새벽 1시까지 (한국 잠김)",
+        hook="1,000년 뒤 지하에서 올마더의 기억을 따라가는 SF 어드벤처 · 한국 에픽 스토어에서는 '출시 절차 확인 중'으로 잠겨 있어요",
+        place="에픽게임즈 스토어 (PC · Windows) · 한국 스토어 잠김",
+        scheduleTag="12/20 01:00 ~ 12/21 01:00 · 24시간",
+        meta1Label="무료 기간", meta1Val="2026-12-20 01:00 ~ 12-21 01:00 (KST)",
+        meta2Label="다음 무료", meta2Val="12/21 01:00 '미스터리 게임 5'",
+        meta3Label="정가/평점", meta3Val="19.99달러 · 에픽 플레이어 4.8",
+        story="1,000년 뒤 지하, 올마더의 기억을 따라 들어가는 워처. 10시간이 넘는 이야기와 성우 대사 1만 5,000줄이 기다리고, 한국어 자막도 지원합니다. 다만 한국 에픽 스토어에서는 아직 잠겨 있습니다.",
+        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 20일 새벽 1시부터 24시간 동안은 '1000xRESIST'(1000x레지스트)예요. 전날 무료였던 'PlateUp!'은 20일 새벽 1시에 끝났어요. 1,000년 뒤 지하에서 '올마더'를 섬기는 워처가 되어 그녀의 기억을 따라 진실을 파헤치는 SF 어드벤처로, 10시간이 넘는 분량에 성우 대사 1만 5,000줄, 한국어 자막을 지원해요. 스팀 이용자 평가는 5,541개 중 95%가 긍정적이고 메타크리틱 86점, 에픽 플레이어 평점 4.8이에요. 해외 에픽 정가는 19.99달러, 스팀 한국 정가는 21,500원(겨울세일 50% → 10,750원)이에요. 다만 한국 에픽 스토어에서는 이 게임 페이지가 '본 게임의 대한민국 출시 절차를 확인 또는 준비 중입니다' 안내만 뜨고 받기 버튼이 없으며, 한국 무료 게임 페이지에도 '잠긴 무료 게임'(12월 21일 새벽 1시 공개)만 보여 한국 계정으로는 받지 못할 가능성이 커요. 다음 무료작은 12월 21일 새벽 1시에 '미스터리 게임 5'로 교체되고, 이름은 그 시각에 공개돼요.",
         blogUrl=BLOG + "41",
     ),
     item(
@@ -891,7 +901,7 @@ ITEMS = [
 
 PICKS = [
     {"tag": "1/5까지", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표도 함께", "url": BLOG + "41"},
-    {"tag": "20일 01:00 교체", "tone": "hot", "title": "에픽 무료 PlateUp!", "line": "24시간 한정 · 다음은 미스터리 게임 4", "url": BLOG + "41"},
+    {"tag": "한국 잠김", "tone": "soon", "title": "에픽 무료 1000xRESIST", "line": "24시간 한정 · 한국 스토어는 출시 절차 확인 중", "url": BLOG + "41"},
     {"tag": "12/23 개막", "tone": "gold", "title": "로스트아크 세이크리아", "line": "신규 대륙 · 트레이서 · 동료 시스템", "url": BLOG + "43"},
     {"tag": "12/20 2일차", "tone": "soon", "title": "점프페스타 2027", "line": "귀멸 14:40 · 원피스 16:45", "url": BLOG + "44"},
     {"tag": "12/20 18:00", "tone": "gold", "title": "SLL 8강 최종전", "line": "A조·B조 최종전 · 이기면 4강", "url": BLOG + "23"},
@@ -908,7 +918,7 @@ EVENTS = {
     "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
-    "epic_sandrock": ("2026-12-19", "2026-12-20", "에픽 무료", False),
+    "epic_sandrock": ("2026-12-20", "2026-12-21", "에픽 무료", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
     "wuwa_40": ("2026-12-20", "", "사전 다운로드", False),
     "hsr_48": ("2026-12-23", "", "4.8 업데이트", False),
@@ -942,7 +952,7 @@ KEYWORDS = {
     "black_desert": "검은사막 각성 에이전트 쿠폰 사신",
     "maple_winter": "메이플 메이플스토리 350 울티마 챌린저스",
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
-    "epic_sandrock": "에픽 무료게임 플레이트업 PlateUp 쿠킹 로그라이트 미스터리게임 에픽게임즈",
+    "epic_sandrock": "에픽 무료게임 1000xRESIST 1000x레지스트 SF 어드벤처 미스터리게임 에픽게임즈 한국 잠김",
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드",
     "hsr_48": "스타레일 붕괴 엘렌 아스트라야오 젠레스",
@@ -1043,7 +1053,7 @@ COMPANY = {
     "black_desert": ("개발·배급", "펄어비스"),
     "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
-    "epic_sandrock": ("개발·배급", "It's happening · Yogscast Games"),
+    "epic_sandrock": ("개발·배급", "sunset visitor · Fellow Traveller"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
     "wuwa_40": ("개발·배급", "쿠로게임즈(Kuro Games)"),
     "hsr_48": ("개발·배급", "호요버스(HoYoverse)"),
@@ -1170,7 +1180,7 @@ TRAILERS = {
     "jump_festa": "w2Wx4K0_vmM",
     # v10: 공식 예고편 9편 추가 (docs/data.json 221673d)
     "epic_free": "0VV4ioVUtcU",
-    "epic_sandrock": "0LbK7MHm8g4",
+    "epic_sandrock": "3nUnwsTQkDg",
     "sll_winter": "X7gW4FUWH0Y",
     "gta6_tga": "qiQQC3mxq_E",
     "goblin_drama": "QKo8j4QQFfc",
