@@ -14,11 +14,9 @@ import android.widget.ImageButton
 import android.widget.LinearLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.FileProvider
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.MobileAds
-import java.io.File
 
 class MainActivity : AppCompatActivity() {
 
@@ -71,7 +69,7 @@ class MainActivity : AppCompatActivity() {
         webView.settings.domStorageEnabled = true
         // 카드 상세의 '공유하기' 버튼이 안드로이드 공유 시트(카톡·문자)를 열 수 있게 한다
         webView.addJavascriptInterface(ShareBridge(), "AndroidShare")
-        // 상세 화면의 '캘린더에 추가'·'.ics 저장' 버튼
+        // 상세 화면의 '캘린더에 추가' 버튼
         webView.addJavascriptInterface(CalendarBridge(), "AndroidCalendar")
         // 상세 바텀시트를 열고 닫을 때 하단 배너를 보이거나 숨긴다
         webView.addJavascriptInterface(AdsBridge(), "AndroidAds")
@@ -141,7 +139,6 @@ class MainActivity : AppCompatActivity() {
      * 페이지의 window.AndroidCalendar.* — 일정을 폰 캘린더에 넣는 통로.
      *  - addEvent(...)  : 캘린더 앱 '새 일정' 화면에 제목·날짜·장소를 채워 연다(권한 불필요).
      *  - openUrl(url)   : 구글 캘린더 웹 등 외부 주소를 기본 브라우저로 연다.
-     *  - shareIcs(...)  : .ics 파일을 만들어 공유 시트로 넘긴다(캘린더 앱으로 가져오기).
      */
     inner class CalendarBridge {
         @JavascriptInterface
@@ -178,29 +175,6 @@ class MainActivity : AppCompatActivity() {
         fun openUrl(url: String): Boolean {
             if (!url.startsWith("http://") && !url.startsWith("https://")) return false
             runOnUiThread { openUrlNow(url) }
-            return true
-        }
-
-        @JavascriptInterface
-        fun shareIcs(fileName: String, content: String): Boolean {
-            val safeName = fileName.replace(Regex("[^A-Za-z0-9._-]"), "_").ifBlank { "oneulmwobwa.ics" }
-            val dir = File(cacheDir, "ics").apply { mkdirs() }
-            val file = File(dir, safeName)
-            file.writeText(content, Charsets.UTF_8)
-            val uri = FileProvider.getUriForFile(this@MainActivity, packageName + ".fileprovider", file)
-            runOnUiThread {
-                val send = Intent(Intent.ACTION_SEND).apply {
-                    type = "text/calendar"
-                    putExtra(Intent.EXTRA_STREAM, uri)
-                    putExtra(Intent.EXTRA_SUBJECT, safeName)
-                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                }
-                try {
-                    startActivity(Intent.createChooser(send, "캘린더에 .ics 넣기"))
-                } catch (e: Exception) {
-                    // 공유할 앱이 없으면 조용히 넘어간다
-                }
-            }
             return true
         }
 

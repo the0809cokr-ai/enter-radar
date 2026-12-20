@@ -780,7 +780,7 @@
   /* ── 모달: 찜·공유 2단 + 상세 버튼 ── */
   .modal-actions { display: flex; gap: 8px; }
   .modal-actions .btn-secondary { flex: 1; }
-  .modal-cta { display: block; margin-top: 8px; }
+  .modal-cta { display: flex; margin-top: 8px; }
   .modal-cta .btn-primary { width: 100%; }
   /* v1.2.10: 메인 CTA 아래에만 붙는 작은 보조 버튼 — 공식 예고편이 있는 작품에만 보인다 */
   .modal-trailer {
@@ -896,9 +896,9 @@
   .info-val { flex: 1 1 60%; min-width: 0; overflow-wrap: anywhere; }
   .modal-actions { gap: 8px; }
   .modal-actions + .modal-actions { margin-top: 8px; }
+  .modal-actions[hidden] { display: none; }
   .modal-actions .btn-secondary { min-width: 0; white-space: nowrap; }
   #mCalBtn { background: var(--teal-soft); color: var(--teal); }
-  #mIcsBtn { background: var(--surface-2); }
   .btn-secondary[disabled] { opacity: .45; cursor: default; }
   @media (max-width: 400px) {
     .modal-actions .btn-secondary { font-size: 13px; padding: 11px 8px; gap: 4px; }
@@ -933,7 +933,7 @@
   <div class="header-top">
     <div class="brand">
       <h1 class="brand-title">오늘뭐봐<span class="brand-dot"></span></h1>
-      <span class="brand-date">2026.12.18 LIVE</span>
+      <span class="brand-date">2026.12.20 LIVE</span>
     </div>
     <button class="fav-toggle" id="favFilterBtn" type="button">
       <span>🤍</span> <span id="favCountText">찜 0</span>
@@ -960,7 +960,7 @@
 <section class="pick-section" id="pickSection" aria-label="오늘의 픽">
   <div class="pick-head">
     <h2 class="pick-title">🔥 오늘의 픽<span class="pick-sub">마감 임박</span></h2>
-    <span class="brand-date" id="pickDate">12.18 FRI</span>
+    <span class="brand-date" id="pickDate">12.20 SUN</span>
   </div>
   <div class="pick-row" id="pickRow"></div>
 </section>
@@ -1012,9 +1012,8 @@
         <button class="btn-secondary" id="mFavBtn" type="button">🤍 찜하기</button>
         <button class="btn-secondary" id="mShareBtn" type="button">📤 공유하기</button>
       </div>
-      <div class="modal-actions">
+      <div class="modal-actions" id="mCalRow">
         <button class="btn-secondary" id="mCalBtn" type="button">📅 캘린더에 추가</button>
-        <button class="btn-secondary" id="mIcsBtn" type="button">📄 .ics 저장</button>
       </div>
       <a class="btn-primary modal-cta" id="mPromptBtn" href="https://gamebebe.tistory.com/">게임베베에서 자세히 보기 →</a>
       <button class="modal-trailer" id="mTrailerBtn" type="button" hidden>🎬 공식 예고편 보기</button>
@@ -1047,6 +1046,8 @@ const POSTER_SVG = {
   tga: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg_tga" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#140B2E"/><stop offset="100%" stop-color="#4C1D95"/></linearGradient></defs><rect width="800" height="450" fill="url(#pg_tga)"/><circle cx="668" cy="112" r="158" fill="#FBBF24" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#FBBF24" opacity="0.09"/><g transform="translate(612,204)"><rect x="-90" y="-24" width="180" height="116" rx="10" fill="none" stroke="#FBBF24" stroke-width="12"/><rect x="-104" y="-62" width="208" height="40" rx="8" fill="none" stroke="#FBBF24" stroke-width="12"/><path d="M0 -62 v154 M-46 -62 q-40 -8 -34 -40 q34 -6 34 40 M46 -62 q40 -8 34 -40 q-34 -6 -34 40" fill="none" stroke="#FBBF24" stroke-width="10"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">GTA 6</text><text x="66" y="336" fill="#FBBF24" font-size="19" font-weight="700" font-family="sans-serif">TGA 2026 · 8관왕</text></svg>`,
   epic: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg_epic" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#04121A"/><stop offset="100%" stop-color="#0E7490"/></linearGradient></defs><rect width="800" height="450" fill="url(#pg_epic)"/><circle cx="668" cy="112" r="158" fill="#F59E0B" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#F59E0B" opacity="0.09"/><g transform="translate(612,206)"><circle cx="0" cy="-74" r="22" fill="none" stroke="#F59E0B" stroke-width="12"/><path d="M0 -52 v158 M-42 106 q42 34 84 0" fill="none" stroke="#F59E0B" stroke-width="12"/><path d="M-58 -18 h116" stroke="#F59E0B" stroke-width="12" stroke-linecap="round"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">스팀 겨울세일</text><text x="66" y="336" fill="#F59E0B" font-size="19" font-weight="700" font-family="sans-serif">12/18 03:00 · 18일간</text></svg>`,
   sandrock: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg_sandrock" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2A1608"/><stop offset="100%" stop-color="#B45309"/></linearGradient></defs><rect width="800" height="450" fill="url(#pg_sandrock)"/><circle cx="668" cy="112" r="158" fill="#FDE68A" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#FDE68A" opacity="0.09"/><g transform="translate(612,206) rotate(-18)"><path d="M-28 96 L96 -28" stroke="#FDE68A" stroke-width="26" stroke-linecap="round"/><path d="M78 -46 a44 44 0 1 0 46 -46 l-22 22 l-24 -24 z" fill="#FDE68A"/><path d="M-102 -104 a44 44 0 1 1 46 46 l-22 -22 l-24 24 z" fill="#FDE68A" opacity="0.75"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">샌드락</text><text x="66" y="336" fill="#FDE68A" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간</text></svg>`,
+  plateup: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg_plateup" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2B1208"/><stop offset="100%" stop-color="#B45309"/></linearGradient></defs><rect width="800" height="450" fill="url(#pg_plateup)"/><circle cx="668" cy="112" r="158" fill="#FDE68A" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#FDE68A" opacity="0.09"/><g transform="translate(612,206)"><ellipse cx="0" cy="86" rx="150" ry="24" fill="none" stroke="#FDE68A" stroke-width="10"/><path d="M-104 74 a104 76 0 0 1 208 0 z" fill="#FDE68A" opacity="0.92"/><circle cx="0" cy="-14" r="16" fill="#FDE68A"/><path d="M-128 56 a140 96 0 0 1 54 -78" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.35"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">플레이트업!</text><text x="66" y="336" fill="#FDE68A" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간</text></svg>`,
+  resist: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg_resist" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#140A1F"/><stop offset="100%" stop-color="#7C2D5E"/></linearGradient></defs><rect width="800" height="450" fill="url(#pg_resist)"/><circle cx="668" cy="112" r="158" fill="#F9A8D4" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#F9A8D4" opacity="0.09"/><g transform="translate(612,206)"><circle r="136" fill="#F9A8D4" opacity="0.10"/><circle cx="0" cy="-56" r="46" fill="none" stroke="#F9A8D4" stroke-width="10"/><circle cx="-56" cy="44" r="46" fill="none" stroke="#F9A8D4" stroke-width="10" opacity="0.85"/><circle cx="56" cy="44" r="46" fill="none" stroke="#F9A8D4" stroke-width="10" opacity="0.85"/><circle cx="0" cy="10" r="13" fill="#F9A8D4"/><path d="M0 -10 L0 -56 M-30 22 L-56 44 M30 22 L56 44" stroke="#F9A8D4" stroke-width="6" opacity="0.6"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">1000xRESIST</text><text x="66" y="336" fill="#F9A8D4" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국 잠김</text></svg>`,
   gift_drama: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg_gift_drama" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0B132B"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient></defs><rect width="800" height="450" fill="url(#pg_gift_drama)"/><circle cx="668" cy="112" r="158" fill="#FDE68A" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#FDE68A" opacity="0.09"/><g transform="translate(612,206)"><circle r="96" fill="none" stroke="#FDE68A" stroke-width="12"/><path d="M-58 -76 q34 38 0 76 q-34 38 0 76" fill="none" stroke="#FDE68A" stroke-width="8" opacity="0.75"/><path d="M58 -76 q-34 38 0 76 q34 38 0 76" fill="none" stroke="#FDE68A" stroke-width="8" opacity="0.75"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">기프트</text><text x="66" y="336" fill="#FDE68A" font-size="19" font-weight="700" font-family="sans-serif">tvN 토일 · 12부작</text></svg>`,
   sacred_jewel: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg_sacred_jewel" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1C1917"/><stop offset="100%" stop-color="#78350F"/></linearGradient></defs><rect width="800" height="450" fill="url(#pg_sacred_jewel)"/><circle cx="668" cy="112" r="158" fill="#FCD34D" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#FCD34D" opacity="0.09"/><g transform="translate(612,206)"><path d="M0 -96 L92 -20 L0 118 L-92 -20 Z" fill="none" stroke="#FCD34D" stroke-width="12"/><path d="M0 -96 L0 118 M-92 -20 L92 -20 M-46 -58 L46 -58" stroke="#FCD34D" stroke-width="6" opacity="0.6"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">신의 구슬</text><text x="66" y="336" fill="#FCD34D" font-size="19" font-weight="700" font-family="sans-serif">JTBC · 14부작</text></svg>`,
   second_signal: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pg_second_signal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#090D16"/><stop offset="100%" stop-color="#1E293B"/></linearGradient></defs><rect width="800" height="450" fill="url(#pg_second_signal)"/><circle cx="668" cy="112" r="158" fill="#F59E0B" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#F59E0B" opacity="0.09"/><g transform="translate(612,206)"><circle r="132" fill="none" stroke="#F59E0B" stroke-width="3" opacity="0.2"/><circle r="90" fill="none" stroke="#F59E0B" stroke-width="4" opacity="0.4"/><circle r="48" fill="none" stroke="#F59E0B" stroke-width="6" opacity="0.75"/><rect x="-18" y="-66" width="36" height="86" rx="8" fill="#F59E0B"/><rect x="-6" y="-108" width="12" height="46" rx="4" fill="#F59E0B"/><path d="M-30 34 l-14 40 M30 34 l14 40" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">두번째 시그널</text><text x="66" y="336" fill="#F59E0B" font-size="19" font-weight="700" font-family="sans-serif">tvN 월화 · 8부작</text></svg>`,
@@ -1151,7 +1152,7 @@ let ITEMS = [
     tier: "✅ 점검 완료",
     badges: [{ text: "12/17 09:00 업데이트 완료", cls: "badge-hot" }, { text: "최고 레벨 350", cls: "badge-cat" }],
     title: "메이플스토리 겨울 업데이트 — 12월 17일 점검 완료, 최고 레벨 350",
-    hook: "최고 레벨 350과 울티마 폴리스, 챌린저스 월드 시즌5가 내일 열려요",
+    hook: "최고 레벨 350과 울티마 폴리스, 챌린저스 월드 시즌5가 열려 있어요",
     place: "PC",
     scheduleTag: "12/17(목) 03:00~09:00 점검",
     meta1Label: "점검",
@@ -1205,6 +1206,7 @@ let ITEMS = [
     eventLabel: "스팀 세일",
     eventOpen: false,
     blogUrl: "https://gamebebe.tistory.com/41",
+    trailerUrl: "https://www.youtube.com/watch?v=0VV4ioVUtcU",
     blogCta: "스팀 겨울세일 글 보기 →",
   },
   {
@@ -1213,31 +1215,32 @@ let ITEMS = [
     catLabel: "🎮 게임",
     era: "new",
     imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/epic_sandrock.jpg",
-    svg: "sandrock",
-    rating: "4.5",
-    tier: "🎁 24시간만 무료",
-    badges: [{ text: "12/18 01:00 시작", cls: "badge-hot" }, { text: "정가 39.99달러", cls: "badge-free" }],
-    title: "에픽 무료 — My Time at Sandrock, 12월 19일 새벽 1시까지",
-    hook: "사막 마을의 건설가가 되는 생활 시뮬, 24시간 안에 담아야 내 것이 돼요",
-    place: "에픽게임즈 스토어 (PC)",
-    scheduleTag: "12/18 01:00 ~ 12/19 01:00 · 24시간",
+    svg: "resist",
+    rating: "4.8",
+    tier: "🎁 24시간만 무료 · 한국 잠김",
+    badges: [{ text: "12/20 01:00 공개", cls: "badge-hot" }, { text: "한국 스토어 잠김", cls: "badge-cat" }],
+    title: "에픽 무료 — 1000xRESIST, 12월 21일 새벽 1시까지 (한국 잠김)",
+    hook: "1,000년 뒤 지하에서 올마더의 기억을 따라가는 SF 어드벤처 · 한국 에픽 스토어에서는 '출시 절차 확인 중'으로 잠겨 있어요",
+    place: "에픽게임즈 스토어 (PC · Windows) · 한국 스토어 잠김",
+    scheduleTag: "12/20 01:00 ~ 12/21 01:00 · 24시간",
     meta1Label: "무료 기간",
-    meta1Val: "2026-12-18 01:00 ~ 12-19 01:00 (KST)",
+    meta1Val: "2026-12-20 01:00 ~ 12-21 01:00 (KST)",
     meta2Label: "다음 무료",
-    meta2Val: "12/19 01:00 '미스터리 게임 3'",
+    meta2Val: "12/21 01:00 '미스터리 게임 5'",
     meta3Label: "정가/평점",
-    meta3Val: "39.99달러 · 메타크리틱 80",
-    meta4Label: "개발·배포",
-    meta4Val: "Pathea Games · 에픽게임즈 스토어",
-    story: "물이 귀하고 모래바람이 몰아치는 마을, 샌드락. 부서진 다리를 고치고 이웃의 부탁을 받아 주다 보면 어느새 마을의 다음 계절이 눈에 그려집니다.",
-    desc: "연말 하루씩 바뀌는 에픽 무료 게임, 12월 18일 새벽 1시부터 24시간 동안은 'My Time at Sandrock'(마이 타임 앳 샌드락)이에요. 전날 무료였던 '스컬 앤 본즈 디럭스 에디션'은 18일 새벽 1시에 끝났어요. 'My Time at Portia'를 만든 팀의 생활 시뮬레이션 RPG로, 사막 마을의 건설가가 되어 채집·제작·전투·농사·관계 시스템을 즐길 수 있고 정가는 39.99달러(메타크리틱 80)예요. 에픽 계정으로 '받기(Get)'를 눌러 0원 결제를 하면 설치하지 않아도 기간이 지나도 라이브러리에 남아요. 다음 무료작은 12월 19일 새벽 1시에 '미스터리 게임 3'으로 교체되고, 이름은 그 시각에 공개돼요.",
-    keywords: "에픽 무료게임 마이타임앳샌드락 샌드락 미스터리게임 에픽게임즈",
+    meta3Val: "19.99달러 · 에픽 플레이어 4.8",
+    meta4Label: "개발·배급",
+    meta4Val: "sunset visitor · Fellow Traveller",
+    story: "1,000년 뒤 지하, 올마더의 기억을 따라 들어가는 워처. 10시간이 넘는 이야기와 성우 대사 1만 5,000줄이 기다리고, 한국어 자막도 지원합니다. 다만 한국 에픽 스토어에서는 아직 잠겨 있습니다.",
+    desc: "연말 하루씩 바뀌는 에픽 무료 게임, 12월 20일 새벽 1시부터 24시간 동안은 '1000xRESIST'(1000x레지스트)예요. 전날 무료였던 'PlateUp!'은 20일 새벽 1시에 끝났어요. 1,000년 뒤 지하에서 '올마더'를 섬기는 워처가 되어 그녀의 기억을 따라 진실을 파헤치는 SF 어드벤처로, 10시간이 넘는 분량에 성우 대사 1만 5,000줄, 한국어 자막을 지원해요. 스팀 이용자 평가는 5,541개 중 95%가 긍정적이고 메타크리틱 86점, 에픽 플레이어 평점 4.8이에요. 해외 에픽 정가는 19.99달러, 스팀 한국 정가는 21,500원(겨울세일 50% → 10,750원)이에요. 다만 한국 에픽 스토어에서는 이 게임 페이지가 '본 게임의 대한민국 출시 절차를 확인 또는 준비 중입니다' 안내만 뜨고 받기 버튼이 없으며, 한국 무료 게임 페이지에도 '잠긴 무료 게임'(12월 21일 새벽 1시 공개)만 보여 한국 계정으로는 받지 못할 가능성이 커요. 다음 무료작은 12월 21일 새벽 1시에 '미스터리 게임 5'로 교체되고, 이름은 그 시각에 공개돼요.",
+    keywords: "에픽 무료게임 1000xRESIST 1000x레지스트 SF 어드벤처 미스터리게임 에픽게임즈 한국 잠김",
     platform: ["pc"],
-    eventDate: "2026-12-18",
-    eventEnd: "2026-12-19",
+    eventDate: "2026-12-20",
+    eventEnd: "2026-12-21",
     eventLabel: "에픽 무료",
     eventOpen: false,
     blogUrl: "https://gamebebe.tistory.com/41",
+    trailerUrl: "https://www.youtube.com/watch?v=3nUnwsTQkDg",
     blogCta: "에픽 무료 게임 글 보기 →",
   },
   {
@@ -1247,30 +1250,31 @@ let ITEMS = [
     era: "new",
     imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/lostark_showcase.jpg",
     svg: "lostark",
-    rating: "4.7",
-    tier: "🎮 이번 주 토요일",
-    badges: [{ text: "12/19 16:40 로드맵", cls: "badge-hot" }, { text: "사전등록 ~12/23", cls: "badge-free" }],
-    title: "로스트아크 2026 윈터 쇼케이스 — 12/19 16:40 '신들의 전쟁'",
-    hook: "16시는 OST 콘서트, 16시 40분부터 겨울 업데이트 발표 · 사전등록 보상 5종",
-    place: "공식 유튜브 생중계 · KINTEX 제2전시장 9홀",
-    scheduleTag: "12/19(토) 16:00 콘서트 · 16:40 업데이트 발표",
-    meta1Label: "쇼케이스",
-    meta1Val: "2026-12-19(토) 16:00 · 발표 16:40",
-    meta2Label: "업데이트",
-    meta2Val: "'신들의 전쟁' 12/23 순차 적용",
-    meta3Label: "사전등록",
-    meta3Val: "~12/23 점검 전 · 보상 5종",
+    rating: "4.8",
+    tier: "🔥 12/23 2부 개막",
+    badges: [{ text: "12/23 세이크리아 개방", cls: "badge-hot" }, { text: "신규 클래스 트레이서", cls: "badge-free" }],
+    title: "로스트아크 '신들의 전쟁' — 12/23 세이크리아 개방, 트레이서 합류",
+    hook: "쇼케이스 공개 · 2부 개막 12/23, 알데바란의 바다·동료 시스템 · 샤르니에 1/20",
+    place: "PC",
+    scheduleTag: "12/23(수) 1차 업데이트 · 샤르니에 1/20 · 니타 카베라 4월",
+    meta1Label: "업데이트",
+    meta1Val: "2026-12-23(수) '신들의 전쟁' 2부 개막",
+    meta2Label: "신규 대륙·클래스",
+    meta2Val: "신성제국 세이크리아 · 신규 클래스 트레이서",
+    meta3Label: "신규 레이드",
+    meta3Val: "그림자 레이드 샤르니에 1/20(4인) · 니타 카베라 4월",
     meta4Label: "개발·배급",
     meta4Val: "스마일게이트 RPG",
-    story: "눈 내리는 대성당에서 울리는 오케스트라, 그리고 다음 대륙으로 향하는 로드맵. 겨울의 바다와 땅이 어디까지 열리는지 공개됩니다.",
-    desc: "2026 윈터 쇼케이스가 12월 19일(토) 오후 4시 라이브 콘서트로 열리고, 겨울 대규모 업데이트 '신들의 전쟁' 로드맵은 16시 40분부터 공개돼요. 공식 유튜브 생중계로 집에서도 볼 수 있어요. 업데이트는 12월 23일부터 순차 적용되고, 사전등록은 23일 정기점검 전까지예요. 보상은 모코콩 펫 선택 상자, 칭호 '알데바란의 여명', 성장 지원 패키지, 아제나의 축복(7일), 펫 성장의 증표 30개이고, 쿠폰은 12/23~2027-03-17에 쓸 수 있어요.",
-    keywords: "로아 로스트아크 신들의전쟁 사전등록",
+    story: "샨디에게 '진멸'을 물려받은 모험가가 에스더의 자리에 섭니다. 새벽과 황혼이 갈라선 신성제국 세이크리아에서, 신들의 전쟁이 막을 올립니다.",
+    desc: "12월 19일 윈터 쇼케이스에서 '신들의 전쟁' 2부 로드맵이 공개됐어요. 12월 23일(수) 신성제국 세이크리아와 새 에피소드 '진멸의 주인', 신규 해역 '알데바란의 바다'(테마 섬 17개·생명의 숨결·바다 낚시), 신규 클래스 '트레이서'(여호크, 롱보우·크로스보우 드로우 액션)가 열려요. 노말은 싱글 전용으로 바뀌고 NPC와 4인 파티를 꾸리는 '동료 시스템'이 들어와요. 1월 20일에는 4인 그림자 레이드 '접목의 인형사 샤르니에', 4월에는 스페셜 레이드 '니타 카베라', 내년 여름에는 신 레이드 '크라테르'가 예고됐어요. 사전등록은 23일 정기점검 전까지고, 사전등록 쿠폰 5종은 23일 점검 뒤부터 2027년 3월 17일까지 등록할 수 있어요. 쇼케이스 감사 쿠폰 '26윈터쇼케이스감사선물'도 2027년 3월 17일 점검 전까지 쓸 수 있어요.",
+    keywords: "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     platform: ["pc"],
-    eventDate: "2026-12-19",
-    eventLabel: "윈터 쇼케이스",
+    eventDate: "2026-12-23",
+    eventLabel: "신들의 전쟁 업데이트",
     eventOpen: false,
-    blogUrl: "https://gamebebe.tistory.com/category/%EC%8B%A0%EC%9E%91%C2%B7%ED%8C%A8%EC%B9%98%20%EC%86%8C%EC%8B%9D",
-    blogCta: "신작·패치 소식 더 보기 →",
+    blogUrl: "https://gamebebe.tistory.com/43",
+    trailerUrl: "https://www.youtube.com/watch?v=dyFtFPFze9I",
+    blogCta: "로스트아크 쇼케이스 글 보기 →",
   },
   {
     id: "wuwa_40",
@@ -1346,29 +1350,30 @@ let ITEMS = [
     imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/sll_winter.jpg",
     svg: "sllwinter",
     rating: "4.6",
-    tier: "🔴 오늘 18:00 승자전",
-    badges: [{ text: "12/18 18:00 A조", cls: "badge-hot" }, { text: "쇼메이커·듀로 출전", cls: "badge-free" }],
-    title: "SOOP SLL WINTER 8강 — A조 승자전 12/18 18:00, 쇼메이커 vs 듀로",
-    hook: "교톰사고 vs 정글창이 승자전 · 브리롱 vs 불밧따연타 패자전, 이기면 4강·지면 탈락",
+    tier: "🔴 12/20 18:00 최종전",
+    badges: [{ text: "낙구리방범대 4강 직행", cls: "badge-hot" }, { text: "12/20 18:00 최종전", cls: "badge-free" }],
+    title: "SOOP SLL WINTER 8강 — 12/20 최종전, 4강 마지막 두 자리",
+    hook: "A조 정글창이 vs 불밧따연타 · B조 팀운고트 정글 vs 과거에 사는 남자, 이기면 4강",
     place: "SOOP SLL 공식 방송국",
-    scheduleTag: "12/18 18:00 A조 승자전·패자전 · 결승 12/27",
-    meta1Label: "승자전",
-    meta1Val: "12/18 18:00 교톰사고 vs 정글창이",
-    meta2Label: "패자전",
-    meta2Val: "1경기 직후 브리롱 vs 불밧따연타",
-    meta3Label: "남은 일정",
-    meta3Val: "12/19 B조 · 12/20 최종전 · 결승 12/27",
+    scheduleTag: "최종전 12/20(일) 18:00 · 4강 12/22~23 · 결승 12/27",
+    meta1Label: "A조 최종전",
+    meta1Val: "12/20 18:00 정글창이 vs 불밧따연타",
+    meta2Label: "B조 최종전",
+    meta2Val: "12/20 팀운고트 정글 vs 과거에 사는 남자",
+    meta3Label: "4강·결승",
+    meta3Val: "4강 12/22~23 18:00 · 결승 12/27 18:00",
     meta4Label: "주최·중계",
     meta4Val: "SOOP · 종목 리그 오브 레전드(라이엇 게임즈)",
     story: "이름값보다 자리 뽑기. 8팀이 A·B조로 갈리고 현역 프로 8명이 식스맨으로 숨어든 뒤, 3판 2선승의 짧은 무대에서 누가 오래 버티는지 봅니다.",
-    desc: "8강 A조(15일)는 교톰사고가 브리롱을 2:1로, 정글창이가 불밧따연타를 2:1로 꺾었고, B조(16일)는 팀운고트 정글이 뀨퍼스타k를 2:0, 낙구리방범대가 과거에 사는 남자를 2:0으로 눌렀어요. 12월 18일(금) 저녁 6시에는 승자전 교톰사고 vs 정글창이(이기면 A조 1위·4강 직행), 곧이어 패자전 브리롱 vs 불밧따연타(지면 탈락)가 치러져요. 이날 식스맨은 쇼메이커(교톰사고)·듀로(정글창이)·루시드(브리롱)·로키(불밧따연타) 넷이 출전해요. 19일 B조, 20일 최종전을 거쳐 4강은 22·23일, 결승은 27일 오후 6시 잠실 DN 콜로세움에서 열려요(우승 2,000만 원). 전 경기 하드 피어리스 밴픽.",
-    keywords: "롤 리그오브레전드 이스포츠 e스포츠 8강 결승 쇼메이커",
+    desc: "8강 B조(19일)는 낙구리방범대가 팀운고트 정글을 2:1로 꺾고 B조 1위로 4강에 직행했고, 패자전에서는 과거에 사는 남자가 뀨퍼스타k를 2:1로 눌렀어요. A조는 18일 교톰사고가 정글창이를 2:0으로 꺾어 먼저 4강에 올랐고, 브리롱은 불밧따연타에 0:2로 져 탈락했어요. 12월 20일(일) 저녁 6시 최종전은 정글창이 vs 불밧따연타(A조), 팀운고트 정글 vs 과거에 사는 남자(B조)로 치러지고, 최종전부터는 식스맨 없이 5인 로스터로 나와요. 4강은 22·23일, 결승은 27일 오후 6시 잠실 DN 콜로세움에서 열려요(우승 2,000만 원). 전 경기 하드 피어리스 밴픽.",
+    keywords: "롤 리그오브레전드 이스포츠 e스포츠 8강 최종전 결승 낙구리 쇼메이커",
     platform: ["ott"],
-    eventDate: "2026-12-18",
+    eventDate: "2026-12-20",
     eventEnd: "2026-12-27",
-    eventLabel: "8강 승자전",
+    eventLabel: "8강 최종전",
     eventOpen: false,
     blogUrl: "https://gamebebe.tistory.com/23",
+    trailerUrl: "https://www.youtube.com/watch?v=X7gW4FUWH0Y",
   },
   {
     id: "silver_palace",
@@ -1465,6 +1470,7 @@ let ITEMS = [
     eventLabel: "TGA 시상식",
     eventOpen: false,
     blogUrl: "https://gamebebe.tistory.com/13",
+    trailerUrl: "https://www.youtube.com/watch?v=qiQQC3mxq_E",
   },
   {
     id: "gear_headset",
@@ -1502,9 +1508,9 @@ let ITEMS = [
     imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/tantara.jpg",
     svg: "tantara",
     rating: "4.8",
-    tier: "🔥 오늘 17시 파트2",
-    badges: [{ text: "파트2 오늘 17:00", cls: "badge-hot" }, { text: "파트3 12/25 완결", cls: "badge-cat" }],
-    title: "천천히 강렬하게 — 파트2 12월 18일 17시 공개",
+    tier: "🔥 파트3 12/25 완결",
+    badges: [{ text: "파트1·2 공개 완료", cls: "badge-hot" }, { text: "파트3 12/25 17:00", cls: "badge-cat" }],
+    title: "천천히 강렬하게 — 파트2 공개, 파트3 12월 25일 17시 완결",
     hook: "노희경 작가·송혜교·공유, 9~15화 7편 한 번에 · 매주 금 17:00 통공개",
     place: "넷플릭스",
     scheduleTag: "파트2 12/18(금) 17:00 · 파트3 12/25(금) 17:00 · 매주 금 공개",
@@ -1517,12 +1523,11 @@ let ITEMS = [
     meta4Label: "유통·플랫폼",
     meta4Val: "넷플릭스 (극본 노희경 · 연출 이윤정)",
     story: "가난을 통과해 음악판에 발을 들인 여자와, 그 꿈을 지키려는 남자. 무대 조명이 뜨거울수록 사람 사이는 더 천천히 타들어갑니다.",
-    desc: "1960~80년대 한국 연예계를 배경으로 한 넷플릭스 시리즈예요. 22부작을 파트1(1~8화) 12/11, 파트2(9~15화) 12/18, 파트3(16~22화) 12/25에 나눠 공개하고, 세 파트 모두 오후 5시에 올라와요. 오늘 파트2는 9~15화 7편이 한 번에 공개돼요. 송혜교(민자)·공유(동구)·김설현·차승원·이하늬·나문희가 나오고, 노희경 작가가 쓰고 이윤정 감독이 연출했어요. 전 회차 청소년 관람불가예요.",
+    desc: "1960~80년대 한국 연예계를 배경으로 한 넷플릭스 시리즈예요. 22부작을 파트1(1~8화) 12/11, 파트2(9~15화) 12/18, 파트3(16~22화) 12/25에 나눠 공개하고, 세 파트 모두 오후 5시에 올라와요. 파트2는 9~15화 7편이 한 번에 공개됐고, 마지막 파트3(16~22화)가 12월 25일 오후 5시에 올라와요. 송혜교(민자)·공유(동구)·김설현·차승원·이하늬·나문희가 나오고, 노희경 작가가 쓰고 이윤정 감독이 연출했어요. 전 회차 청소년 관람불가예요.",
     keywords: "천천히강렬하게 넷플릭스 송혜교 공유 노희경 넷플릭스 금요일 금 17:00 공개 파트 공개",
     platform: ["ott"],
-    eventDate: "2026-12-18",
-    eventEnd: "2026-12-25",
-    eventLabel: "파트2 공개",
+    eventDate: "2026-12-25",
+    eventLabel: "파트3 완결",
     eventOpen: false,
     blogUrl: "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
     trailerUrl: "https://www.youtube.com/watch?v=Xd3euvJgCPU",
@@ -1536,9 +1541,9 @@ let ITEMS = [
     imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/family_plan2.jpg",
     svg: "family_plan",
     rating: "4.5",
-    tier: "🔥 오늘 20시 공개",
-    badges: [{ text: "오늘 20:00", cls: "badge-hot" }, { text: "8부작", cls: "badge-cat" }],
-    title: "가족계획 시즌2 — 오늘 저녁 8시 공개, 기억을 고치는 엄마",
+    tier: "🔥 매주 금 20:00",
+    badges: [{ text: "12/18 첫 공개", cls: "badge-hot" }, { text: "8부작", cls: "badge-cat" }],
+    title: "가족계획 시즌2 — 매주 금 저녁 8시, 기억을 고치는 엄마",
     hook: "배두나·백윤식이 다시 뭉쳤다 · 쿠팡플레이 8부작, 매주 금 20:00",
     place: "쿠팡플레이",
     scheduleTag: "12/18(금) 20:00 공개 · 매주 금요일",
@@ -1554,8 +1559,8 @@ let ITEMS = [
     desc: "시즌1(6부작)에서 기억을 편집하는 엄마 영수(배두나)와 가족이 나쁜 사람들을 상대했죠. 시즌2는 12/18(금) 저녁 8시 공개, 8부작(보도 기준)이고 첫 2주는 2회씩, 이후 매주 1회씩 올라옵니다. 백윤식·박병은·로몬·이수현이 함께해요.",
     keywords: "가족계획 배두나 백윤식 쿠팡플레이 쿠팡플레이 금요일 금 20:00 공개",
     platform: ["ott"],
-    eventDate: "2026-12-18",
-    eventLabel: "시즌2 공개",
+    eventDate: "2026-12-25",
+    eventLabel: "3·4회 공개",
     eventOpen: false,
     blogUrl: "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
     trailerUrl: "https://www.youtube.com/watch?v=cBHXKJiXFJs",
@@ -1570,25 +1575,25 @@ let ITEMS = [
     svg: "gift_drama",
     rating: "4.7",
     tier: "🔥 본방사수",
-    badges: [{ text: "12/19 5회 방영", cls: "badge-hot" }, { text: "12부작", cls: "badge-cat" }],
+    badges: [{ text: "6회 12/20 21:10", cls: "badge-hot" }, { text: "12부작", cls: "badge-cat" }],
     title: "기프트 — 전국 꼴찌 야구부의 한 시즌",
     hook: "김우빈이 선수의 재능을 등급으로 보는 감독이 됐다, 12부작 토일극",
     place: "tvN · 티빙 · 넷플릭스",
-    scheduleTag: "12/5 첫방 · 토일 21:10 · 5회 12/19",
+    scheduleTag: "12/5 첫방 · 토일 21:10 · 6회 12/20",
     meta1Label: "편성/회차",
     meta1Val: "tvN 토·일 21:10 · 12부작",
     meta2Label: "출연",
     meta2Val: "김우빈 · 서은수 · 차빈 · 한시현",
     meta3Label: "다음 회",
-    meta3Val: "5회 12/19(토) 21:10",
+    meta3Val: "6회 12/20(일) 21:10",
     meta4Label: "유통·플랫폼",
     meta4Val: "tvN · 티빙 · 넷플릭스 (원작 카카오웹툰)",
     story: "공 하나에 인생이 걸린 아이들과, 사람의 재능이 숫자로 보이기 시작한 감독. 꼴찌를 1등으로 만드는 대신 자기 안의 규칙부터 무너지는 이야기.",
-    desc: "사고 뒤 선수의 재능과 성장 가능성을 등급으로 읽는 능력을 얻은 전 프로야구 투수코치 정민용(김우빈)이 전국 최하위 덕천고 야구부 감독으로 부임해요. 카카오웹툰 원작 12부작이고 4회(12/13)는 전국 7.0%·최고 7.8%(닐슨, 보도 기준)로 자체 최고를 세웠습니다. 5회는 12/19(토) 밤 9시 10분, 결방 없으면 2027-01-10 종영.",
+    desc: "사고 뒤 선수의 재능과 성장 가능성을 등급으로 읽는 능력을 얻은 전 프로야구 투수코치 정민용(김우빈)이 전국 최하위 덕천고 야구부 감독으로 부임해요. 카카오웹툰 원작 12부작이고 4회(12/13)는 전국 7.0%·최고 7.8%(닐슨, 보도 기준)로 자체 최고를 세웠습니다. 5회는 12/19(토) 밤 9시 10분에 방영했고, 6회는 12/20(일) 21:10이에요. 결방 없으면 2027-01-10 종영.",
     keywords: "기프트 김우빈 야구 웹툰 tvN tvN 토일 토요일 일요일 21:10 편성",
     platform: ["ott"],
-    eventDate: "2026-12-19",
-    eventLabel: "5회 방영",
+    eventDate: "2026-12-20",
+    eventLabel: "6회 방영",
     eventOpen: false,
     blogUrl: "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
     trailerUrl: "https://www.youtube.com/watch?v=DrUWWPN8-9g",
@@ -1613,15 +1618,15 @@ let ITEMS = [
     meta2Label: "출연",
     meta2Val: "안보현 · 이성민 · 수현 · 하윤경",
     meta3Label: "다음 회",
-    meta3Val: "5회 12/19(토) 22:40",
+    meta3Val: "6회 12/20(일) 22:30",
     meta4Label: "유통·플랫폼",
     meta4Val: "JTBC · 쿠팡플레이 · 아마존 프라임 비디오",
     story: "30년 전쟁 끝의 고려, 나라를 살릴 성물을 옮기는 배에 오른 사람들. 서로 다른 조직의 두 사내와 황녀가 같은 방향을 보게 되는 밤이 시작됩니다.",
     desc: "1258년 고려를 배경으로 관음보주 호송대와 그들을 구하려는 황녀의 여정을 그린 14부작 액션 멜로 사극이에요. 안보현(백결)·이성민(최구)·수현(경화궁주 왕희)·하윤경(걸승)·윤균상이 나옵니다. JTBC 토 22:40·일 22:30, 쿠팡플레이 동시 공개 및 독점 다시보기, 해외는 아마존 프라임 비디오.",
     keywords: "신의구슬 안보현 이성민 사극 JTBC JTBC 토일 토요일 22:40 일요일 22:30 편성",
     platform: ["ott"],
-    eventDate: "2026-12-19",
-    eventLabel: "5회 방영",
+    eventDate: "2026-12-20",
+    eventLabel: "6회 방영",
     eventOpen: false,
     blogUrl: "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
     trailerUrl: "https://www.youtube.com/watch?v=-XrnClLiOLE",
@@ -1720,6 +1725,7 @@ let ITEMS = [
     keywords: "도깨비 공유 김고은 이동욱 겨울 tvN 금토 금요일 토요일 20:00 편성 완결",
     platform: ["ott"],
     blogUrl: "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
+    trailerUrl: "https://www.youtube.com/watch?v=QKo8j4QQFfc",
     blogCta: "12월 총정리 보기 →",
   },
   {
@@ -1749,6 +1755,7 @@ let ITEMS = [
     keywords: "시그널 이제훈 김혜수 수사물 tvN 금토 금요일 토요일 20:30 편성 완결",
     platform: ["ott"],
     blogUrl: "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
+    trailerUrl: "https://www.youtube.com/watch?v=LVNFVj6j-ms",
     blogCta: "12월 총정리 보기 →",
   },
   {
@@ -1911,6 +1918,7 @@ let ITEMS = [
     eventLabel: "넷플릭스 공개",
     eventOpen: true,
     blogUrl: "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
+    trailerUrl: "https://www.youtube.com/watch?v=DrNM5QhAr_M",
     blogCta: "12월 총정리 보기 →",
   },
   {
@@ -1968,6 +1976,7 @@ let ITEMS = [
     keywords: "인터스텔라 놀란 한스짐머",
     platform: ["ott"],
     blogUrl: "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
+    trailerUrl: "https://www.youtube.com/watch?v=d2VN6NNa9BE",
     blogCta: "12월 총정리 보기 →",
   },
   {
@@ -2042,30 +2051,31 @@ let ITEMS = [
     imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/jump_festa.jpg",
     svg: "jumpfesta",
     rating: "4.6",
-    tier: "🔥 내일 개막",
-    badges: [{ text: "12/19~20", cls: "badge-hot" }, { text: "유튜브 무료 생중계", cls: "badge-free" }],
-    title: "점프페스타 2027 — 내일 개막, 12월 19~20일 시간표·무료 생중계",
-    hook: "원피스 20일 16:45, 귀멸의 칼날 14:40, 스파이패밀리 13:55 · 슈퍼 스테이지 15개",
+    tier: "🔥 12/20 2일차",
+    badges: [{ text: "12/20 2일차 7무대", cls: "badge-hot" }, { text: "유튜브 무료 생중계", cls: "badge-free" }],
+    title: "점프페스타 2027 — 1일차 마무리, 12/20 2일차 시간표·무료 생중계",
+    hook: "12/20(일) 귀멸의 칼날 14:40 · 원피스 16:45(50분) · 하이큐!! 11:40 · 2일차 7무대",
     place: "유튜브 점프 채널 · ABEMA (무료)",
-    scheduleTag: "12/19(토)~20(일) · 마쿠하리 멧세",
+    scheduleTag: "12/19(토)~20(일) · 마쿠하리 멧세 · 2일차 11:40 시작",
     meta1Label: "일정",
-    meta1Val: "2026-12-19(토) ~ 12-20(일)",
-    meta2Label: "주요 무대",
-    meta2Val: "귀멸 20일 14:40 · 원피스 20일 16:45",
+    meta1Val: "2026-12-19(토) ~ 12-20(일) · 2일차 남음",
+    meta2Label: "20일 무대",
+    meta2Val: "귀멸 14:40 · 원피스 16:45 · 하이큐 11:40",
     meta3Label: "생중계",
     meta3Val: "점프 공식 유튜브 · ABEMA 무료",
     meta4Label: "주최",
     meta4Val: "슈에이샤(주간 소년점프) · 생중계 유튜브·ABEMA",
     story: "일본 최대 만화 잡지의 축제가 이틀 동안 슈퍼 스테이지로 이어집니다. 좋아하는 작품의 새 소식이 가장 먼저 나오는 자리.",
-    desc: "점프페스타 2027(제28회)이 12월 19일(토)·20일(일) 마쿠하리 멧세에서 열려요. 공식 이름은 2027이지만 개최일은 2026년 12월이에요. 슈퍼 스테이지는 19일 주술회전(15:25)·나루토(16:55), 20일 스파이패밀리(13:55)·귀멸의 칼날(14:40)·원피스(16:45) 순으로 이어지고, 점프 공식 유튜브 채널과 ABEMA에서 무료 생중계돼요. 한국 시간은 일본과 같아요.",
-    keywords: "점프페스타 JUMP 원피스 귀멸 주술회전 나루토 토요일 일요일 토일 12/19 12/20 생중계",
+    desc: "점프페스타 2027(제28회)이 12월 19일(토)·20일(일) 마쿠하리 멧세에서 열려요. 공식 이름은 2027이지만 개최일은 2026년 12월이에요. 19일 1일차는 카구라바치(11:40)부터 나루토(16:55)까지 8무대가 끝났고, 20일(일) 2일차는 하이큐!!(11:40)·체인소맨(12:25)·단다단(13:10)·스파이패밀리(13:55)·귀멸의 칼날(14:40)·아카네 이야기(15:25)·원피스(16:45, 50분) 7무대가 남았어요. 슈퍼 스테이지는 점프 공식 유튜브 '점프 채널'과 ABEMA에서 무료 생중계되고, 한국 시간은 일본과 같아요. 다시보기(아카이브)는 12월 19일 기준 미정이에요. 원피스는 밀짚모자 성우 10명, 귀멸의 칼날은 탄지로·네즈코·젠이츠·이노스케 성우 4명이 무대에 올라요.",
+    keywords: "점프페스타 JUMP 원피스 귀멸 주술회전 나루토 하이큐 시간표 토요일 일요일 토일 12/19 12/20 생중계",
     platform: ["ott"],
     eventDate: "2026-12-19",
     eventEnd: "2026-12-20",
     eventLabel: "점프페스타",
     eventOpen: false,
-    blogUrl: "https://gamebebe.tistory.com/28",
-    blogCta: "점프페스타 무대 소식 보기 →",
+    blogUrl: "https://gamebebe.tistory.com/44",
+    trailerUrl: "https://www.youtube.com/watch?v=w2Wx4K0_vmM",
+    blogCta: "점프페스타 전체 시간표 보기 →",
   },
   {
     id: "jujutsu_exhibition",
@@ -2160,9 +2170,9 @@ let ITEMS = [
     eventDate: "2026-12-30",
     eventLabel: "국내 개봉",
     eventOpen: false,
-    blogUrl: "https://gamebebe.tistory.com/category/%EC%95%A0%EB%8B%88%C2%B7%EC%84%9C%EB%B8%8C%EC%BB%AC%EC%B2%98",
+    blogUrl: "https://gamebebe.tistory.com/42",
     trailerUrl: "https://www.youtube.com/watch?v=TQUJda_xDfQ",
-    blogCta: "애니 소식 더 보기 →",
+    blogCta: "천사의 알 개봉 글 보기 →",
   },
   {
     id: "kusuriya_movie",
@@ -2253,6 +2263,7 @@ let ITEMS = [
     keywords: "사이버펑크 나이트시티 엣지러너 키아누리브스",
     platform: ["ott"],
     blogUrl: "https://gamebebe.tistory.com/21",
+    trailerUrl: "https://www.youtube.com/watch?v=mRmIINaUnmg",
   },
 ];
 
@@ -2585,16 +2596,13 @@ function openModal(item) {
   if (shareBtn) shareBtn.onclick = () => shareItem(item);
 
   const calBtn = document.getElementById("mCalBtn");
-  const icsBtn = document.getElementById("mIcsBtn");
+  const calRow = document.getElementById("mCalRow");
   const hasPlan = !!calendarPlan(item);
+  // v1.2.12: 일정 날짜가 없는 작품은 캘린더 버튼 줄 자체를 숨긴다
+  if (calRow) calRow.hidden = !hasPlan;
   if (calBtn) {
     calBtn.disabled = !hasPlan;
-    calBtn.textContent = hasPlan ? "📅 캘린더에 추가" : "📅 날짜 없음";
-    calBtn.onclick = () => { if (hasPlan) addToCalendar(item); };
-  }
-  if (icsBtn) {
-    icsBtn.disabled = !hasPlan;
-    icsBtn.onclick = () => { if (hasPlan) downloadIcs(item); };
+    calBtn.onclick = hasPlan ? () => addToCalendar(item) : null;
   }
 
   const blogBtn = document.getElementById("mPromptBtn");
@@ -2678,7 +2686,7 @@ function copyText(text) {
   } else fallback();
 }
 
-/* ───────── 캘린더에 추가 (구글 캘린더 · .ics) ───────── */
+/* ───────── 캘린더에 추가 (구글 캘린더) ───────── */
 function pad2(n) { return (n < 10 ? "0" : "") + n; }
 function ymdOf(ts) {
   const d = new Date(ts);
@@ -2718,34 +2726,6 @@ function googleCalendarUrl(item) {
   ];
   return "https://calendar.google.com/calendar/render?" + q.join("&");
 }
-function icsEscape(s) {
-  return String(s === undefined || s === null ? "" : s)
-    .replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-}
-function buildIcs(item) {
-  const p = calendarPlan(item);
-  if (!p) return "";
-  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  return [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//oneulmwobwa//KR",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
-    "BEGIN:VEVENT",
-    "UID:" + (item.id || "event") + "-" + ymdOf(p.startMs) + "@oneulmwobwa",
-    "DTSTAMP:" + stamp,
-    "DTSTART;VALUE=DATE:" + ymdOf(p.startMs),
-    "DTEND;VALUE=DATE:" + ymdOf(p.endExclusiveMs),
-    "SUMMARY:" + icsEscape(calendarTitle(item)),
-    "DESCRIPTION:" + icsEscape(calendarDetails(item)),
-    "LOCATION:" + icsEscape(item.place || ""),
-    "TRANSP:TRANSPARENT",
-    "END:VEVENT",
-    "END:VCALENDAR",
-    ""
-  ].join("\r\n");
-}
 function addToCalendar(item) {
   const p = calendarPlan(item);
   if (!p) { toast("이 작품은 일정 날짜가 없어요"); return; }
@@ -2766,28 +2746,6 @@ function addToCalendar(item) {
   }
   const win = window.open(url, "_blank");
   if (!win) location.href = url;
-}
-function downloadIcs(item) {
-  const ics = buildIcs(item);
-  if (!ics) { toast("이 작품은 일정 날짜가 없어요"); return; }
-  const name = (item.id || "oneulmwobwa") + ".ics";
-  if (window.AndroidCalendar && typeof window.AndroidCalendar.shareIcs === "function") {
-    let ok = false;
-    try { ok = window.AndroidCalendar.shareIcs(name, ics) === true; } catch (e) { ok = false; }
-    if (ok) { toast(".ics 파일을 공유할 앱을 골라 주세요"); return; }
-  }
-  try {
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-    toast(".ics 파일을 내려받았어요");
-  } catch (e) {
-    copyText(ics);
-  }
 }
 
 let toastTimer = null;
@@ -2921,11 +2879,11 @@ const BADGE_CLASS = { hot: "badge-hot", classic: "badge-classic", free: "badge-f
 
 /* 🔥 오늘의 픽 · 마감 임박 — 한 번 누르면 게임베베 상세 글로 이동 */
 const PICKS = [
-  { tag: "오늘 03:00", tone: "hot", title: "스팀 겨울세일", line: "18일간 · 어워드 투표도 함께", url: "https://gamebebe.tistory.com/41" },
-  { tag: "오늘 01:00", tone: "soon", title: "에픽 무료 샌드락", line: "24시간 · 19일 01:00 교체", url: "https://gamebebe.tistory.com/41" },
-  { tag: "오늘 18:00", tone: "gold", title: "SLL A조 승자전", line: "쇼메이커 vs 듀로", url: "https://gamebebe.tistory.com/23" },
-  { tag: "내일~20일", tone: "soon", title: "점프페스타 2027", line: "원피스·귀멸 무료 생중계", url: "https://gamebebe.tistory.com/28" },
-  { tag: "누적 105만", tone: "hot", title: "어벤져스: 둠스데이", line: "둠스데이 37만 · 듄3 7.4만", url: "https://gamebebe.tistory.com/32" }
+  { tag: "1/5까지", tone: "hot", title: "스팀 겨울세일", line: "18일간 · 어워드 투표도 함께", url: "https://gamebebe.tistory.com/41" },
+  { tag: "한국 잠김", tone: "soon", title: "에픽 무료 1000xRESIST", line: "24시간 한정 · 한국 스토어는 출시 절차 확인 중", url: "https://gamebebe.tistory.com/41" },
+  { tag: "12/23 개막", tone: "gold", title: "로스트아크 세이크리아", line: "신규 대륙 · 트레이서 · 동료 시스템", url: "https://gamebebe.tistory.com/43" },
+  { tag: "12/20 2일차", tone: "soon", title: "점프페스타 2027", line: "귀멸 14:40 · 원피스 16:45", url: "https://gamebebe.tistory.com/44" },
+  { tag: "12/20 18:00", tone: "gold", title: "SLL 8강 최종전", line: "A조·B조 최종전 · 이기면 4강", url: "https://gamebebe.tistory.com/23" }
 ];
 
 function renderPicks(list) {
@@ -3010,10 +2968,18 @@ function updateBrandDate(iso) {
   if (!iso) return;
   const d = new Date(iso);
   if (isNaN(d.getTime())) return;
+  // 서버 시각(ISO)을 한국 시간 기준 날짜로 맞춘다
+  const kst = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
   const p = n => String(n).padStart(2, "0");
-  const label = d.getFullYear() + "." + p(d.getMonth() + 1) + "." + p(d.getDate()) + " LIVE";
-  const el = document.querySelector(".brand-date");
+  const label = kst.getFullYear() + "." + p(kst.getMonth() + 1) + "." + p(kst.getDate()) + " LIVE";
+  const el = document.querySelector(".header .brand-date");
   if (el) el.textContent = label;
+  // v1.2.12: '오늘의 픽' 옆 날짜도 같은 기준으로 맞춘다(내장 HTML에는 12.18 FRI로 남아 있었음)
+  const pick = document.getElementById("pickDate");
+  if (pick) {
+    const dow = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"][kst.getDay()];
+    pick.textContent = p(kst.getMonth() + 1) + "." + p(kst.getDate()) + " " + dow;
+  }
 }
 
 function syncData() {

@@ -22,8 +22,8 @@ android {
         applicationId = "com.gamebebe.enterradar"
         minSdk = 24
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.2.11"
+        versionCode = 16
+        versionName = "1.2.12"
     }
 
     signingConfigs {

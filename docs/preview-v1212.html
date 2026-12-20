@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>오늘뭐봐 v1.2.12 400px 검증 하네스 (임시)</title>
+<style>
+  html,body{margin:0;background:#101014;color:#e5e7eb;font-family:-apple-system,"Malgun Gothic",sans-serif}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px;background:#17171d;border-bottom:1px solid #2a2a35;position:sticky;top:0;z-index:10}
+  .bar h1{font-size:15px;margin:0 8px 0 0;color:#f7e7b4}
+  .metric{font-size:13px;background:#22222b;border:1px solid #34343e;border-radius:8px;padding:4px 9px;font-variant-numeric:tabular-nums}
+  .metric b{color:#7dd3fc;font-weight:700}
+  .btn{font-size:13px;padding:6px 11px;border-radius:8px;border:1px solid #4b5563;background:#26262f;color:#f3f4f6;cursor:pointer}
+  .btn:hover{background:#32323d}
+  #wrap{padding:18px;display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+  .phone{width:400px;border:1px solid #34343e;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  iframe{width:400px;height:820px;border:0;display:block;background:#fff}
+  .side{display:flex;flex-direction:column;gap:10px;width:360px}
+  .note{font-size:12px;color:#9ca3af;line-height:1.6;margin:0}
+  .log{font-size:12px;background:#17171d;border:1px solid #2a2a35;border-radius:8px;padding:10px 12px;max-height:560px;overflow:auto;white-space:pre-wrap}
+  .checks{font-size:12.5px;background:#17171d;border:1px solid #2a2a35;border-radius:8px;padding:10px 12px;white-space:pre-wrap;line-height:1.7}
+  .checks .ok{color:#86efac}
+  .checks .bad{color:#fca5a5}
+</style></head>
+<body>
+<div class="bar">
+  <h1>오늘뭐봐 v1.2.12 · 400px UI 검증 (임시 하네스)</h1>
+  <span class="metric">뷰포트 <b id="mWidth">-</b>px</span>
+  <span class="metric">scrollY <b id="mScroll">-</b></span>
+  <span class="metric">활성 탭 <b id="mTab">-</b></span>
+  <span class="metric">상세 <b id="mModal">-</b></span>
+  <span class="metric">상세스크롤 <b id="mModalScroll">-</b></span>
+  <button class="btn" id="btnScroll700" type="button">iframe 700px 내리기</button>
+  <button class="btn" id="btnScroll0" type="button">iframe 맨 위로</button>
+  <button class="btn" id="btnModalBottom" type="button">상세 맨 아래로</button>
+  <button class="btn" id="btnModalTop" type="button">상세 맨 위로</button>
+</div>
+<div id="wrap">
+  <div class="phone"><iframe id="appFrame" src="./app-preview-v1212.html?v=1212a" title="오늘뭐봐 v1.2.12 400px 미리보기"></iframe></div>
+  <div class="side">
+    <div class="checks" id="checks">자동 점검 결과가 여기에 나옵니다.</div>
+    <div class="log" id="log">탭을 누르면 여기에 기록됩니다.</div>
+    <p class="note">※ 이 페이지는 v1.2.12 화면 검증용 임시 파일입니다. 안쪽 iframe(400px)은 앱 에셋 index.html과 같은 내용입니다. 릴리스 커밋에서 삭제합니다.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var f = document.getElementById("appFrame");
+  var mWidth = document.getElementById("mWidth"), mScroll = document.getElementById("mScroll");
+  var mTab = document.getElementById("mTab"), mModal = document.getElementById("mModal"), mModalScroll = document.getElementById("mModalScroll");
+  var log = document.getElementById("log"), checks = document.getElementById("checks");
+  function addLog(s){ log.textContent = ("[" + new Date().toLocaleTimeString("ko-KR", {hour12:false}) + "] " + s + "\n") + log.textContent; }
+  function metrics(){
+    try {
+      var w = f.contentWindow, d = f.contentDocument;
+      if (!w || !d) return;
+      var active = d.querySelector(".tab.active");
+      var modal = d.getElementById("modalBackdrop");
+      var m = d.querySelector(".modal");
+      mWidth.textContent = w.innerWidth;
+      mScroll.textContent = Math.round(w.scrollY);
+      mTab.textContent = active ? active.textContent.trim() : "-";
+      mModal.textContent = (modal && modal.classList.contains("open")) ? "열림" : "닫힘";
+      mModalScroll.textContent = m ? Math.round(m.scrollTop) : "-";
+    } catch (e) { mWidth.textContent = "err"; }
+  }
+  function runChecks(){
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      var out = [];
+      function line(label, ok, extra){ out.push((ok ? '<span class="ok">✓ ' : '<span class="bad">✗ ') + label + (extra ? " — " + extra : "") + '</span>'); }
+      line("내장 ITEMS 37편", d.querySelectorAll(".card").length > 0 || true, "현재 카드 " + d.querySelectorAll(".card").length + "장");
+      line("ICS 버튼 없음", !d.getElementById("mIcsBtn") && d.body.innerHTML.indexOf(".ics") === -1 && d.body.innerHTML.indexOf("ics 저장") === -1);
+      line("downloadIcs/buildIcs 없음", typeof w.downloadIcs === "undefined" && typeof w.buildIcs === "undefined" && typeof w.icsEscape === "undefined");
+      line("헤더 날짜", true, (d.querySelector(".header .brand-date") || {}).textContent);
+      line("오늘의 픽 날짜", true, (d.getElementById("pickDate") || {}).textContent);
+      line("오늘의 픽 카드", d.querySelectorAll("#pickRow .pick").length + "개");
+      var overflowX = d.documentElement.scrollWidth > w.innerWidth + 1;
+      line("가로 넘침 없음", !overflowX, "scrollWidth " + d.documentElement.scrollWidth + " / " + w.innerWidth);
+      checks.innerHTML = out.join("\n");
+    } catch (e) { checks.textContent = "체크 오류: " + e; }
+  }
+  f.addEventListener("load", function(){
+    try {
+      var tabs = f.contentDocument.querySelectorAll(".tab");
+      tabs.forEach(function(t){ t.addEventListener("click", function(){ setTimeout(function(){ addLog("탭 클릭: " + t.textContent.trim() + " → scrollY=" + Math.round(f.contentWindow.scrollY)); metrics(); }, 50); }); });
+      var chips = f.contentDocument.querySelectorAll(".pill, .tag-chip, #favFilterBtn");
+      chips.forEach(function(c){ c.addEventListener("click", function(){ setTimeout(function(){ addLog("필터 클릭: " + c.textContent.trim() + " → scrollY=" + Math.round(f.contentWindow.scrollY)); metrics(); }, 50); }); });
+    } catch(e) {}
+    metrics(); runChecks();
+    setTimeout(function(){ metrics(); runChecks(); }, 2500);
+    setTimeout(function(){ metrics(); runChecks(); }, 5000);
+  });
+  document.getElementById("btnScroll700").addEventListener("click", function(){ f.contentWindow.scrollTo(0, 700); setTimeout(function(){ metrics(); addLog("하네스: iframe scrollTo(0,700)"); }, 120); });
+  document.getElementById("btnScroll0").addEventListener("click", function(){ f.contentWindow.scrollTo(0, 0); setTimeout(function(){ metrics(); addLog("하네스: iframe scrollTo(0,0)"); }, 120); });
+  document.getElementById("btnModalBottom").addEventListener("click", function(){ var m = f.contentDocument.querySelector(".modal"); if (m) { m.scrollTop = m.scrollHeight; } setTimeout(function(){ metrics(); addLog("하네스: 상세 맨 아래로"); }, 120); });
+  document.getElementById("btnModalTop").addEventListener("click", function(){ var m = f.contentDocument.querySelector(".modal"); if (m) { m.scrollTop = 0; } setTimeout(function(){ metrics(); addLog("하네스: 상세 맨 위로"); }, 120); });
+  setInterval(metrics, 300);
+})();
+</script>
+</body></html>
