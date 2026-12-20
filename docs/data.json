@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-20T01:30:00+09:00",
-  "version": 13,
+  "updated_at": "2026-12-20T14:40:00+09:00",
+  "version": 14,
   "picks": [
+    {
+      "tag": "12/20 11:00 오픈",
+      "tone": "gold",
+      "title": "명조 4.0 사전 다운로드",
+      "line": "PC 56GB·모바일 22GB · 점검 12/22 05~12시",
+      "url": "https://gamebebe.tistory.com/45"
+    },
     {
       "tag": "1/5까지",
       "tone": "hot",
@@ -314,42 +321,42 @@
       "catLabel": "🎮 게임",
       "era": "new",
       "rating": "4.7",
-      "tier": "🔥 사전 다운로드 임박",
+      "tier": "🔥 사전 다운로드 진행 중",
       "badges": [
         {
-          "text": "12/20 11:00 사전 다운로드",
+          "text": "12/20 11:00 사전 다운로드 오픈",
           "cls": "hot"
         },
         {
-          "text": "PC 56GB",
+          "text": "PC 56GB · 모바일 22GB",
           "cls": "cat"
         }
       ],
-      "scheduleTag": "사전 다운로드 12/20 11:00 · 점검 12/22 05:00~12:00",
-      "blogUrl": "https://gamebebe.tistory.com/category/%EC%8B%A0%EC%9E%91%C2%B7%ED%8C%A8%EC%B9%98%20%EC%86%8C%EC%8B%9D",
+      "scheduleTag": "사전 다운로드 12/20 11:00 오픈 · 점검 12/22 05:00~12:00",
+      "blogUrl": "https://gamebebe.tistory.com/45",
       "id": "wuwa_40",
       "svg": "wuwa40",
       "title": "명조 4.0 — 사전 다운로드 12/20 11시, 점검 12/22 05~12시",
       "hook": "PC 56GB·모바일 22GB 먼저 비우고, 신규 5성 안나·루시엘",
       "place": "PC · 모바일 · PS5 · Xbox",
       "meta1Label": "사전 다운로드",
-      "meta1Val": "2026-12-20 11:00 (KST)",
+      "meta1Val": "2026-12-20 11:00 오픈 (KST)",
       "meta2Label": "본점검",
       "meta2Val": "2026-12-22 05:00~12:00",
       "meta3Label": "신규 5성",
       "meta3Val": "안나(용융·증폭기) · 루시엘(회절·권총)",
       "story": "메마른 황야를 가로지르는 메카슈트와 새로운 공명자. 저물어 가는 고향으로 향하는 발걸음이 4.0의 첫 장을 엽니다.",
-      "desc": "명조 4.0 「저물어 가는 고향, 아물지 않은 상처」 사전 다운로드가 12월 20일 11시에 열려요. 고품질 HD 기준 PC는 56GB(실제 약 31GB), 모바일은 22GB(약 20GB)가 필요하니 미리 비워 두세요. 본점검은 12월 22일 오전 5시~낮 12시이고, 보상은 별의 소리 300개·결정 용제 2개(점검 전 캐릭터 생성·우편 해제 조건)예요. 신규 5성은 22일부터 안나(용융·증폭기), 1월 14일부터 루시엘(회절·권총)이며 버전은 2027년 2월 2일까지 이어져요.",
-      "eventDate": "2026-12-20",
-      "eventEnd": "",
-      "eventLabel": "사전 다운로드",
+      "desc": "명조 4.0 「저물어 가는 고향, 아물지 않은 상처」 사전 다운로드가 12월 20일(일) 11시에 열렸어요. 고품질 HD 기준 PC는 56GB(실제 약 31GB), 모바일은 22GB(약 20GB)가 필요하고, 여유 공간이 모자라면 사전 다운로드 버튼 자체가 열리지 않아요. 본점검은 12월 22일(화) 오전 5시~낮 12시이고, 점검 보상은 별의 소리 300개·결정 용제 2개(22일 새벽 5시 전 캐릭터 생성·우편 개방 조건)예요. 4.0은 2027년 2월 2일까지 약 6주 동안 이어지며, 새 지역 '버팔로 산맥'과 탑승 장비 '스트라이더 메카슈트', 조수 임무 제5장 제1막이 열려요. 신규 5성은 22일부터 안나(용융·증폭기), 1월 14일부터 루시엘(회절·권총)이며 전용 무기는 '악몽의 욕망'·'미야오'예요.",
+      "eventDate": "2026-12-22",
+      "eventEnd": "2027-02-02",
+      "eventLabel": "4.0 업데이트",
       "eventOpen": false,
-      "keywords": "명조 웨이브 안나 루시엘 사전다운로드",
+      "keywords": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
       "platform": [
         "pc",
         "mobile"
       ],
-      "blogCta": "신작·패치 소식 더 보기 →",
+      "blogCta": "명조 4.0 사전 다운로드 글 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/wuwa_40.jpg",
       "meta4Label": "개발·배급",
       "meta4Val": "쿠로게임즈(Kuro Games)",
@@ -1058,7 +1065,7 @@
       "catLabel": "🍿 영화",
       "era": "new",
       "rating": "4.8",
-      "tier": "🎄 재개봉 D-5",
+      "tier": "🎄 재개봉 D-3",
       "badges": [
         {
           "text": "12/23 재개봉",
@@ -1438,7 +1445,8 @@
       "blogCta": "콜라보·팝업 달력 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/jujutsu_exhibition.jpg",
       "meta4Label": "주최·주관",
-      "meta4Val": "애니메이션 주술회전展 홍대 (DUEX) · 예매 YES24·NOL"
+      "meta4Val": "애니메이션 주술회전展 홍대 (DUEX) · 예매 YES24·NOL",
+      "trailerUrl": "https://www.youtube.com/watch?v=3kLYnIW0xpM"
     },
     {
       "cat": "anime",

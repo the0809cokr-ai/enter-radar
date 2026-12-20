@@ -17,8 +17,8 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-20T01:30:00+09:00"
-VERSION = 13
+UPDATED_AT = "2026-12-20T14:40:00+09:00"
+VERSION = 14
 
 # 카드 썸네일 이미지: docs/images/<id>.jpg (800x450 JPEG)
 IMG_BASE = "https://the0809cokr-ai.github.io/enter-radar/images/"
@@ -441,17 +441,17 @@ ITEMS = [
     ),
     item(
         id="wuwa_40", cat="game", catLabel="🎮 게임", era="new",
-        svg="wuwa40", rating="4.7", tier="🔥 사전 다운로드 임박",
-        badges=[{"text": "12/20 11:00 사전 다운로드", "cls": "hot"}, {"text": "PC 56GB", "cls": "cat"}],
+        svg="wuwa40", rating="4.7", tier="🔥 사전 다운로드 진행 중",
+        badges=[{"text": "12/20 11:00 사전 다운로드 오픈", "cls": "hot"}, {"text": "PC 56GB · 모바일 22GB", "cls": "cat"}],
         title="명조 4.0 — 사전 다운로드 12/20 11시, 점검 12/22 05~12시",
         hook="PC 56GB·모바일 22GB 먼저 비우고, 신규 5성 안나·루시엘",
         place="PC · 모바일 · PS5 · Xbox",
-        scheduleTag="사전 다운로드 12/20 11:00 · 점검 12/22 05:00~12:00",
-        meta1Label="사전 다운로드", meta1Val="2026-12-20 11:00 (KST)",
+        scheduleTag="사전 다운로드 12/20 11:00 오픈 · 점검 12/22 05:00~12:00",
+        meta1Label="사전 다운로드", meta1Val="2026-12-20 11:00 오픈 (KST)",
         meta2Label="본점검", meta2Val="2026-12-22 05:00~12:00",
         meta3Label="신규 5성", meta3Val="안나(용융·증폭기) · 루시엘(회절·권총)",
         story="메마른 황야를 가로지르는 메카슈트와 새로운 공명자. 저물어 가는 고향으로 향하는 발걸음이 4.0의 첫 장을 엽니다.",
-        desc="명조 4.0 「저물어 가는 고향, 아물지 않은 상처」 사전 다운로드가 12월 20일 11시에 열려요. 고품질 HD 기준 PC는 56GB(실제 약 31GB), 모바일은 22GB(약 20GB)가 필요하니 미리 비워 두세요. 본점검은 12월 22일 오전 5시~낮 12시이고, 보상은 별의 소리 300개·결정 용제 2개(점검 전 캐릭터 생성·우편 해제 조건)예요. 신규 5성은 22일부터 안나(용융·증폭기), 1월 14일부터 루시엘(회절·권총)이며 버전은 2027년 2월 2일까지 이어져요.",
+        desc="명조 4.0 「저물어 가는 고향, 아물지 않은 상처」 사전 다운로드가 12월 20일(일) 11시에 열렸어요. 고품질 HD 기준 PC는 56GB(실제 약 31GB), 모바일은 22GB(약 20GB)가 필요하고, 여유 공간이 모자라면 사전 다운로드 버튼 자체가 열리지 않아요. 본점검은 12월 22일(화) 오전 5시~낮 12시이고, 점검 보상은 별의 소리 300개·결정 용제 2개(22일 새벽 5시 전 캐릭터 생성·우편 개방 조건)예요. 4.0은 2027년 2월 2일까지 약 6주 동안 이어지며, 새 지역 '버팔로 산맥'과 탑승 장비 '스트라이더 메카슈트', 조수 임무 제5장 제1막이 열려요. 신규 5성은 22일부터 안나(용융·증폭기), 1월 14일부터 루시엘(회절·권총)이며 전용 무기는 '악몽의 욕망'·'미야오'예요.",
     ),
     item(
         id="hsr_48", cat="game", catLabel="🎮 게임", era="new",
@@ -692,7 +692,7 @@ ITEMS = [
     ),
     item(
         id="love_actually", cat="movie", catLabel="🍿 영화", era="new",
-        svg="loveactually", rating="4.8", tier="🎄 재개봉 D-5",
+        svg="loveactually", rating="4.8", tier="🎄 재개봉 D-3",
         badges=[{"text": "12/23 재개봉", "cls": "hot"}, {"text": "GV 12/20 16시", "cls": "free"}],
         title="러브 액츄얼리 재개봉 12월 23일 — GV 20일, 팝업도 20일까지",
         hook="CGV왕십리 스페셜 GV(원소윤·최다은 PD) 12/20 16시 · 씨네큐 신도림은 시리즈 티켓 특전",
@@ -900,6 +900,7 @@ ITEMS = [
 
 
 PICKS = [
+    {"tag": "12/20 11:00 오픈", "tone": "gold", "title": "명조 4.0 사전 다운로드", "line": "PC 56GB·모바일 22GB · 점검 12/22 05~12시", "url": BLOG + "45"},
     {"tag": "1/5까지", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표도 함께", "url": BLOG + "41"},
     {"tag": "한국 잠김", "tone": "soon", "title": "에픽 무료 1000xRESIST", "line": "24시간 한정 · 한국 스토어는 출시 절차 확인 중", "url": BLOG + "41"},
     {"tag": "12/23 개막", "tone": "gold", "title": "로스트아크 세이크리아", "line": "신규 대륙 · 트레이서 · 동료 시스템", "url": BLOG + "43"},
@@ -920,7 +921,7 @@ EVENTS = {
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
     "epic_sandrock": ("2026-12-20", "2026-12-21", "에픽 무료", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
-    "wuwa_40": ("2026-12-20", "", "사전 다운로드", False),
+    "wuwa_40": ("2026-12-22", "2027-02-02", "4.0 업데이트", False),
     "hsr_48": ("2026-12-23", "", "4.8 업데이트", False),
     "sll_winter": ("2026-12-20", "2026-12-27", "8강 최종전", False),
     "silver_palace": ("2026-12-14", "2026-12-22", "쿠폰 마감", False),
@@ -954,7 +955,7 @@ KEYWORDS = {
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
     "epic_sandrock": "에픽 무료게임 1000xRESIST 1000x레지스트 SF 어드벤처 미스터리게임 에픽게임즈 한국 잠김",
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
-    "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드",
+    "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
     "hsr_48": "스타레일 붕괴 엘렌 아스트라야오 젠레스",
     "sll_winter": "롤 리그오브레전드 이스포츠 e스포츠 8강 최종전 결승 낙구리 쇼메이커",
     "silver_palace": "실버팰리스 쿠폰",
@@ -1117,7 +1118,7 @@ BLOG_LINK = {
     "jump_festa": (BLOG + "44", "점프페스타 전체 시간표 보기 →"),
     # 게임 업데이트 소식 허브
     "lostark_showcase": (BLOG + "43", "로스트아크 쇼케이스 글 보기 →"),
-    "wuwa_40": (CAT_NEW, "신작·패치 소식 더 보기 →"),
+    "wuwa_40": (BLOG + "45", "명조 4.0 사전 다운로드 글 보기 →"),
     "hsr_48": (CAT_NEW, "신작·패치 소식 더 보기 →"),
     # 애니 소식 허브
     "angels_egg": (BLOG + "42", "천사의 알 개봉 글 보기 →"),
@@ -1188,6 +1189,8 @@ TRAILERS = {
     "hope_movie": "DrNM5QhAr_M",
     "interstellar_movie": "d2VN6NNa9BE",
     "cyberpunk_nc": "mRmIINaUnmg",
+    # v14: 애니메이션 주술회전展 한국 전시 공식 PV(DUEX 덕스 공식 채널, 12/20 oEmbed·200 확인)
+    "jujutsu_exhibition": "3kLYnIW0xpM",
 }
 for _it in ITEMS:
     _vid = TRAILERS.get(_it["id"])
