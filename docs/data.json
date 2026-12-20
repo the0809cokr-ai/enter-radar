@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-20T14:40:00+09:00",
-  "version": 15,
-  "latest_app_version_code": 17,
-  "latest_app_version_name": "1.2.13",
-  "latest_app_update_note": "찜한 작품 전날·당일 아침 알림과 화면 정리 등 새 기능이 들어 있어요.",
+  "updated_at": "2026-12-20T21:55:00+09:00",
+  "version": 16,
+  "latest_app_version_code": 18,
+  "latest_app_version_name": "1.2.14",
+  "latest_app_update_note": "앱을 켤 때 새 버전이 있으면 안내 창이 떠요. '지금 업데이트'를 누르면 Play 스토어로 바로 이동해요.",
   "picks": [
     {
       "tag": "12/20 11:00 오픈",
@@ -34,18 +34,18 @@
       "url": "https://gamebebe.tistory.com/43"
     },
     {
-      "tag": "12/20 2일차",
-      "tone": "soon",
-      "title": "점프페스타 2027",
-      "line": "귀멸 14:40 · 원피스 16:45",
-      "url": "https://gamebebe.tistory.com/44"
+      "tag": "팝업 ~12/27",
+      "tone": "hot",
+      "title": "주술회전 전시회 홍대",
+      "line": "성인 26,000원 · 엽서 12/21부터 회옥·옥절 5종",
+      "url": "https://gamebebe.tistory.com/46"
     },
     {
-      "tag": "12/20 18:00",
+      "tag": "12/23 재개봉",
       "tone": "gold",
-      "title": "SLL 8강 최종전",
-      "line": "A조·B조 최종전 · 이기면 4강",
-      "url": "https://gamebebe.tistory.com/23"
+      "title": "러브 액츄얼리 재개봉",
+      "line": "130분 · 15세 · 전국 극장 재개봉",
+      "url": "https://gamebebe.tistory.com/36"
     }
   ],
   "items": [
@@ -1423,7 +1423,7 @@
         }
       ],
       "scheduleTag": "전시 ~2027-02-28 · 팝업 ~12/27",
-      "blogUrl": "https://gamebebe.tistory.com/pages/collab-popup-calendar",
+      "blogUrl": "https://gamebebe.tistory.com/46",
       "id": "jujutsu_exhibition",
       "svg": "jujutsu",
       "title": "주술회전 전시회 홍대 — 성인 26,000원, 팝업은 27일까지",
@@ -1436,7 +1436,7 @@
       "meta3Label": "관람권",
       "meta3Val": "성인 26,000 · 청소년 22,000 · 장애인·유공자 15,000",
       "story": "회옥과 옥절, 그리고 시부야 사변. 주술사들의 싸움을 원작의 장면과 실물 크기 피규어, 제작 자료로 다시 마주하는 공간.",
-      "desc": "애니메이션 주술회전展 '회옥·옥절 / 시부야 사변'이 서울 덕스(DUEX) 홍대에서 2027년 2월 28일까지 열려요. 해외 첫 개최이고 12월 7일부터 상시 관람(11:00~19:00, 입장 마감 18:20)으로 바뀌었어요. 성인 26,000원·청소년/어린이 22,000원·장애인/국가유공자 15,000원이고 YES24·NOL에서 예매해요. 바로 옆 AK플라자 홍대 4층의 사멸회유 팝업스토어는 12월 27일(일)까지, 굿즈 3만 원마다 증명사진 세트를 랜덤으로 줘요.",
+      "desc": "애니메이션 주술회전展 '회옥·옥절 / 시부야 사변'이 서울 덕스(DUEX) 홍대에서 2027년 2월 28일까지 열려요. 해외 첫 개최이고 12월 7일부터 상시 관람(11:00~19:00, 입장 마감 18:20)으로 바뀌었어요. 성인 26,000원·청소년/어린이 22,000원·장애인/국가유공자 15,000원이고 YES24·NOL에서 예매해요. 상시 관람 표 1장당 장면 엽서 1장을 랜덤으로 주는데, 12월 21일부터 회옥·옥절 5종 차례로 바뀌어요. 바로 옆 AK플라자 홍대 4층의 사멸회유 팝업스토어는 12월 27일(일)까지, 굿즈 3만 원마다 증명사진 세트를 랜덤으로 줘요.",
       "eventDate": "2026-12-04",
       "eventEnd": "2027-02-28",
       "eventLabel": "전시",
@@ -1445,7 +1445,7 @@
       "platform": [
         "theater"
       ],
-      "blogCta": "콜라보·팝업 달력 보기 →",
+      "blogCta": "주술회전 전시회 글 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/jujutsu_exhibition.jpg",
       "meta4Label": "주최·주관",
       "meta4Val": "애니메이션 주술회전展 홍대 (DUEX) · 예매 YES24·NOL",
