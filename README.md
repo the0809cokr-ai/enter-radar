@@ -3,6 +3,28 @@
 게임·영화·드라마 소식을 한 화면에서 골라 보는 안드로이드 앱입니다. 앱 안의 화면은 로컬 웹
 에셋(`app/src/main/assets/`)으로 그려지고, 광고는 AdMob 배너로 붙어 있습니다.
 
+## v1.2.14에서 달라진 것
+
+- **새 버전 자동 업데이트 안내 → Play 스토어 직행**: 앱을 켤 때 원격 `docs/data.json` 의
+  `latest_app_version_code` 와 설치된 앱의 `versionCode`(`AndroidNotify.getVersionCode()`, `BuildConfig.VERSION_CODE`)를
+  비교해 **더 새 버전이 있으면** 골드 테마 안내 창(`새 버전(vX.X.X)이 나왔어요`)을 띄웁니다.
+  `지금 업데이트` → `AndroidNotify.openPlayStore()` 로 Play 스토어의 오늘뭐봐 상세 화면(`market://details?id=com.gamebebe.enterradar`,
+  스토어 앱이 없으면 `https://play.google.com/store/apps/details?id=com.gamebebe.enterradar`)을 엽니다.
+  `나중에` · 바깥을 누름 · 뒤로 가기는 해당 버전을 **오늘 하루**만 닫습니다(다음 날 다시 안내).
+- **뒤로 가기 연동**: 안내 창이 떠 있는 동안 뒤로 가기는 앱을 끝내지 않고 안내 창만 닫습니다(`AndroidNotify.setUpdatePromptOpen`).
+- **웹·브리지가 없는 환경에서는 표시하지 않음**: `AndroidNotify` 가 없으면 아무 동작도 하지 않습니다.
+- 원격 `docs/data.json` v15에 `latest_app_version_code` · `latest_app_version_name` · `latest_app_update_note` 를 추가했습니다.
+  **값은 Play 스토어에 실제 게시 완료된 버전만 적습니다**(2026-12-20 현재 `17` / `1.2.13`). 앱 내장 목록도 v15와 동기화했습니다.
+
+## APK 받기
+
+빌드된 릴리스 APK(v1.2.14, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
+내려받아 설치할 수 있습니다(로그인 필요 없음).
+
+```
+https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.14.apk
+```
+
 ## v1.2.13에서 달라진 것
 
 - **찜한 작품 일정 알림 (로컬 알림, 서버 없음)**: 일정이 있는 작품을 찜(❤️)하면 기기 안에만 저장되고,
@@ -13,15 +35,6 @@
 - **별도 알림 권한 없이 동작**: 정확한 알람(`SCHEDULE_EXACT_ALARM`) 대신 WorkManager 일일 작업 + 알림 채널(`fav_dday`)을 써서
   Play Console 정책 부담을 만들지 않습니다. 찜 목록은 기기 안 SharedPreferences 에만 있고 서버로 보내지 않습니다.
 - 앱 내장 콘텐츠를 원격 `docs/data.json` v14와 동기화했습니다(`docs/data.json` 자체는 그대로).
-
-## APK 받기
-
-빌드된 릴리스 APK(v1.2.13, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
-내려받아 설치할 수 있습니다(로그인 필요 없음).
-
-```
-https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.13.apk
-```
 
 ## v1.2.7에서 달라진 것
 

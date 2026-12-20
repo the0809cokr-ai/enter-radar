@@ -1,6 +1,9 @@
 {
   "updated_at": "2026-12-20T14:40:00+09:00",
-  "version": 14,
+  "version": 15,
+  "latest_app_version_code": 17,
+  "latest_app_version_name": "1.2.13",
+  "latest_app_update_note": "찜한 작품 전날·당일 아침 알림과 화면 정리 등 새 기능이 들어 있어요.",
   "picks": [
     {
       "tag": "12/20 11:00 오픈",

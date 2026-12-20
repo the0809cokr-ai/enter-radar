@@ -2,6 +2,7 @@ package com.gamebebe.enterradar
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -34,6 +35,8 @@ class MainActivity : AppCompatActivity() {
     private var adRequested = false
     // v1.2.7: 상세 바텀시트가 열려 있는지. 뒤로 가기 콜백의 켜고 끄기를 이 값으로 맞춘다.
     private var isDetailOpen = false
+    // v1.2.14: 새 버전 업데이트 안내 창이 열려 있는지. 열려 있으면 뒤로 가기가 앱을 끝내지 않고 그 창만 닫는다.
+    private var isUpdatePromptOpen = false
     private lateinit var detailBackCallback: OnBackPressedCallback
 
     // v1.2.13: Android 13+ 알림 권한 요청 창. 허용하든 거절하든 찜 기능은 그대로 동작한다.
@@ -70,6 +73,13 @@ class MainActivity : AppCompatActivity() {
         //         상세가 열려 있는 동안에만 콜백을 켜 두어, 뒤로 가기 버튼·제스처가 100% 상세만 닫는다.
         detailBackCallback = object : OnBackPressedCallback(false) {
             override fun handleOnBackPressed() {
+                // v1.2.14: 업데이트 안내 창이 떠 있으면 뒤로 가기는 그 창만 '나중에'로 닫는다(앱 종료 방지)
+                if (isUpdatePromptOpen) {
+                    isUpdatePromptOpen = false
+                    isEnabled = isDetailOpen
+                    webView.evaluateJavascript("if(typeof closeUpdatePrompt==='function')closeUpdatePrompt();", null)
+                    return
+                }
                 isDetailOpen = false
                 isEnabled = false
                 adContainer.visibility = View.GONE
@@ -114,6 +124,10 @@ class MainActivity : AppCompatActivity() {
      *  - syncFavorites(json)     : 찜한 작품(일정이 있는 것) 목록 JSON 을 기기에 저장.
      *  - requestPermission()     : Android 13+ POST_NOTIFICATIONS 런타임 권한 요청(이미 허용이면 아무 일 없음).
      *  - permissionGranted()     : 지금 알림을 띄울 수 있는지(권한 + 시스템 알림 켜짐)를 돌려준다.
+     * v1.2.14: 새 버전 자동 업데이트 안내 통로.
+     *  - getVersionCode()        : 설치된 앱의 versionCode.
+     *  - openPlayStore()         : Play 스토어의 오늘뭐봐 상세 화면으로 이동(없으면 웹 주소로 폴백).
+     *  - setUpdatePromptOpen(b)  : 업데이트 안내 창이 열려 있는지 알려 준다(뒤로 가기 처리용).
      */
     inner class NotifyBridge {
         @JavascriptInterface
@@ -147,6 +161,45 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun permissionGranted(): Boolean = FavAlarm.canNotify(this@MainActivity)
+
+        @JavascriptInterface
+        fun getVersionCode(): Int = try {
+            BuildConfig.VERSION_CODE
+        } catch (e: Exception) {
+            0
+        }
+
+        @JavascriptInterface
+        fun openPlayStore() {
+            runOnUiThread {
+                val pkg = "com.gamebebe.enterradar"
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg")))
+                } catch (e: ActivityNotFoundException) {
+                    // Play 스토어 앱이 없는 기기 → 브라우저로 플레이 스토어 웹 페이지를 연다
+                    try {
+                        startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse("https://play.google.com/store/apps/details?id=$pkg")
+                            )
+                        )
+                    } catch (e2: Exception) {
+                        // 열 수 있는 스토어·브라우저가 없으면 아무 것도 하지 않는다
+                    }
+                } catch (e: Exception) {
+                    // 예기치 못한 오류에도 앱은 그대로 동작한다
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun setUpdatePromptOpen(open: Boolean) {
+            runOnUiThread {
+                isUpdatePromptOpen = open
+                detailBackCallback.isEnabled = open || isDetailOpen
+            }
+        }
     }
 
     /**
@@ -160,7 +213,7 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 // v1.2.7: 상세가 열리고 닫히는 지점에서 뒤로 가기 콜백을 함께 켜고 끈다.
                 isDetailOpen = visible
-                detailBackCallback.isEnabled = visible
+                detailBackCallback.isEnabled = visible || isUpdatePromptOpen
                 if (visible) {
                     // 크기가 잡힌 뒤에 보여 주고, 첫 요청은 이때 보낸다
                     adContainer.visibility = View.VISIBLE

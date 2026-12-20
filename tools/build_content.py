@@ -18,7 +18,16 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
 UPDATED_AT = "2026-12-20T14:40:00+09:00"
-VERSION = 14
+VERSION = 15
+
+# v15 (v1.2.14): 앱 실행 시 새 버전 자동 업데이트 안내
+# - Play 스토어 Alpha 트랙에 '게시 완료'된 버전만 적는다. 아직 '검토 중'인 버전을 적으면
+#   사용자가 스토어에 가도 [업데이트] 버튼이 없어 헛걸음한다.
+# - 2026-12-20 현재 게시 완료: 17 / "1.2.13" (오후 2:57 게시).
+#   v1.2.14(18)가 게시 완료되면 18 / "1.2.14" 와 새 변경 요약으로 올린다.
+LATEST_APP_VERSION_CODE = 17
+LATEST_APP_VERSION_NAME = "1.2.13"
+LATEST_APP_UPDATE_NOTE = "찜한 작품 전날·당일 아침 알림과 화면 정리 등 새 기능이 들어 있어요."
 
 # 카드 썸네일 이미지: docs/images/<id>.jpg (800x450 JPEG)
 IMG_BASE = "https://the0809cokr-ai.github.io/enter-radar/images/"
@@ -1220,9 +1229,14 @@ def data_items():
 
 
 def data_json():
+    assert isinstance(LATEST_APP_VERSION_CODE, int) and LATEST_APP_VERSION_CODE > 0
+    assert LATEST_APP_VERSION_NAME and LATEST_APP_UPDATE_NOTE
     return {
         "updated_at": UPDATED_AT,
         "version": VERSION,
+        "latest_app_version_code": LATEST_APP_VERSION_CODE,
+        "latest_app_version_name": LATEST_APP_VERSION_NAME,
+        "latest_app_update_note": LATEST_APP_UPDATE_NOTE,
         "picks": PICKS,
         "items": data_items(),
     }
