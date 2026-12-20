@@ -3,13 +3,24 @@
 게임·영화·드라마 소식을 한 화면에서 골라 보는 안드로이드 앱입니다. 앱 안의 화면은 로컬 웹
 에셋(`app/src/main/assets/`)으로 그려지고, 광고는 AdMob 배너로 붙어 있습니다.
 
+## v1.2.13에서 달라진 것
+
+- **찜한 작품 일정 알림 (로컬 알림, 서버 없음)**: 일정이 있는 작품을 찜(❤️)하면 기기 안에만 저장되고,
+  WorkManager 주기 작업(24시간)이 매일 오전 8:30(KST) 무렵 깨어나 **오늘(D-Day)·내일(D-1) 출시·방영·마감인 찜 작품**을
+  알림으로 알려 줍니다. 알림을 누르면 앱이 바로 열립니다.
+- **알림 권한(Android 13+)은 찜할 때 자연스럽게**: 일정이 있는 작품을 처음 찜할 때 `POST_NOTIFICATIONS` 권한을 묻습니다.
+  거절해도 찜 기능은 그대로 동작하고, 나중에 시스템 설정에서 허용하면 다음 8:30부터 알림을 받습니다.
+- **별도 알림 권한 없이 동작**: 정확한 알람(`SCHEDULE_EXACT_ALARM`) 대신 WorkManager 일일 작업 + 알림 채널(`fav_dday`)을 써서
+  Play Console 정책 부담을 만들지 않습니다. 찜 목록은 기기 안 SharedPreferences 에만 있고 서버로 보내지 않습니다.
+- 앱 내장 콘텐츠를 원격 `docs/data.json` v14와 동기화했습니다(`docs/data.json` 자체는 그대로).
+
 ## APK 받기
 
-빌드된 릴리스 APK(v1.2.7, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
+빌드된 릴리스 APK(v1.2.13, 릴리스 키 서명)를 저장소에 함께 두었습니다. 폰 브라우저에서 아래 주소를 열면 바로
 내려받아 설치할 수 있습니다(로그인 필요 없음).
 
 ```
-https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.7.apk
+https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.13.apk
 ```
 
 ## v1.2.7에서 달라진 것

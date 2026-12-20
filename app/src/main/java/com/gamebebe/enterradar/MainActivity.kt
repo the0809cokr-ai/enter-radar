@@ -1,8 +1,11 @@
 package com.gamebebe.enterradar
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.CalendarContract
 import android.view.View
@@ -13,7 +16,9 @@ import android.webkit.WebViewClient
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.MobileAds
@@ -31,10 +36,20 @@ class MainActivity : AppCompatActivity() {
     private var isDetailOpen = false
     private lateinit var detailBackCallback: OnBackPressedCallback
 
+    // v1.2.13: Android 13+ 알림 권한 요청 창. 허용하든 거절하든 찜 기능은 그대로 동작한다.
+    private val notifPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { _granted -> }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        // v1.2.13: 찜한 작품 알림 채널을 만들고 매일 08:30(KST) 주기 작업을 예약해 둔다.
+        //          (이미 예약돼 있으면 WorkManager KEEP 정책으로 기존 일정을 유지한다.)
+        FavAlarm.ensureChannel(this)
+        FavAlarm.schedule(this)
 
         MobileAds.initialize(this) {}
         adContainer = findViewById(R.id.adContainer)
@@ -73,6 +88,8 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(CalendarBridge(), "AndroidCalendar")
         // 상세 바텀시트를 열고 닫을 때 하단 배너를 보이거나 숨긴다
         webView.addJavascriptInterface(AdsBridge(), "AndroidAds")
+        // v1.2.13: 찜 목록 동기화와 알림 권한 요청
+        webView.addJavascriptInterface(NotifyBridge(), "AndroidNotify")
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
@@ -90,6 +107,46 @@ class MainActivity : AppCompatActivity() {
 
         // 로컬 에셋 UI 로드 (외부 data.json과 자동 동기화)
         webView.loadUrl("file:///android_asset/index.html")
+    }
+
+    /**
+     * v1.2.13: 페이지의 window.AndroidNotify.* — 찜한 작품 알림 통로.
+     *  - syncFavorites(json)     : 찜한 작품(일정이 있는 것) 목록 JSON 을 기기에 저장.
+     *  - requestPermission()     : Android 13+ POST_NOTIFICATIONS 런타임 권한 요청(이미 허용이면 아무 일 없음).
+     *  - permissionGranted()     : 지금 알림을 띄울 수 있는지(권한 + 시스템 알림 켜짐)를 돌려준다.
+     */
+    inner class NotifyBridge {
+        @JavascriptInterface
+        fun syncFavorites(json: String) {
+            try {
+                FavAlarm.saveFavorites(applicationContext, json)
+            } catch (e: Exception) {
+                // 저장 실패해도 앱은 그대로 동작한다
+            }
+            FavAlarm.schedule(applicationContext)
+        }
+
+        @JavascriptInterface
+        fun requestPermission() {
+            runOnUiThread {
+                FavAlarm.ensureChannel(this@MainActivity)
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                    ContextCompat.checkSelfPermission(
+                        this@MainActivity,
+                        Manifest.permission.POST_NOTIFICATIONS
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    try {
+                        notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } catch (e: Exception) {
+                        // 요청 창을 띄울 수 없어도 찜은 그대로 유지된다
+                    }
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun permissionGranted(): Boolean = FavAlarm.canNotify(this@MainActivity)
     }
 
     /**

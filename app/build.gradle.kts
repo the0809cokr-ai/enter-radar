@@ -22,8 +22,8 @@ android {
         applicationId = "com.gamebebe.enterradar"
         minSdk = 24
         targetSdk = 36
-        versionCode = 16
-        versionName = "1.2.12"
+        versionCode = 17
+        versionName = "1.2.13"
     }
 
     signingConfigs {
@@ -62,4 +62,6 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("com.google.android.gms:play-services-ads:23.3.0")
+    // v1.2.13: 찜한 작품 D-1·당일 아침 알림을 위한 일일 백그라운드 작업
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
 }
