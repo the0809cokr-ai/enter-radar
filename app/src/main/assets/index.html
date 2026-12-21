@@ -183,6 +183,10 @@
   }
   .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-glow); }
   .search-input::placeholder { color: var(--text-sub); opacity: 0.72; }
+  /* v1.2.16: 좁은 화면에서 16px — 모바일 브라우저·웹뷰가 입력칸에 포커스할 때 화면을 확대하지 않게 */
+  @media (max-width: 480px) {
+    .search-input { font-size: 16px; padding-top: 9px; padding-bottom: 9px; }
+  }
   .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
   .search-icon {
     position: absolute;
@@ -296,8 +300,37 @@
     scrollbar-width: none;
     padding-bottom: 4px;
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
   }
   .pick-row::-webkit-scrollbar { display: none; }
+  /* v1.2.16: 오늘의 픽 자동 슬라이드 위치 표시 점 */
+  .pick-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 9px;
+    min-height: 6px;
+  }
+  .pick-dots[hidden] { display: none; }
+  .pick-dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--text-sub);
+    opacity: 0.34;
+    cursor: pointer;
+    transition: width .22s ease, opacity .22s ease, background .22s ease;
+  }
+  .pick-dot.active {
+    width: 18px;
+    opacity: 1;
+    background: var(--gold);
+  }
   .pick {
     position: relative;
     flex: 0 0 74%;
@@ -327,6 +360,7 @@
     pointer-events: none;
   }
   .pick:active { transform: scale(0.985); }
+  .pick:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .pick-badge {
     align-self: flex-start;
     font-size: 11px;
@@ -350,6 +384,10 @@
     line-height: 1.25;
     position: relative;
     z-index: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .pick-line {
     font-size: 12.5px;
@@ -357,6 +395,10 @@
     color: var(--text-sub);
     position: relative;
     z-index: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .pick-cta {
     margin-top: auto;
@@ -368,8 +410,14 @@
     z-index: 1;
   }
   @media (min-width: 680px) {
-    .pick-row { overflow: visible; }
+    .pick-row { overflow: visible; scroll-behavior: auto; }
     .pick { flex: 1 1 0; max-width: none; }
+    .pick-dots { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pick-row { scroll-behavior: auto; }
+    .pick { transition: none; }
+    .pick-dot { transition: none; }
   }
 
   /* Footer */
@@ -607,15 +655,16 @@
   }
   .modal-close {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 10px;
+    right: 10px;
     border: 1px solid rgba(251, 191, 36, 0.45);
     background: rgba(0,0,0,0.6);
     color: #fff;
-    width: 34px;
-    height: 34px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     font-size: 18px;
+    line-height: 1;
     cursor: pointer;
     backdrop-filter: blur(4px);
   }
@@ -1050,7 +1099,7 @@
       <h1 class="brand-title">오늘뭐봐<span class="brand-dot"></span></h1>
       <span class="brand-date">2026.12.21 LIVE</span>
     </div>
-    <button class="fav-toggle" id="favFilterBtn" type="button">
+    <button class="fav-toggle" id="favFilterBtn" type="button" aria-pressed="false">
       <span>🤍</span> <span id="favCountText">찜 0</span>
     </button>
   </div>
@@ -1058,7 +1107,7 @@
   <div class="controls">
     <div class="search-wrap">
       <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input class="search-input" id="searchInput" type="search" placeholder="작품·배우·OTT 검색 (예: 김우빈, 넷플릭스)">
+      <input class="search-input" id="searchInput" type="search" placeholder="작품·배우·OTT 검색 (예: 김우빈)">
       <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
     </div>
 
@@ -1074,10 +1123,11 @@
 
 <section class="pick-section" id="pickSection" aria-label="오늘의 픽">
   <div class="pick-head">
-    <h2 class="pick-title">🔥 오늘의 픽<span class="pick-sub">마감 임박</span></h2>
+    <h2 class="pick-title">🔥 오늘의 픽<span class="pick-sub">매일 자동 선정</span></h2>
     <span class="brand-date" id="pickDate">12.21 MON</span>
   </div>
   <div class="pick-row" id="pickRow"></div>
+  <div class="pick-dots" id="pickDots" role="tablist" aria-label="오늘의 픽 더 보기" hidden></div>
 </section>
 
 <div class="quick-filters" id="quickFilters" aria-label="빠른 필터">
@@ -1105,7 +1155,7 @@
   </div>
 </main>
 
-<div class="modal-backdrop" id="modalBackdrop">
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="modal" id="modalContent">
     <div class="modal-grab" aria-hidden="true"><span></span></div>
     <div class="modal-cover" id="mCover"></div>
@@ -2660,9 +2710,9 @@ function cardNode(item, d, tokens) {
         <p class="card-hook">${highlight(item.hook, tokens)}</p>
       </div>
       <div class="card-footer">
-        <span class="meta-place">${escapeHtml(item.scheduleTag ? item.scheduleTag + " · " + item.place : item.place)}</span>
+        <span class="meta-place">${escapeHtml(item.place || item.scheduleTag || "")}</span>
         <span class="card-rating">★ ${escapeHtml(item.rating)}</span>
-        <button class="btn-heart${fav ? " is-on" : ""}" type="button" aria-label="찜하기">${fav ? "❤️" : "🤍"}</button>
+        <button class="btn-heart${fav ? " is-on" : ""}" type="button" aria-label="${fav ? "찜 해제" : "찜하기"}" aria-pressed="${fav ? "true" : "false"}">${fav ? "❤️" : "🤍"}</button>
       </div>
     </div>
   `;
@@ -2713,6 +2763,9 @@ function buildEmpty() {
   if (q) {
     title.textContent = "‘" + q + "’ 검색 결과가 없어요";
     sub.textContent = "다른 카테고리에 있을 수 있어요. 검색어를 짧게 바꿔 보세요.";
+  } else if (favOnly) {
+    title.textContent = "아직 찜한 작품이 없어요";
+    sub.textContent = "카드 오른쪽 🤍를 누르면 여기에 모아볼 수 있어요.";
   } else {
     title.textContent = "조건에 맞는 작품이 없어요";
     sub.textContent = "필터를 풀거나 다른 키워드로 찾아보세요.";
@@ -2893,6 +2946,9 @@ function openModal(item) {
   }
   // 상세를 열면 하단 배너를 띄운다 (앱에서만 동작, 웹에서는 아무 일도 없음)
   setDetailAdVisible(true);
+  // v1.2.16: 상세를 보는 동안에는 픽 자동 슬라이드를 멈추고, 뒤 목록이 함께 스크롤되지 않게 잠근다
+  if (typeof pausePickAutoplay === "function") pausePickAutoplay(0);
+  setPageScrollLocked(true);
 }
 
 /* ───────── 공식 예고편 열기 (v1.2.10) ─────────
@@ -3043,6 +3099,17 @@ function closeModal() {
   activeModalItem = null;
   // 목록으로 돌아오면 하단 배너를 다시 숨긴다 (앱에서만 동작)
   setDetailAdVisible(false);
+  // v1.2.16: 페이지 스크롤 잠금을 풀고(업데이트 안내 창이 떠 있으면 유지) 픽 자동 슬라이드를 다시 시작
+  var updateOpen = document.getElementById("updateBackdrop");
+  if (!updateOpen || !updateOpen.classList.contains("open")) setPageScrollLocked(false);
+  if (typeof resumePickAutoplay === "function") resumePickAutoplay();
+}
+
+/* v1.2.16: 상세·안내 창이 열려 있는 동안 뒤 목록의 스크롤을 잠근다(터치 스크롤이 뒤로 새지 않게). */
+function setPageScrollLocked(locked) {
+  var v = locked ? "hidden" : "";
+  document.documentElement.style.overflow = v;
+  if (document.body) document.body.style.overflow = v;
 }
 
 document.getElementById("modalBackdrop").addEventListener("click", (e) => {
@@ -3095,6 +3162,7 @@ document.getElementById("quickFilters").addEventListener("click", (e) => {
 document.getElementById("favFilterBtn").addEventListener("click", (e) => {
   favOnly = !favOnly;
   e.currentTarget.classList.toggle("active", favOnly);
+  e.currentTarget.setAttribute("aria-pressed", favOnly ? "true" : "false");
   render();
   scrollToListTop();
 });
@@ -3136,6 +3204,7 @@ function resetAllFilters(rerender) {
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === "all"));
   syncQuickChips();
   document.getElementById("favFilterBtn").classList.remove("active");
+  document.getElementById("favFilterBtn").setAttribute("aria-pressed", "false");
   if (rerender !== false) {
     render();
     scrollToListTop();
@@ -3195,6 +3264,8 @@ function checkUpdateNotice(data) {
   if (!backdrop) return false;
   backdrop.hidden = false;
   backdrop.classList.add("open");
+  if (typeof pausePickAutoplay === "function") pausePickAutoplay(0);
+  setPageScrollLocked(true);
   try { if (typeof bridge.setUpdatePromptOpen === "function") bridge.setUpdatePromptOpen(true); }
   catch (e) { /* 뒤로 가기 연동 실패해도 안내는 보인다 */ }
   return true;
@@ -3212,6 +3283,10 @@ function closeUpdatePrompt(dismiss) {
   const bridge = updateBridge();
   try { if (bridge && typeof bridge.setUpdatePromptOpen === "function") bridge.setUpdatePromptOpen(false); }
   catch (e) { /* 무시 */ }
+  // v1.2.16: 상세 창도 열려 있지 않으면 페이지 스크롤 잠금을 풀고 픽 자동 슬라이드를 다시 시작
+  var modalOpen = document.getElementById("modalBackdrop");
+  if (!modalOpen || !modalOpen.classList.contains("open")) setPageScrollLocked(false);
+  if (typeof resumePickAutoplay === "function") resumePickAutoplay();
   return true;
 }
 
@@ -3232,7 +3307,12 @@ const DATA_URL = "https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/m
 const BLOG_HOME = "https://gamebebe.tistory.com/";
 const BADGE_CLASS = { hot: "badge-hot", classic: "badge-classic", free: "badge-free", cat: "badge-cat" };
 
-/* 🔥 오늘의 픽 · 마감 임박 — 한 번 누르면 게임베베 상세 글로 이동 */
+/* 🔥 오늘의 픽 — 매일 날짜 기준 자동 선정 + 자동 슬라이드 (v1.2.16)
+   - 화면의 픽은 지금 KST 날짜를 기준으로 ITEMS 에서 매번 새로 계산한다.
+     마감 임박(D-0~D-7) · 오늘/최신 오픈작 우선, 게임·애니·영화/드라마 카테고리 균형(각 2개까지).
+   - 자정이 지나면 앱 업데이트·data.json 수정 없이도 새 날짜 기준으로 다시 뽑는다.
+   - 원격 data.picks 가 내려오면 같은 작품의 큐레이션 문구만 다듬어 쓰고, 지난 날짜 픽은 버린다.
+   - 아래 PICKS 는 날짜가 있는 항목이 하나도 없을 때를 위한 예전 수동 픽 폴백. */
 const PICKS = [
   { tag: "오늘 06시 오픈", tone: "hot", title: "마비노기 모바일 크라테야", line: "입문 85,500·어려움 112,000 · 적색 아티팩트(★10)", url: "https://gamebebe.tistory.com/47" },
   { tag: "12/22 01시 마감", tone: "gold", title: "에픽 무료 그레이브야드 키퍼", line: "한국 스토어 수령 가능 · 한국어 지원 · 24시간 한정", url: "https://gamebebe.tistory.com/41" },
@@ -3241,21 +3321,431 @@ const PICKS = [
   { tag: "12/22 18시 4강", tone: "gold", title: "SOOP SLL 윈터 4강", line: "교톰사고 vs 팀운고트 정글 · 결승 12/27", url: "https://gamebebe.tistory.com/23" },
   { tag: "팝업 ~12/27", tone: "hot", title: "주술회전 전시회 홍대", line: "성인 26,000원 · 엽서 12/21부터 회옥·옥절 5종", url: "https://gamebebe.tistory.com/46" }
 ];
+const PICK_LIMIT = 6;
+const PICK_PER_GROUP = 2;
+const PICK_INTERVAL_MS = 3800;   // 자동 슬라이드 간격(3.5~4초)
+const PICK_RESUME_MS = 4500;     // 손을 뗀 뒤 다시 자동 순환까지 쉬는 시간
+const PICK_GROUPS = { game: "game", anime: "anime", drama: "screen", movie: "screen" };
+const PICK_STOPWORDS = { "에픽": 1, "무료": 1 };
+let lastRemotePicks = [];
+let lastPickDayKey = "";
+let pickDayInterval = null;
+let pickIndex = 0;
+let pickTimer = null;
+let pickResumeTimer = null;
+let pickPaused = false;
+let pickScrollTimer = null;
+let pickAutoScrollTimer = null;
+let pickAutoScrolling = false;
 
-function renderPicks(list) {
-  const row = document.getElementById("pickRow");
-  if (!row) return;
-  const picks = (Array.isArray(list) && list.length ? list : PICKS).filter(p => p && p.title);
-  row.innerHTML = picks.map(p => `
-    <a class="pick" href="${p.url || BLOG_HOME}">
-      <span class="pick-badge ${p.tone || ""}">${p.tag || ""}</span>
-      <strong class="pick-name">${p.title}</strong>
-      <span class="pick-line">${p.line || ""}</span>
-      <span class="pick-cta">${p.cta || "게임베베에서 보기 →"}</span>
-    </a>`).join("");
+function pickGroupOf(item) { return PICK_GROUPS[item && item.cat] || "etc"; }
+function pickDateShort(ts) {
+  if (ts === null || ts === undefined) return "";
+  const d = new Date(ts);
+  return (d.getUTCMonth() + 1) + "/" + d.getUTCDate();
+}
+/* 점수: 마감 임박(D-0~D-7) > 오늘 시작·오픈 > 곧 시작(D-1~D-7) > 최신 오픈(2일 내) > 장기 진행 중 */
+function pickScoreOf(d) {
+  if (!d || d.state === "past") return -1;
+  let score = 0;
+  if (d.toEnd !== null && d.toEnd >= 0 && d.toEnd <= 7) score = Math.max(score, 100 - d.toEnd * 8);
+  if (d.toStart === 0) score = Math.max(score, 96);
+  else if (d.toStart > 0 && d.toStart <= 7) score = Math.max(score, 88 - d.toStart * 7);
+  else if (d.toStart < 0 && d.toStart >= -2) score = Math.max(score, 68 + (2 + d.toStart) * 4);
+  if (d.state === "ongoing") score = Math.max(score, 36);
+  return score;
+}
+function pickTagOf(item, d) {
+  if (!d) return "추천";
+  const label = d.label || "";
+  if (d.toEnd !== null && d.toEnd >= 0 && d.toEnd <= 7) {
+    if (d.toStart > 0) return d.toStart === 1 ? "내일 " + (label || "오픈") : "D-" + d.toStart + " " + (label || "오픈");
+    if (d.toEnd === 0) return label ? "오늘 " + label : "오늘 마감";
+    return (label ? "D-" + d.toEnd + " " + label : "마감 D-" + d.toEnd);
+  }
+  if (d.toStart === 0) return label ? "오늘 " + label : "오늘 오픈";
+  if (d.toStart > 0) return d.toStart === 1 ? "내일 " + (label || "오픈") : "D-" + d.toStart + " " + (label || "오픈");
+  if (d.end !== null) return "~" + pickDateShort(d.end) + "까지";
+  return label ? "진행 중 · " + label : "진행 중";
+}
+function pickToneOf(d) {
+  if (!d) return "gold";
+  if (d.toStart === 0 || (d.toEnd !== null && d.toEnd >= 0 && d.toEnd <= 1)) return "hot";
+  if (d.toEnd !== null && d.toEnd >= 2 && d.toEnd <= 4) return "gold";
+  if (d.toStart > 0 && d.toStart <= 2) return "gold";
+  return "soon";
+}
+function pickTitleOf(item) {
+  const raw = String(item.title || "");
+  const parts = raw.split(" — ");
+  let head = (parts[0] || raw).trim();
+  const tail = parts.length > 1 ? String(parts[1]).split(",")[0].trim() : "";
+  if (tail && /^(에픽\s*무료|무료|신작|업데이트)$/.test(head)) head = head + " " + tail;
+  return head || raw.trim();
+}
+function pickLineOf(item) {
+  return String(item.hook || item.tier || item.scheduleTag || "").trim();
+}
+function pickTokens(text) {
+  return String(text || "").toLowerCase().replace(/[^0-9a-z가-힣.]+/g, " ")
+    .split(/\s+/).filter(t => t.length >= 2 && !PICK_STOPWORDS[t]);
+}
+function findItemForPick(pick, items) {
+  const pt = pickTokens(pick && pick.title);
+  if (!pt.length) return null;
+  let best = null, bestScore = 0;
+  items.forEach(item => {
+    const hay = normText([item.title, item.keywords].join(" "));
+    let score = 0;
+    pt.forEach(t => { if (hay.indexOf(normText(t)) !== -1) score++; });
+    if (pick.url && item.blogUrl === pick.url) score += 0.25;
+    if (score > bestScore) { bestScore = score; best = item; }
+  });
+  return bestScore >= 1 ? best : null;
+}
+/* 원격 픽 문구(tag·line)에 적힌 날짜가 이미 지났으면 true. 예: "12/22 01시 마감", "1/5까지", "팝업 ~12/27" */
+function parsePickDate(text) {
+  const s = String(text || "");
+  const todayMs = todayKST();
+  const today = new Date(todayMs);
+  const curYear = today.getUTCFullYear();
+  let last = null;
+  const re = /(\d{1,2})\s*(?:\/|월)\s*(\d{1,2})/g;
+  let m;
+  while ((m = re.exec(s))) {
+    const mo = Number(m[1]), da = Number(m[2]);
+    if (mo < 1 || mo > 12 || da < 1 || da > 31) continue;
+    // 연도를 안 적으니 오늘에 가장 가까운 해로 맞춘다(예: 12월에 적힌 "1/5"는 다음 해, 1월에 적힌 "12/22"는 지난해)
+    let ts = Date.UTC(curYear, mo - 1, da);
+    if (ts - todayMs > 183 * DAY_MS) ts = Date.UTC(curYear - 1, mo - 1, da);
+    else if (todayMs - ts > 183 * DAY_MS) ts = Date.UTC(curYear + 1, mo - 1, da);
+    last = ts;
+  }
+  return last;
+}
+function pickExpiredByDate(pick, todayMs) {
+  let d = parsePickDate(pick && pick.tag);
+  if (d === null) d = parsePickDate(pick && pick.line);
+  if (d === null) return false;
+  return d < todayMs;
+}
+/* 오늘(KST) 기준 ITEMS 에서 오늘의 픽 후보를 점수순으로 고른다. */
+function computeDailyPicks(items) {
+  const list = (items || [])
+    .map(item => ({ item: item, d: ddayOf(item) }))
+    .filter(r => r.item && r.item.title && r.d && r.d.state !== "past")
+    .map(r => { r.score = pickScoreOf(r.d); r.group = pickGroupOf(r.item); return r; })
+    .filter(r => r.score > 0);
+  list.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    const ae = a.d.toEnd === null ? 999 : a.d.toEnd;
+    const be = b.d.toEnd === null ? 999 : b.d.toEnd;
+    if (ae !== be) return ae - be;
+    if (a.d.toStart !== b.d.toStart) return a.d.toStart - b.d.toStart;
+    return String(a.item.id).localeCompare(String(b.item.id));
+  });
+  const picked = [];
+  const counts = {};
+  function take(row) {
+    counts[row.group] = (counts[row.group] || 0) + 1;
+    picked.push(row);
+  }
+  // 1차: 카테고리 균형 — 게임·애니·영화/드라마 각 2개까지
+  list.forEach(row => {
+    if (picked.length >= PICK_LIMIT) return;
+    if ((counts[row.group] || 0) < PICK_PER_GROUP) take(row);
+  });
+  // 2차: 자리가 남으면 점수순으로 채운다
+  if (picked.length < PICK_LIMIT) {
+    list.forEach(row => {
+      if (picked.length >= PICK_LIMIT) return;
+      if (picked.indexOf(row) === -1) take(row);
+    });
+  }
+  return picked.slice(0, PICK_LIMIT);
+}
+function pickFromItemRow(row) {
+  return {
+    id: row.item.id,
+    tag: pickTagOf(row.item, row.d),
+    tone: pickToneOf(row.d),
+    title: pickTitleOf(row.item),
+    line: pickLineOf(row.item),
+    url: row.item.blogUrl || BLOG_HOME
+  };
+}
+function pickFromCurated(pick, item, d) {
+  const tone = ["hot", "gold", "soon"].indexOf(pick.tone) !== -1 ? pick.tone : pickToneOf(d);
+  return {
+    id: (item && item.id) || "",
+    tag: pick.tag || (item ? pickTagOf(item, d) : ""),
+    tone: tone,
+    title: pick.title || (item ? pickTitleOf(item) : ""),
+    line: pick.line || (item ? pickLineOf(item) : ""),
+    url: pick.url || (item && item.blogUrl) || BLOG_HOME
+  };
+}
+/* 오늘의 픽 목록 완성: 자동 선정(오늘 기준) + 원격 data.picks 큐레이션 문구 + 지난 픽 제외 */
+function buildDailyPicks(remotePicks) {
+  const rows = computeDailyPicks(ITEMS);
+  const todayMs = todayKST();
+  const curated = (Array.isArray(remotePicks) ? remotePicks : [])
+    .filter(p => p && p.title)
+    .filter(p => !pickExpiredByDate(p, todayMs))
+    .map(p => {
+      const item = findItemForPick(p, ITEMS);
+      const d = item ? ddayOf(item) : null;
+      return { pick: p, item: item, d: d };
+    })
+    .filter(c => !(c.d && c.d.state === "past"))
+    .filter(c => !(/오늘/.test(String(c.pick.tag || "")) && c.d && c.d.toStart !== 0));   // "오늘 …" 픽은 그 날 하루만
+  const used = [];
+  const out = rows.map(row => {
+    const found = curated.find(c => c.item && c.item.id === row.item.id && used.indexOf(c) === -1);
+    if (!found) return pickFromItemRow(row);
+    used.push(found);
+    const p = pickFromCurated(found.pick, row.item, row.d);
+    p.id = row.item.id;
+    return p;
+  });
+  // 오늘 자동 픽에 없는 '아직 유효한' 원격 픽은 자리가 남으면 뒤에 붙인다
+  curated.forEach(c => {
+    if (used.indexOf(c) !== -1 || out.length >= PICK_LIMIT) return;
+    if (!c.item) return;
+    used.push(c);
+    out.push(pickFromCurated(c.pick, c.item, c.d));
+  });
+  // 날짜 있는 항목이 하나도 없을 때만 예전 수동 픽으로 폴백(지난 픽은 제외)
+  if (!out.length) {
+    const fallback = (Array.isArray(remotePicks) && remotePicks.length ? remotePicks : PICKS)
+      .filter(p => p && p.title && !pickExpiredByDate(p, todayMs))
+      .slice(0, PICK_LIMIT);
+    fallback.forEach((p, i) => out.push({
+      id: "pick-" + i,
+      tag: p.tag || "",
+      tone: ["hot", "gold", "soon"].indexOf(p.tone) !== -1 ? p.tone : "",
+      title: p.title,
+      line: p.line || "",
+      url: p.url || BLOG_HOME
+    }));
+  }
+  return out;
 }
 
+function pickRowEl() { return document.getElementById("pickRow"); }
+function pickCards() {
+  const row = pickRowEl();
+  return row ? Array.prototype.slice.call(row.querySelectorAll(".pick")) : [];
+}
+function pickIsScrollable() {
+  const row = pickRowEl();
+  return !!row && row.scrollWidth - row.clientWidth > 8;
+}
+function pickPrefersReducedMotion() {
+  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+function renderPickDots(count) {
+  const dots = document.getElementById("pickDots");
+  if (!dots) return;
+  if (count <= 1) { dots.innerHTML = ""; dots.hidden = true; return; }
+  dots.hidden = false;
+  let html = "";
+  for (let i = 0; i < count; i++) {
+    html += '<button class="pick-dot' + (i === 0 ? " active" : "") + '" type="button" role="tab" data-idx="' + i
+      + '" aria-label="오늘의 픽 ' + (i + 1) + '번째 보기" aria-selected="' + (i === 0 ? "true" : "false") + '"></button>';
+  }
+  dots.innerHTML = html;
+}
+function updatePickDots() {
+  const dots = document.getElementById("pickDots");
+  if (!dots) return;
+  Array.prototype.forEach.call(dots.querySelectorAll(".pick-dot"), (dot, i) => {
+    const on = i === pickIndex;
+    dot.classList.toggle("active", on);
+    dot.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+function gotoPick(i, smooth) {
+  const row = pickRowEl();
+  const cards = pickCards();
+  if (!row || !cards.length) return;
+  const idx = ((i % cards.length) + cards.length) % cards.length;
+  const card = cards[idx];
+  const target = row.scrollLeft + (card.getBoundingClientRect().left - row.getBoundingClientRect().left);
+  pickIndex = idx;
+  updatePickDots();
+  try {
+    if (typeof row.scrollTo === "function") {
+      row.scrollTo({ left: target, behavior: smooth && !pickPrefersReducedMotion() ? "smooth" : "auto" });
+    } else {
+      row.scrollLeft = target;
+    }
+  } catch (e) { row.scrollLeft = target; }
+  pickAutoScrolling = true;
+  clearTimeout(pickAutoScrollTimer);
+  pickAutoScrollTimer = setTimeout(() => {
+    pickAutoScrolling = false;
+    syncPickIndexFromScroll();
+  }, 650);
+}
+function syncPickIndexFromScroll() {
+  const row = pickRowEl();
+  const cards = pickCards();
+  if (!row || !cards.length) return;
+  const rowLeft = row.getBoundingClientRect().left;
+  let best = 0, bestDist = Infinity;
+  cards.forEach((c, i) => {
+    const target = row.scrollLeft + (c.getBoundingClientRect().left - rowLeft);
+    const dist = Math.abs(target - row.scrollLeft);
+    if (dist < bestDist) { bestDist = dist; best = i; }
+  });
+  pickIndex = best;
+  updatePickDots();
+}
+function stopPickTimer() {
+  clearTimeout(pickTimer);
+  pickTimer = null;
+}
+function pickBlockingOverlayOpen() {
+  const modal = document.getElementById("modalBackdrop");
+  if (modal && modal.classList.contains("open")) return true;
+  const upd = document.getElementById("updateBackdrop");
+  return !!(upd && upd.classList.contains("open"));
+}
+function schedulePickAutoplay() {
+  stopPickTimer();
+  if (pickPaused || pickPrefersReducedMotion()) return;
+  if (typeof document !== "undefined" && document.hidden) return;
+  if (pickBlockingOverlayOpen() || !pickIsScrollable()) return;
+  pickTimer = setTimeout(() => {
+    if (pickPaused || pickPrefersReducedMotion() || document.hidden) return;
+    if (pickBlockingOverlayOpen() || !pickIsScrollable()) return;
+    if (pickAutoScrolling) { schedulePickAutoplay(); return; }
+    syncPickIndexFromScroll();
+    gotoPick(pickIndex + 1, true);   // 마지막 카드 다음은 처음 카드로 순환
+    schedulePickAutoplay();
+  }, PICK_INTERVAL_MS);
+}
+function restartPickAutoplay() {
+  stopPickTimer();
+  clearTimeout(pickResumeTimer);
+  pickPaused = false;
+  schedulePickAutoplay();
+}
+function pausePickAutoplay(autoResumeMs) {
+  pickPaused = true;
+  stopPickTimer();
+  clearTimeout(pickResumeTimer);
+  if (autoResumeMs) {
+    pickResumeTimer = setTimeout(() => {
+      pickPaused = false;
+      schedulePickAutoplay();
+    }, autoResumeMs);
+  }
+}
+function resumePickAutoplay() {
+  pickPaused = false;
+  clearTimeout(pickResumeTimer);
+  schedulePickAutoplay();
+}
+
+function pickHtml(p) {
+  const tone = ["hot", "gold", "soon"].indexOf(p.tone) !== -1 ? p.tone : "";
+  return '<a class="pick" href="' + escapeHtml(p.url || BLOG_HOME) + '">'
+    + '<span class="pick-badge ' + tone + '">' + escapeHtml(p.tag || "") + '</span>'
+    + '<strong class="pick-name">' + escapeHtml(p.title || "") + '</strong>'
+    + '<span class="pick-line">' + escapeHtml(p.line || "") + '</span>'
+    + '<span class="pick-cta">게임베베에서 보기 →</span>'
+    + '</a>';
+}
+function renderPicks(remotePicks) {
+  if (remotePicks !== undefined) lastRemotePicks = Array.isArray(remotePicks) ? remotePicks : [];
+  const row = pickRowEl();
+  if (!row) return;
+  const picks = buildDailyPicks(lastRemotePicks);
+  row.innerHTML = picks.map(pickHtml).join("");
+  pickIndex = 0;
+  try { row.scrollLeft = 0; } catch (e) { /* 무시 */ }
+  renderPickDots(picks.length);
+  restartPickAutoplay();
+}
+
+/* 자동 슬라이드 조작: 터치·드래그·휠·포커스가 들어오면 멈추고, 손을 뗀 뒤 몇 초 후 다시 순환 */
+(function initPickCarousel() {
+  const row = pickRowEl();
+  const dots = document.getElementById("pickDots");
+  if (row) {
+    const hold = () => pausePickAutoplay(0);
+    const release = () => pausePickAutoplay(PICK_RESUME_MS);
+    row.addEventListener("touchstart", hold, { passive: true });
+    row.addEventListener("touchend", release, { passive: true });
+    row.addEventListener("touchcancel", release, { passive: true });
+    row.addEventListener("pointerdown", hold);
+    row.addEventListener("pointerup", release);
+    row.addEventListener("pointercancel", release);
+    row.addEventListener("mouseenter", () => {
+      if (typeof window.matchMedia === "function" && window.matchMedia("(hover: hover)").matches) hold();
+    });
+    row.addEventListener("mouseleave", release);
+    row.addEventListener("focusin", hold);
+    row.addEventListener("focusout", release);
+    row.addEventListener("scroll", () => {
+      clearTimeout(pickScrollTimer);
+      pickScrollTimer = setTimeout(() => {
+        if (!pickAutoScrolling) syncPickIndexFromScroll();
+      }, 140);
+    }, { passive: true });
+  }
+  if (dots) {
+    dots.addEventListener("click", (e) => {
+      const btn = e.target.closest(".pick-dot");
+      if (!btn) return;
+      pausePickAutoplay(PICK_RESUME_MS);
+      gotoPick(Number(btn.dataset.idx) || 0, true);
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const upd = document.getElementById("updateBackdrop");
+    if (upd && upd.classList.contains("open")) { closeUpdatePrompt(true); return; }
+    const modal = document.getElementById("modalBackdrop");
+    if (modal && modal.classList.contains("open")) closeModal();
+  });
+})();
+
+/* v1.2.16: 자정이 지나면 날짜 기준 픽·D-day 배지·날짜 표시를 스스로 새로 그린다. */
+function refreshDailyView(force) {
+  const key = kstDateKey();
+  if (!force && key === lastPickDayKey) return false;
+  lastPickDayKey = key;
+  updateBrandDate(new Date().toISOString());
+  render();
+  renderPicks(lastRemotePicks);
+  updateFavCount();
+  return true;
+}
+function scheduleMidnightRefresh() {
+  const now = new Date();
+  const kstPseudo = now.getTime() + (now.getTimezoneOffset() + 540) * 60000;
+  const nextMidnight = todayKST() + DAY_MS + 1000;
+  const delay = Math.max(1000, nextMidnight - kstPseudo);
+  setTimeout(() => {
+    refreshDailyView(true);
+    scheduleMidnightRefresh();
+  }, delay);
+  clearInterval(pickDayInterval);
+  pickDayInterval = setInterval(() => { refreshDailyView(false); }, 120000);   // 백그라운드에서 타이머가 멈췄다 돌아온 경우 대비
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { stopPickTimer(); return; }
+  refreshDailyView(false);
+  schedulePickAutoplay();
+});
+
+lastPickDayKey = kstDateKey();
+updateBrandDate(new Date().toISOString());
 renderPicks();
+scheduleMidnightRefresh();
 
 function normalizePlatform(value) {
   if (Array.isArray(value)) return value.filter(v => typeof v === "string" && v);
@@ -3353,8 +3843,10 @@ function syncData() {
         render();
         // 원격 data.json 으로 일정이 바뀌었을 수 있으니 찜 알림 목록도 다시 맞춘다
         syncFavoritesToNative();
-        if (Array.isArray(data.picks) && data.picks.length) renderPicks(data.picks);
+        // v1.2.16: 원격 picks 는 큐레이션 문구로만 쓰고, 오늘 날짜 기준 자동 선정과 합쳐 다시 그린다
+        renderPicks(Array.isArray(data.picks) ? data.picks : lastRemotePicks);
         updateBrandDate(data.updated_at);
+        lastPickDayKey = kstDateKey();
       })
       .catch(() => { /* 네트워크·형식 오류 → 내장 ITEMS 그대로 */ });
   } catch (e) {

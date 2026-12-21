@@ -104,17 +104,18 @@ class MainActivity : AppCompatActivity() {
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val url = request?.url?.toString() ?: return false
-                // v1.2.15: 개인정보처리방침(GitHub Pages) 링크도 외부 브라우저로 연다.
-                // WebView 안에서 열리면 돌아올 방법이 없어 뒤로 가기로 앱이 종료됐다.
-                if (url.startsWith("https://gamebebe.tistory.com") ||
-                    url.startsWith("https://calendar.google.com") ||
-                    url.startsWith("https://the0809cokr-ai.github.io/enter-radar/")
-                ) {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                // v1.2.16: http/https 주소(게임베베 블로그·개인정보처리방침·캘린더·예고편 등)는 모두 외부 앱/브라우저로 연다.
+                // WebView 안에서 열리면 돌아올 방법이 없어 뒤로 가기로 앱이 종료되는 느낌을 준다.
+                if (url.startsWith("http://") || url.startsWith("https://")) {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    } catch (e: Exception) {
+                        // 열 수 있는 브라우저가 없는 기기 → 오류 화면 없이 그대로 둔다
+                    }
                     return true
                 }
                 // 웹 주소가 아니면(prompt: 등) 오류 화면을 띄우지 않고 그대로 둔다
-                return !(url.startsWith("http://") || url.startsWith("https://"))
+                return true
             }
         }
 

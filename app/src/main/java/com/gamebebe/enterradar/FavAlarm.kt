@@ -119,8 +119,14 @@ object FavAlarm {
     private fun dayString(calendar: Calendar): String =
         SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = KST }.format(calendar.time)
 
-    private fun shortTitle(title: String): String =
-        title.split(" — ")[0].split(" - ")[0].trim()
+    /** v1.2.16: "에픽 무료 — 그레이브야드 키퍼, …" 처럼 앞부분이 짧은 수식어면 뒤의 작품 이름을 붙여 알림 문구가 무엇인지 알 수 있게 한다. */
+    private fun shortTitle(title: String): String {
+        val parts = title.split(" — ")
+        val head = parts[0].trim()
+        val tail = if (parts.size > 1) parts[1].split(",")[0].trim() else ""
+        if (tail.isNotEmpty() && (head == "에픽 무료" || head == "무료" || head == "신작")) return "$head $tail"
+        return head
+    }
 
     /**
      * 오늘·내일 기준으로 알림 문구를 만들고, 해당 찜 작품이 있으면 알림을 띄운다.
