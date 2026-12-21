@@ -19,9 +19,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-21T20:35:00+09:00"
-VERSION = 24
+UPDATED_AT = "2026-12-22T01:10:00+09:00"
+VERSION = 25
 
+# v25: 에픽 5일차 무료 게임 데모닉 마작(Demonic Mahjong, 12/22 01:00~12/23 01:00 KST) — 한국 스토어 지역 차단(출시 절차 확인 중), 스팀 95% 압도적으로 긍정적·겨울세일 25% 13,870원
 # v24: black_desert 카드 썸네일이 kratea.jpg와 같은 그림으로 중복돼 있던 문제 수정 — 새 오리지널 일러스트(붉은 달 아래 혼령낫 든 사신)로 교체, imageUrl에 ?v=2 캐시 갱신
 # v23: 천천히 강렬하게 /48 공개 발행(12/21 17:11) → tantara 블로그 링크를 12월 총정리 허브에서 /48로 연결 · POSTERS를 플랫 인디고로 정리
 # v22: v1.2.17(21) 게시 확인 — latest_app_version_code 21 / "1.2.17" 반영 (자동 업데이트 안내 문구 갱신)
@@ -214,6 +215,12 @@ def art(kind, a):
             f'<path d="M-132 118 h264" stroke="{a}" stroke-width="10" stroke-linecap="round" opacity="0.7"/>'
             f'<circle cx="-102" cy="86" r="14" fill="{a}" opacity="0.5"/></g>'
         ),
+        "mahjong": (
+            f'<g transform="translate(612,206)">'
+            f'<rect x="-84" y="-118" width="168" height="220" rx="20" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<rect x="-52" y="-86" width="104" height="156" rx="12" fill="{a}" opacity="0.22"/>'
+            f'<text x="0" y="40" text-anchor="middle" fill="{a}" font-size="100" font-weight="900" font-family="sans-serif">中</text></g>'
+        ),
         "film": (
             f'<g transform="translate(612,206)">'
             f'<rect x="-130" y="-80" width="260" height="160" rx="16" fill="none" stroke="{a}" stroke-width="12"/>'
@@ -398,6 +405,15 @@ POSTERS = {
         '<circle cx="-102" cy="86" r="14" fill="#D8E8B0" opacity="0.5"/></g>'
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">그레이브야드 키퍼</text>'
         '<text x="66" y="336" fill="#D8E8B0" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
+    ),
+    "mahjong": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#17102E"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><rect x="-84" y="-118" width="168" height="220" rx="20" fill="none" stroke="#A5B4FC" stroke-width="12"/>'
+        '<rect x="-52" y="-86" width="104" height="156" rx="12" fill="#A5B4FC" opacity="0.22"/>'
+        '<text x="0" y="40" text-anchor="middle" fill="#A5B4FC" font-size="100" font-weight="900" font-family="sans-serif">中</text></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">데모닉 마작</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국 잠김</text></svg>'
     ),
     "gift_drama": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B132B"/>'
@@ -638,7 +654,7 @@ ITEMS = [
     # ══════════════ 게임 ══════════════
     item(
         id="kratea", cat="game", catLabel="🎮 게임", era="new",
-        svg="kratea", rating="4.7", tier="🔥 오늘 06시 오픈 · 입문 85,500",
+        svg="kratea", rating="4.7", tier="🔥 개방 중 · 입문 85,500",
         badges=[{"text": "12/21 06:00 개방", "cls": "hot"}, {"text": "적색 아티팩트 ★10", "cls": "free"}],
         title="마비노기 모바일 크라테야 — 12월 21일 6시 오픈, 입문 85,500",
         hook="시즌3 첫 4인 레이드 · 입문 85,500·어려움 112,000 · 적색 아티팩트(★10) · 어비스 신규 3구역 동시 개방",
@@ -712,17 +728,17 @@ ITEMS = [
     ),
     item(
         id="epic_sandrock", cat="game", catLabel="🎮 게임", era="new",
-        svg="graveyard", rating="4.5", tier="🎁 24시간만 무료 · 한국 수령 가능",
-        badges=[{"text": "12/21 01:00 공개", "cls": "hot"}, {"text": "한국어 지원", "cls": "free"}],
-        title="에픽 무료 — 그레이브야드 키퍼, 12월 22일 새벽 1시까지",
-        hook="중세 묘지를 꾸미는 블랙 코미디 묘지 경영 시뮬레이션 · 이번엔 한국 에픽 스토어에서도 '받기' 가능, 한국어 지원",
-        place="에픽게임즈 스토어 (PC · Windows)",
-        scheduleTag="12/21 01:00 ~ 12/22 01:00 · 24시간",
-        meta1Label="무료 기간", meta1Val="2026-12-21 01:00 ~ 12-22 01:00 (KST)",
-        meta2Label="다음 무료", meta2Val="12/22 01:00 '미스터리 게임 6'",
-        meta3Label="정가/평점", meta3Val="20,400원 · 스팀 86% 긍정적",
-        story="중세 묘지를 굴리며 돈이 되는 일이라면 뭐든 해 보는 묘지 경영 시뮬레이션. 이번 무료는 한국 스토어에서도 받을 수 있고, 한국어 인터페이스와 자막도 지원해요.",
-        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 21일 새벽 1시부터 24시간 동안은 'Graveyard Keeper'(그레이브야드 키퍼)예요. 전날 무료였던 '1000xRESIST'는 한국 스토어 출시 절차를 확인하느라 막혀 있다가 21일 새벽 1시에 끝났어요. Lazy Bear Games가 만들고 tinyBuild가 낸 중세 묘지 경영 시뮬레이션으로 2018년 8월에 출시됐고, 묘지를 꾸리고 자원을 처리하며 묘하게 웃긴 선택지를 오가는 블랙 코미디 게임이에요. 한국어 인터페이스와 자막을 공식 지원해요. 스팀 이용자 평가는 4만 572개 중 86%가 긍정적(매우 긍정적)이고 메타크리틱 69점, 한국어 평가 990개는 73%가 긍정적이에요. 에픽 정가는 20,400원, 스팀 정가는 21,500원(겨울세일 75% → 5,370원)이에요. 이번엔 한국 에픽 스토어에도 '무료' 표시와 '받기' 버튼이 정상으로 떠 있고 12세이용가(약물)라 계정 연령만 맞으면 받을 수 있어요. 본편만 무료이고 DLC 3종은 각 10,200원이에요. 다음 무료작은 12월 22일 새벽 1시에 '미스터리 게임 6'으로 교체되고, 이름은 그 시각에 공개돼요.",
+        svg="mahjong", rating="4.7", tier="🎁 24시간만 무료 · 한국 잠김",
+        badges=[{"text": "12/22 01:00 공개", "cls": "hot"}, {"text": "한국 스토어 잠김", "cls": "free"}],
+        title="에픽 무료 — 데모닉 마작, 12월 23일 새벽 1시까지 (한국 잠김)",
+        hook="마작을 로그라이크 덱빌딩으로 비틀어 만든 게임 · 스팀 95% 압도적으로 긍정적 · 한국 에픽 스토어는 '출시 절차 확인 중'으로 잠김",
+        place="에픽게임즈 스토어 (PC · Windows·Mac) · 한국 스토어 잠김",
+        scheduleTag="12/22 01:00 ~ 12/23 01:00 · 24시간",
+        meta1Label="무료 기간", meta1Val="2026-12-22 01:00 ~ 12-23 01:00 (KST)",
+        meta2Label="다음 무료", meta2Val="12/23 01:00 '미스터리 게임 7'",
+        meta3Label="정가/평점", meta3Val="18,500원 · 스팀 95% 긍정적",
+        story="마작 패로 조합을 짓고 점수를 쌓아 보스를 잡는 로그라이크 덱빌딩. 스팀에서 95%가 긍정적일 만큼 평가가 좋지만, 이번 무료는 한국 에픽 스토어에서 잠겨 있어요.",
+        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 22일 새벽 1시부터 24시간 동안은 'Demonic Mahjong'(데모닉 마작)이에요. 마작 규칙을 로그라이크 덱빌딩으로 비틀어 손에 든 패로 조합을 만들고 점수를 쌓아 보스를 잡는 게임으로, 2025년 7월 15일에 나왔어요. 개발은 Boxed Lighting Games, 배급은 Omegames Studio와 NPC Entertainment가 맡았어요. 스팀 이용자 평가는 4,041개 중 95%가 긍정적(압도적으로 긍정적)이고 최근 30일도 66개 중 96%가 긍정적이며, 정가는 18,500원이고 겨울세일로 25% 할인된 13,870원에 팔고 있어요. 지원 언어는 중국어 간체·번체, 영어, 일본어뿐이라 한국어는 없어요. 한국 에픽 스토어에서는 '본 게임의 대한민국 출시 절차를 확인 또는 준비 중입니다'라는 안내만 뜨고 '받기' 버튼이 없고, 한국 무료 게임 페이지에도 '잠긴 무료 게임' 카드만 보여요. 3일차 1000xRESIST 때와 같은 지역 차단이라 우회는 추천하지 않고, 스팀 겨울세일 13,870원이 대안이에요. 다음 무료작은 12월 23일 새벽 1시에 '미스터리 게임 7'로 교체되고, 이름은 그 시각에 공개돼요.",
         blogUrl=BLOG + "41",
     ),
     item(
@@ -905,16 +921,16 @@ ITEMS = [
     item(
         id="second_signal", cat="drama", catLabel="📺 드라마", era="new",
         svg="second_signal", rating="4.9", tier="👑 최고 기대작",
-        badges=[{"text": "6회 12/21", "cls": "hot"}, {"text": "8부작", "cls": "cat"}],
+        badges=[{"text": "7회 12/22", "cls": "hot"}, {"text": "8부작", "cls": "cat"}],
         title="두번째 시그널 — 무전기가 다시 울린다",
         hook="이제훈·김혜수 귀환 · 월·화 22:00, 5회 6.0% 자체 최고",
         place="tvN · 티빙",
-        scheduleTag="12/7 첫방 · 월화 22:00 · 6회 12/21",
+        scheduleTag="12/7 첫방 · 월화 22:00 · 7회 12/22",
         meta1Label="편성/회차", meta1Val="tvN 월·화 22:00 · 8부작",
         meta2Label="출연", meta2Val="이제훈 · 김혜수 · 조진웅 · 안재홍",
-        meta3Label="다음 회", meta3Val="6회 12/21(월) · 마지막회 12/28(편성 계산)",
+        meta3Label="다음 회", meta3Val="7회 12/22(화) · 마지막회 12/28(편성 계산)",
         story="11시 23분, 낡은 무전기 너머에서 다시 걸려온 목소리. 과거의 형사와 현재의 프로파일러가 각자의 시간에서 같은 진범을 쫓아요.",
-        desc="2016년 '시그널' 이후 10년 만의 후속작이에요. 12/7 첫 방송에서 1·2회를 연달아 내보냈고, 8일 3회를 지나 이후로는 월·화 한 회씩 8부작으로 가요. 12/15 방송된 5회는 전국 6.0%(닐슨, 보도 기준)로 자체 최고를 세웠고, 6회는 오늘(12/21) 밤 10시예요. 첫 주 3회 편성으로 계산하면 마지막회는 12/28(공식 발표 아님)이에요. 티빙에서 다시보기.",
+        desc="2016년 '시그널' 이후 10년 만의 후속작이에요. 12/7 첫 방송에서 1·2회를 연달아 내보냈고, 8일 3회를 지나 이후로는 월·화 한 회씩 8부작으로 가요. 12/15 방송된 5회는 전국 6.0%(닐슨, 보도 기준)로 자체 최고를 세웠고, 6회는 12월 21일 밤 10시에 방영했으며 7회는 오늘(12/22) 밤 10시예요. 첫 주 3회 편성으로 계산하면 마지막회는 12/28(공식 발표 아님)이에요. 티빙에서 다시보기.",
     ),
     item(
         id="your_ground", cat="drama", catLabel="📺 드라마", era="new",
@@ -1200,11 +1216,11 @@ ITEMS = [
 
 
 PICKS = [
-    {"tag": "오늘 06시 오픈", "tone": "hot", "title": "마비노기 모바일 크라테야", "line": "입문 85,500·어려움 112,000 · 적색 아티팩트(★10)", "url": BLOG + "47"},
-    {"tag": "12/22 01시 마감", "tone": "gold", "title": "에픽 무료 그레이브야드 키퍼", "line": "한국 스토어 수령 가능 · 한국어 지원 · 24시간 한정", "url": BLOG + "41"},
-    {"tag": "12/22 05시 점검", "tone": "gold", "title": "명조 4.0 사전 다운로드", "line": "PC 56GB·모바일 22GB · 점검 12/22 05~12시", "url": BLOG + "45"},
+    {"tag": "오늘 05시 점검", "tone": "hot", "title": "명조 4.0 업데이트", "line": "점검 05~12시 · PC 56GB·모바일 22GB", "url": BLOG + "45"},
+    {"tag": "12/23 01시 마감", "tone": "gold", "title": "에픽 무료 데모닉 마작", "line": "한국 스토어 잠김 · 스팀 25% 13,870원 · 24시간 한정", "url": BLOG + "41"},
+    {"tag": "오늘 18시 4강", "tone": "gold", "title": "SOOP SLL 윈터 4강", "line": "교톰사고 vs 팀운고트 정글 · 결승 12/27", "url": BLOG + "23"},
     {"tag": "1/5까지", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표 ~1/3", "url": BLOG + "41"},
-    {"tag": "12/22 18시 4강", "tone": "gold", "title": "SOOP SLL 윈터 4강", "line": "교톰사고 vs 팀운고트 정글 · 결승 12/27", "url": BLOG + "23"},
+    {"tag": "오늘 마감", "tone": "gold", "title": "실버 팰리스 쿠폰", "line": "SILVERPALACE1214 · 12/22까지", "url": BLOG + "27"},
     {"tag": "팝업 ~12/27", "tone": "hot", "title": "주술회전 전시회 홍대", "line": "성인 26,000원 · 엽서 12/21부터 회옥·옥절 5종", "url": BLOG + "46"},
 ]
 
@@ -1220,7 +1236,7 @@ EVENTS = {
     "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
-    "epic_sandrock": ("2026-12-21", "2026-12-22", "에픽 무료", False),
+    "epic_sandrock": ("2026-12-22", "2026-12-23", "에픽 무료", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
     "wuwa_40": ("2026-12-22", "2027-02-02", "4.0 업데이트", False),
     "hsr_48": ("2026-12-23", "", "4.8 업데이트", False),
@@ -1232,7 +1248,7 @@ EVENTS = {
     "family_plan2": ("2026-12-25", "", "3·4회 공개", False),
     "gift_drama": ("2026-12-26", "", "7회 방영", False),
     "sacred_jewel": ("2026-12-26", "", "7회 방영", False),
-    "second_signal": ("2026-12-21", "", "6회 방영", False),
+    "second_signal": ("2026-12-22", "", "7회 방영", False),
     "your_ground": ("2026-12-25", "", "첫방", False),
     "dune3": ("2026-12-16", "", "극장 개봉", True),
     "doomsday": ("2026-12-16", "", "극장 개봉", True),
@@ -1255,7 +1271,7 @@ KEYWORDS = {
     "black_desert": "검은사막 각성 에이전트 쿠폰 사신",
     "maple_winter": "메이플 메이플스토리 350 울티마 챌린저스",
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
-    "epic_sandrock": "에픽 무료게임 그레이브야드 키퍼 Graveyard Keeper 묘지 경영 시뮬레이션 미스터리게임 에픽게임즈 한국어", 
+    "epic_sandrock": "에픽 무료게임 데모닉 마작 Demonic Mahjong 마작 로그라이크 덱빌딩 미스터리게임 에픽게임즈 한국 잠김", 
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
     "hsr_48": "스타레일 붕괴 엘렌 아스트라야오 젠레스",
@@ -1358,7 +1374,7 @@ COMPANY = {
     "black_desert": ("개발·배급", "펄어비스"),
     "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
-    "epic_sandrock": ("개발·배급", "Lazy Bear Games · tinyBuild"),
+    "epic_sandrock": ("개발·배급", "Boxed Lighting Games · Omegames Studio·NPC Entertainment"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
     "wuwa_40": ("개발·배급", "쿠로게임즈(Kuro Games)"),
     "hsr_48": ("개발·배급", "호요버스(HoYoverse)"),
@@ -1487,7 +1503,7 @@ TRAILERS = {
     # jump_festa(w2Wx4K0_vmM)는 12/20 생중계 종료 뒤 비공개로 바뀌어 12/21 제거 — 전체 다시보기는 12/26 10:00 공개 예정
     # v10: 공식 예고편 9편 추가 (docs/data.json 221673d)
     "epic_free": "0VV4ioVUtcU",
-    "epic_sandrock": "Zd5S5rlKf_M",
+    # epic_sandrock(데모닉 마작)은 공식 예고편 영상이 확인되지 않아 12/22 제거 — 공식 채널(@DemonicMahjong)에 DLC 트레일러·캐릭터 소개만 있음
     "sll_winter": "X7gW4FUWH0Y",
     "gta6_tga": "qiQQC3mxq_E",
     "goblin_drama": "QKo8j4QQFfc",
