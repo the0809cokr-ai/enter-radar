@@ -2809,7 +2809,7 @@ function paragraphize(text) {
   const groups = [];
   let cur = [], curLen = 0;
   sentences.forEach(s => {
-    if (cur.length && (cur.length >= 3 || curLen + s.length > 220)) {
+    if (cur.length && (cur.length >= 3 || curLen + s.length > 190)) {
       groups.push(cur);
       cur = [];
       curLen = 0;
@@ -2821,7 +2821,7 @@ function paragraphize(text) {
   if (groups.length >= 2) {
     const last = groups[groups.length - 1];
     const prev = groups[groups.length - 2];
-    if (last.length === 1 && prev.length <= 2 && (prev.join(" ").length + last.join(" ").length) <= 220) {
+    if (last.length === 1 && prev.length <= 2 && (prev.join(" ").length + last.join(" ").length) <= 190) {
       prev.push(last[0]);
       groups.pop();
     }
