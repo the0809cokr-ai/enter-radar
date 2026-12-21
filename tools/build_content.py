@@ -17,9 +17,10 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-21T13:05:00+09:00"
-VERSION = 21
+UPDATED_AT = "2026-12-21T14:15:00+09:00"
+VERSION = 22
 
+# v22: v1.2.17(21) 게시 확인 — latest_app_version_code 21 / "1.2.17" 반영 (자동 업데이트 안내 문구 갱신)
 # v21: v1.2.16(20) 게시 확인 — latest_app_version_code 20 / "1.2.16" 반영 (자동 업데이트 안내 문구 갱신)
 
 # v20: v1.2.15(19) 게시 확인 — latest_app_version_code 19 / "1.2.15" 반영 (자동 업데이트 안내 문구 갱신)
@@ -27,13 +28,13 @@ VERSION = 21
 #      오늘 시작 → 마감 임박 → 최신 이슈 순으로 자동 정렬(order_items: 앱 render()가 ITEMS 순서 그대로 그리기 때문)
 # v18: 에픽 4일차 무료 게임 그레이브야드 키퍼(Graveyard Keeper, 12/21 01:00~12/22 01:00 KST) — 한국 스토어 정상 수령·한국어 지원·공식 예고편, 다음 무료 '미스터리 게임 6'
 # v17: SLL WINTER 8강 최종전 결과(불밧따연타·팀운고트 정글 2:0 승) → 4강 4팀 확정, 4강 12/22~23 · 결승 12/27
-# 최신 앱 버전(v21, v1.2.16 게시 확인): 오늘의 픽 자동 슬라이드·매일 자정 자동 선정·화면/검색/찜 알림 전면 개선
+# 최신 앱 버전(v22, v1.2.17 게시 확인): 화이트+일렉트릭 인디고 플랫 디자인 전면 개편·그라데이션 제거
 # - Play 스토어 Alpha 트랙에 '게시 완료'된 버전만 적는다. 아직 '검토 중'인 버전을 적으면
 #   사용자가 스토어에 가도 [업데이트] 버튼이 없어 헛걸음한다.
-# - 2026-12-21 13:02 Play Console 확인: 20 (1.2.16) '선택한 테스터에게 제공됩니다' (게시일 12/21 오후 1:01, 12:29 제출).
-LATEST_APP_VERSION_CODE = 20
-LATEST_APP_VERSION_NAME = "1.2.16"
-LATEST_APP_UPDATE_NOTE = "오늘의 픽 자동 슬라이드 · 매일 자정 자동 선정 · 화면/검색/찜 알림 전면 개선"
+# - 2026-12-21 14:11 Play Console 확인: 21 (1.2.17) '선택한 테스터에게 제공됩니다' (게시일 12/21 오후 2:11, 13:38 제출).
+LATEST_APP_VERSION_CODE = 21
+LATEST_APP_VERSION_NAME = "1.2.17"
+LATEST_APP_UPDATE_NOTE = "화이트+일렉트릭 인디고 플랫 디자인 전면 개편 · 그라데이션 제거"
 
 # 카드 썸네일 이미지: docs/images/<id>.jpg (800x450 JPEG)
 IMG_BASE = "https://the0809cokr-ai.github.io/enter-radar/images/"
