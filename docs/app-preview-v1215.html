@@ -41,6 +41,7 @@
     --gold-line: rgba(245, 158, 11, 0.45);
     --gold-glow: rgba(245, 158, 11, 0.18);
     --indigo: #4F46E5;
+    --indigo-solid: #4F46E5;
     --indigo-soft: #EEF2FF;
     --indigo-line: rgba(79, 70, 229, 0.28);
     --teal: #0F766E;
@@ -66,6 +67,7 @@
       --gold-line: rgba(251, 191, 36, 0.42);
       --gold-glow: rgba(251, 191, 36, 0.14);
       --indigo: #818CF8;
+      --indigo-solid: #6366F1;
       --indigo-soft: rgba(99, 102, 241, 0.2);
       --indigo-line: rgba(129, 140, 248, 0.35);
       --teal: #2DD4BF;
@@ -265,8 +267,8 @@
     transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
   }
   .quick-chip.active {
-    background: var(--indigo);
-    border-color: var(--indigo);
+    background: var(--indigo-solid);
+    border-color: var(--indigo-solid);
     color: #FFFFFF;
     box-shadow: 0 6px 14px -8px rgba(79, 70, 229, 0.9);
   }
@@ -357,7 +359,7 @@
     z-index: 1;
   }
   .pick-badge.hot { background: #E11D48; color: #fff; box-shadow: none; }
-  .pick-badge.soon { background: var(--indigo); color: #fff; box-shadow: none; }
+  .pick-badge.soon { background: var(--indigo-solid); color: #fff; box-shadow: none; }
   .pick-badge.gold { background: #F59E0B; color: #1F1300; box-shadow: none; }
   .pick-name {
     font-family: 'Do Hyeon', sans-serif;
@@ -851,6 +853,9 @@
     cursor: pointer;
   }
   .empty-chip.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .empty-chip.primary { background: #BE123C; border-color: #BE123C; color: #fff; }
+  }
 
   /* ── 모달: 찜·공유 2단 + 상세 버튼 ── */
   .modal-actions { display: flex; gap: 8px; }
