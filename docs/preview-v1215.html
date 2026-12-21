@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>오늘뭐봐 v1.2.15 400px 검증 하네스 (임시)</title>
+<style>
+  html,body{margin:0;background:#101014;color:#e5e7eb;font-family:-apple-system,"Malgun Gothic",sans-serif}
+  .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px;background:#17171d;border-bottom:1px solid #2a2a35;position:sticky;top:0;z-index:10}
+  .bar h1{font-size:15px;margin:0 8px 0 0;color:#fbbf24}
+  .metric{font-size:13px;background:#22222b;border:1px solid #34343e;border-radius:8px;padding:4px 9px;font-variant-numeric:tabular-nums}
+  .metric b{color:#7dd3fc;font-weight:700}
+  .btn{font-size:13px;padding:6px 11px;border-radius:8px;border:1px solid #4b5563;background:#26262f;color:#f3f4f6;cursor:pointer}
+  .btn:hover{background:#32323d}
+  #wrap{padding:18px;display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+  .phone{width:400px;border:1px solid #34343e;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+  iframe{width:400px;height:820px;border:0;display:block;background:#fff}
+  .side{display:flex;flex-direction:column;gap:10px;width:380px}
+  .note{font-size:12px;color:#9ca3af;line-height:1.6;margin:0}
+  .log{font-size:12px;background:#17171d;border:1px solid #2a2a35;border-radius:8px;padding:10px 12px;max-height:300px;overflow:auto;white-space:pre-wrap}
+  .checks{font-size:12.5px;background:#17171d;border:1px solid #2a2a35;border-radius:8px;padding:10px 12px;white-space:pre-wrap;line-height:1.7}
+  .checks .ok{color:#86efac}
+  .checks .bad{color:#fca5a5}
+</style></head>
+<body>
+<div class="bar">
+  <h1>오늘뭐봐 v1.2.15 · 400px UI 검증 (임시 하네스)</h1>
+  <span class="metric">뷰포트 <b id="mWidth">-</b>px</span>
+  <span class="metric">'전체' 필터 <b id="mAll">-</b>개</span>
+  <span class="metric">필터 줄 <b id="mRows">-</b>단</span>
+  <span class="metric">카드 <b id="mCards">-</b>장</span>
+  <span class="metric">최대 배지 <b id="mPills">-</b>개</span>
+  <button class="btn" id="btnScrollTest" type="button">모달 스크롤 초기화 테스트</button>
+  <button class="btn" id="btnFilterTest" type="button">빠른 필터 토글 테스트</button>
+  <button class="btn" id="btnReload" type="button">새로고침</button>
+</div>
+<div id="wrap">
+  <div class="phone"><iframe id="appFrame" src="./app-preview-v1215.html?v=1215a" title="오늘뭐봐 v1.2.15 400px 미리보기"></iframe></div>
+  <div class="side">
+    <div class="checks" id="checks">자동 점검 결과가 여기에 나옵니다.</div>
+    <div class="log" id="log">기록이 여기에 나옵니다.</div>
+    <p class="note">※ v1.2.15 화면 검증용 임시 파일입니다. 안쪽 iframe(400px)은 앱 에셋 index.html에 Android 브리지 스텁을 넣은 복사본이고, 바깥 페이지가 자동 점검만 합니다. 릴리스 커밋에서 삭제합니다.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var f = document.getElementById("appFrame");
+  var mWidth = document.getElementById("mWidth"), mAll = document.getElementById("mAll"), mRows = document.getElementById("mRows");
+  var mCards = document.getElementById("mCards"), mPills = document.getElementById("mPills");
+  var log = document.getElementById("log"), checks = document.getElementById("checks");
+  function addLog(s){ log.textContent = ("[" + new Date().toLocaleTimeString("ko-KR", {hour12:false}) + "] " + s + "\n") + log.textContent; }
+  function metrics(){
+    try {
+      var w = f.contentWindow, d = f.contentDocument;
+      if (!w || !d || !d.documentElement) return;
+      mWidth.textContent = w.innerWidth;
+      var filterBtns = Array.prototype.slice.call(d.querySelectorAll(".tab, .quick-chip, #subFilters .pill, #tagFilters .tag-chip"));
+      var allBtns = filterBtns.filter(function(b){ return (b.textContent || "").trim() === "전체"; });
+      mAll.textContent = allBtns.length;
+      mRows.textContent = d.querySelectorAll(".tabs, .quick-filters").length;
+      var cards = d.querySelectorAll("#cardGrid .card");
+      mCards.textContent = cards.length;
+      var maxPills = 0;
+      Array.prototype.forEach.call(cards, function(c){
+        var n = c.querySelectorAll(".card-cover .badge, .card-cover .dday-pill, .card-cover .rating-pill").length;
+        if (n > maxPills) maxPills = n;
+      });
+      mPills.textContent = maxPills;
+    } catch (e) { mWidth.textContent = "err"; }
+  }
+  function runChecks(){
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      var out = [];
+      function line(label, ok, extra){ out.push((ok ? '<span class="ok">✓ ' : '<span class="bad">✗ ') + label + (extra ? " — " + extra : "") + '</span>'); }
+      var filterBtns = Array.prototype.slice.call(d.querySelectorAll(".tab, .quick-chip, #subFilters .pill, #tagFilters .tag-chip"));
+      var allBtns = filterBtns.filter(function(b){ return (b.textContent || "").trim() === "전체"; });
+      var rows = d.querySelectorAll(".tabs, .quick-filters").length;
+      line("필터 2단(카테고리 + 빠른 필터 한 줄)", rows === 2, "필터 줄 " + rows + "단 · 이전 subFilters/tagFilters " + d.querySelectorAll("#subFilters, #tagFilters").length + "개");
+      line("화면에 '전체' 필터 1개", allBtns.length === 1, "'전체' 버튼 " + allBtns.length + "개 (" + filterBtns.map(function(b){return b.textContent.trim();}).join(" / ") + ")");
+      var cards = d.querySelectorAll("#cardGrid .card");
+      var maxPills = 0, over = [];
+      Array.prototype.forEach.call(cards, function(c){
+        var n = c.querySelectorAll(".card-cover .badge, .card-cover .dday-pill, .card-cover .rating-pill").length;
+        if (n > maxPills) maxPills = n;
+        if (n > 2) over.push((c.querySelector(".card-title")||{}).textContent);
+      });
+      line("카드 썸네일 배지·D-day 최대 2개", maxPills <= 2, "최대 " + maxPills + "개" + (over.length ? " · 초과: " + over.slice(0,3).join(", ") : ""));
+      line("가로 넘침 없음", d.documentElement.scrollWidth <= w.innerWidth + 1, "scrollWidth " + d.documentElement.scrollWidth + " / " + w.innerWidth);
+      var header = d.querySelector(".header .brand-date"), pick = d.getElementById("pickDate");
+      line("브랜드 날짜·오늘의 픽 날짜", true, (header||{}).textContent + " · " + (pick||{}).textContent);
+      var modalOpen = d.getElementById("modalBackdrop").classList.contains("open");
+      if (modalOpen) {
+        var modal = d.getElementById("modalContent");
+        var st = modal.querySelector(".story-text"), ds = d.getElementById("mDesc");
+        line("상세 모달 열림", true, "scrollTop " + Math.round(modal.scrollTop) + " · 스크롤 가능 " + (modal.scrollHeight > modal.clientHeight));
+        line("상세 본문 문단 나눔", (ds.querySelectorAll("p").length >= 1), "story " + st.querySelectorAll("p").length + "문단 · desc " + ds.querySelectorAll("p").length + "문단");
+        var tier = d.getElementById("mTier");
+        line("상세 별점·상태 줄", !!(tier && tier.textContent.trim()), tier ? tier.textContent.trim().slice(0, 40) : "");
+      }
+      checks.innerHTML = out.join("\n");
+    } catch (e) { checks.textContent = "체크 오류: " + e; }
+  }
+  f.addEventListener("load", function(){
+    metrics(); runChecks();
+    setTimeout(function(){ metrics(); runChecks(); }, 1200);
+    setTimeout(function(){ metrics(); runChecks(); }, 2600);
+  });
+  document.getElementById("btnReload").addEventListener("click", function(){
+    f.src = "./app-preview-v1215.html?v=" + Date.now();
+    addLog("새로고침");
+  });
+  document.getElementById("btnScrollTest").addEventListener("click", function(){
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      var cards = d.querySelectorAll("#cardGrid .card");
+      var modal = d.getElementById("modalContent");
+      cards[0].click();
+      modal.scrollTop = 480;
+      var sA = modal.scrollTop;
+      var titleA = d.getElementById("mTitle").textContent;
+      d.getElementById("mClose").click();
+      cards[1].click();
+      var sB = modal.scrollTop;
+      var titleB = d.getElementById("mTitle").textContent;
+      d.getElementById("mClose").click();
+      cards[0].click();
+      var sA2 = modal.scrollTop;
+      d.getElementById("mClose").click();
+      addLog("스크롤 테스트: A(" + titleA.slice(0,18) + ") 내림 scrollTop=" + sA + " → 닫고 B(" + titleB.slice(0,18) + ") 열기 scrollTop=" + sB + " → 다시 A 열기 scrollTop=" + sA2 + (sA > 0 && sB === 0 && sA2 === 0 ? "  ✓ 통과" : "  ✗ 실패"));
+      setTimeout(runChecks, 60);
+    } catch (e) { addLog("스크롤 테스트 오류: " + e); }
+  });
+  document.getElementById("btnFilterTest").addEventListener("click", function(){
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      var chips = d.querySelectorAll(".quick-chip");
+      var out = [];
+      function state(){ return Array.prototype.map.call(d.querySelectorAll(".quick-chip.active"), function(c){ return c.textContent.trim(); }).join(",") || "(없음)"; }
+      var before = state();
+      chips[0].click(); var afterNew = state(); var cardsNew = d.querySelectorAll("#cardGrid .card").length;
+      chips[3].click(); var afterOtt = state(); var cardsOtt = d.querySelectorAll("#cardGrid .card").length;
+      chips[3].click(); var afterOff = state(); var cardsOff = d.querySelectorAll("#cardGrid .card").length;
+      var tabs = d.querySelectorAll(".tab");
+      tabs[1].click(); var afterGame = state();
+      var cardsGame = d.querySelectorAll("#cardGrid .card").length;
+      tabs[0].click();
+      addLog("필터 테스트: 초기 " + before + " → 신작·이슈 " + afterNew + "(" + cardsNew + "장) → 넷플릭스·OTT " + afterOtt + "(" + cardsOtt + "장) → 재탭 해제 " + afterOff + "(" + cardsOff + "장) → 게임 탭 " + afterGame + "(" + cardsGame + "장)");
+      setTimeout(function(){ metrics(); runChecks(); }, 60);
+    } catch (e) { addLog("필터 테스트 오류: " + e); }
+  });
+  setInterval(function(){ metrics(); runChecks(); }, 1500);
+})();
+</script>
+</body></html>
