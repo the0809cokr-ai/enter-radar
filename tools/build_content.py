@@ -17,9 +17,11 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-21T01:20:00+09:00"
-VERSION = 18
+UPDATED_AT = "2026-12-21T10:53:00+09:00"
+VERSION = 19
 
+# v19: 마비노기 모바일 '적염의 군주: 크라테야'(12/21 06:00 입문·어려움 개방, /47) 추가 · 오늘의 픽 갱신 · 목록을 빌드 시점 기준
+#      오늘 시작 → 마감 임박 → 최신 이슈 순으로 자동 정렬(order_items: 앱 render()가 ITEMS 순서 그대로 그리기 때문)
 # v18: 에픽 4일차 무료 게임 그레이브야드 키퍼(Graveyard Keeper, 12/21 01:00~12/22 01:00 KST) — 한국 스토어 정상 수령·한국어 지원·공식 예고편, 다음 무료 '미스터리 게임 6'
 # v17: SLL WINTER 8강 최종전 결과(불밧따연타·팀운고트 정글 2:0 승) → 4강 4팀 확정, 4강 12/22~23 · 결승 12/27
 # 최신 앱 버전(v16, v1.2.14 게시 확인): 앱 실행 시 새 버전 자동 업데이트 안내
@@ -210,6 +212,14 @@ def art(kind, a):
             f'<circle cx="-98" cy="-30" r="7" fill="{a}"/><circle cx="-98" cy="0" r="7" fill="{a}"/><circle cx="-98" cy="30" r="7" fill="{a}"/>'
             f'<circle cx="98" cy="-30" r="7" fill="{a}"/><circle cx="98" cy="0" r="7" fill="{a}"/><circle cx="98" cy="30" r="7" fill="{a}"/></g>'
         ),
+        "blade": (
+            f'<g transform="translate(612,206)">'
+            f'<circle r="136" fill="{a}" opacity="0.10"/>'
+            f'<path d="M0 -126 L26 -64 L20 64 L0 104 L-20 64 L-26 -64 Z" fill="none" stroke="{a}" stroke-width="10"/>'
+            f'<path d="M-64 46 Q0 84 64 46" fill="none" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
+            f'<path d="M0 104 V138 M-30 138 H30" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
+            f'<circle cx="0" cy="-92" r="10" fill="{a}"/></g>'
+        ),
     }
     return shapes.get(kind, "")
 
@@ -350,6 +360,7 @@ POSTERS = {
     "angelsegg": poster("angelsegg", "#07131C", "#0E4F5C", "#A5F3FC", "egg", "천사의 알 4K", "12/30 개봉 · GV 12/23"),
     "jumpfesta": poster("jumpfesta", "#1A0A0A", "#B91C1C", "#FCA5A5", "trophy", "점프페스타 2027", "12/19~20 · 무료 생중계"),
     "jujutsu": poster("jujutsu", "#120B1A", "#3B0764", "#D8B4FE", "book", "주술회전 전시회", "홍대 덕스 · ~2027-02-28"),
+    "kratea": poster("kratea", "#1A0B0B", "#7F1D1D", "#F3B14B", "blade", "크라테야", "12/21 06:00 오픈 · 입문 85,500"),
 }
 
 # family 아트가 없으므로 기본 gift 그림으로 대체하지 않고 간단한 가족 실루엣을 쓴다.
@@ -369,6 +380,21 @@ def item(**kw):
 
 ITEMS = [
     # ══════════════ 게임 ══════════════
+    item(
+        id="kratea", cat="game", catLabel="🎮 게임", era="new",
+        svg="kratea", rating="4.7", tier="🔥 오늘 06시 오픈 · 입문 85,500",
+        badges=[{"text": "12/21 06:00 개방", "cls": "hot"}, {"text": "적색 아티팩트 ★10", "cls": "free"}],
+        title="마비노기 모바일 크라테야 — 12월 21일 6시 오픈, 입문 85,500",
+        hook="시즌3 첫 4인 레이드 · 입문 85,500·어려움 112,000 · 적색 아티팩트(★10) · 어비스 신규 3구역 동시 개방",
+        place="모바일 · PC (마비노기 모바일)",
+        scheduleTag="12/21 06:00 크라테야 개방 · 도전! 크라테야 ~2027-01-14 05:59",
+        meta1Label="개방", meta1Val="2026-12-21 06:00 · 입문·어려움 (매우 어려움 2027년 1월)",
+        meta2Label="입장 조건", meta2Val="입문 전투력 85,500(권장 90,000)·마도 저항 2,000 / 어려움 112,000(118,000)·2,900",
+        meta3Label="주요 보상", meta3Val="적색 아티팩트(★10) · 금빛 영광의 휘장 조각 · 어스름불(★10)",
+        story="불과 검을 다루는 전투의 화신이 시즌3 첫 4인 레이드를 엽니다. 입문으로 패턴을 익히고, 어려움에서 적색 아티팩트를 노려 보세요.",
+        desc="마비노기 모바일 시즌3 첫 4인 레이드 '적염의 군주: 크라테야'가 12월 21일 오전 6시에 입문·어려움 난이도로 열렸어요. 같은 시각 기존 '화이트 서큐버스' 레이드와 어려움 1·30·50회 처치 타이틀이 끝났고, 룬다 어비스 신규 3구역(해저에 버려진 신전·환영의 닻·진홍의 요람)과 필드보스 '아에라칸'도 함께 열렸어요. 입장 조건은 크라테야 입문 전투력 85,500(권장 90,000)·마도 저항 2,000, 어려움 112,000(권장 118,000)·2,900이고 레이드 메뉴는 캐릭터 100레벨부터 열려요. 적색 아티팩트(★10)는 어려움 이상 클리어 보상과 고양이 선장 상점에서 나오고, 신화 방어구 인챈트 스크롤 '어스름불(★10)'은 금빛 영광의 휘장 조각 90개로 상점에서 사요. 이벤트 '도전! 크라테야'는 2027년 1월 14일 5시 59분까지이며, 룬다 어비스 주간 전리품 3회는 기존·신규 구역이 같이 써요.",
+        blogUrl=BLOG + "47",
+    ),
     item(
         id="genshin_73", cat="game", catLabel="🎮 게임", era="new",
         svg="genshin73", rating="4.8", tier="🔥 진행 중 · 기원 1/5까지",
@@ -918,12 +944,12 @@ ITEMS = [
 
 
 PICKS = [
+    {"tag": "오늘 06시 오픈", "tone": "hot", "title": "마비노기 모바일 크라테야", "line": "입문 85,500·어려움 112,000 · 적색 아티팩트(★10)", "url": BLOG + "47"},
+    {"tag": "12/22 01시 마감", "tone": "gold", "title": "에픽 무료 그레이브야드 키퍼", "line": "한국 스토어 수령 가능 · 한국어 지원 · 24시간 한정", "url": BLOG + "41"},
     {"tag": "12/22 05시 점검", "tone": "gold", "title": "명조 4.0 사전 다운로드", "line": "PC 56GB·모바일 22GB · 점검 12/22 05~12시", "url": BLOG + "45"},
     {"tag": "1/5까지", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표 ~1/3", "url": BLOG + "41"},
-    {"tag": "오늘 24시간", "tone": "gold", "title": "에픽 무료 그레이브야드 키퍼", "line": "한국 스토어 수령 가능 · 한국어 지원 · 12/22 01:00까지", "url": BLOG + "41"},
-    {"tag": "12/23 개막", "tone": "gold", "title": "로스트아크 세이크리아", "line": "신규 대륙 · 트레이서 · 동료 시스템", "url": BLOG + "43"},
+    {"tag": "12/22 18시 4강", "tone": "gold", "title": "SOOP SLL 윈터 4강", "line": "교톰사고 vs 팀운고트 정글 · 결승 12/27", "url": BLOG + "23"},
     {"tag": "팝업 ~12/27", "tone": "hot", "title": "주술회전 전시회 홍대", "line": "성인 26,000원 · 엽서 12/21부터 회옥·옥절 5종", "url": BLOG + "46"},
-    {"tag": "12/23 재개봉", "tone": "gold", "title": "러브 액츄얼리 재개봉", "line": "130분 · 15세 · 전국 극장 재개봉", "url": BLOG + "36"},
 ]
 
 
@@ -933,6 +959,7 @@ PICKS = [
 # eventLabel: 그 일정을 부르는 짧은 이름
 # eventOpen : 날짜가 지나도 계속되는 항목(상영 중·공개 중)은 True → '지난 일정'으로 밀지 않는다
 EVENTS = {
+    "kratea": ("2026-12-21", "", "크라테야 개방", True),
     "genshin_73": ("2026-12-16", "2027-01-05", "전반 기원", False),
     "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
@@ -967,6 +994,7 @@ EVENTS = {
 
 # 검색에 걸리게 할 별칭·배우·플랫폼 (제목·줄거리에 없는 말만 적는다)
 KEYWORDS = {
+    "kratea": "마비노기모바일 크라테야 적염의군주 적색아티팩트 룬다어비스 아에라칸 어스름불 전투력 마도저항",
     "genshin_73": "원신 겐신 아나스타샤 다니카 기원 가챠",
     "black_desert": "검은사막 각성 에이전트 쿠폰 사신",
     "maple_winter": "메이플 메이플스토리 350 울티마 챌린저스",
@@ -1019,6 +1047,7 @@ for _it in ITEMS:
 # ott: 넷플릭스·티빙·쿠팡플레이 등 스트리밍 / pc: 스팀·PC
 # mobile: 모바일·콘솔 / theater: 극장·팝업·매장
 PLATFORMS = {
+    "kratea": ["pc", "mobile"],
     "genshin_73": ["pc", "mobile"],
     "black_desert": ["pc", "mobile"],
     "maple_winter": ["pc"],
@@ -1068,6 +1097,7 @@ for _it in ITEMS:
 # 썸네일은 docs/images/<id>.jpg 로 전부 넣어 두었다(37편 전부).
 # company = 상세 창의 추가 정보 행 (라벨, 값).
 COMPANY = {
+    "kratea": ("개발·배급", "넥슨 · 데브캣"),
     "genshin_73": ("개발·배급", "호요버스(HoYoverse)"),
     "black_desert": ("개발·배급", "펄어비스"),
     "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
@@ -1129,6 +1159,7 @@ MONTH_HUB = BLOG + "pages/hyeyeok-2026-12"
 POPUP_CAL = BLOG + "pages/collab-popup-calendar"
 BLOG_LINK = {
     # 개별 글 (실제 발행됨)
+    "kratea": (BLOG + "47", "크라테야 공략 글 보기 →"),
     "maple_winter": (BLOG + "35", "메이플 점검 글 보기 →"),
     "love_actually": (BLOG + "36", "러브 액츄얼리 재개봉 글 보기 →"),
     "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
@@ -1172,6 +1203,7 @@ for _it in ITEMS:
 # 공식 채널(tvN DRAMA·쿠팡플레이·MBCdrama·Netflix Korea 등)에서 확인한 예고편만.
 # 유튜브 oEmbed로 채널명을 대조하고 watch?v= 주소가 200 OK인 영상만 적는다.
 TRAILERS = {
+    "kratea": "m7oR0tqm06k",
     "genshin_73": "QmlpZjYQAak",
     "black_desert": "FDFNOsLqVbI",
     "maple_winter": "1ddYR2UQtZ8",
@@ -1222,6 +1254,83 @@ for _it in ITEMS:
         _slot = (_it.get("meta1Val") or "") + " " + (_it.get("scheduleTag") or "")
         assert re.search(r"(월|화|수|목|금|토|일)", _slot), "drama weekday missing: " + _it["id"]
         assert re.search(r"\d{1,2}:\d{2}", _slot), "drama time missing: " + _it["id"]
+
+
+# ─────────────────────────── 목록 정렬 ───────────────────────────
+# 앱은 ITEMS 순서 그대로 목록을 그린다(render()). 그래서 원격 데이터를 갱신할 때마다
+# 빌드 시점(UPDATED_AT, KST) 기준으로 "오늘 시작 → 마감 임박 → 내일·이번 주 예정 → 최신 진행 중 → 지난 일정"
+# 순으로 정렬한다. 날짜가 바뀌면 순위도 자동으로 바뀐다.
+def _event_date(v):
+    try:
+        return datetime.date.fromisoformat(v) if v else None
+    except (TypeError, ValueError):
+        return None
+
+
+ORDER_TIER_NAMES = {
+    0: "오늘 시작", 1: "내일 시작·1일 내 마감", 2: "2~3일 내 시작·마감 · 막 시작한 진행 중",
+    3: "4~7일 내 시작·이번 주 진행 중", 4: "8일 이후 예정", 5: "8일 넘은 진행 중",
+    6: "날짜 없는 상시", 7: "지난 일정",
+}
+
+
+def item_order_key(idx, it, today):
+    """(순위 묶음, 묶음 안 순위, ITEMS에 적은 순서) — 작을수록 위."""
+    start = _event_date(it.get("eventDate"))
+    end = _event_date(it.get("eventEnd"))
+    label = it.get("eventLabel") or ""
+    episode = label.endswith("회 방영")      # 주간 드라마 회차는 오늘 방영이어도 헤드라인 승격하지 않는다
+    opened = bool(it.get("eventOpen"))
+    if start is None:
+        return (6, 0, idx)
+    to_start = (start - today).days
+    to_end = (end - today).days if end is not None else None
+
+    # 지난 일정 — 최근에 끝난 것부터
+    if to_end is not None and to_end < 0:
+        return (7, -to_end, idx)
+    if to_end is None and to_start < 0 and not opened and not episode:
+        return (7, -to_start, idx)
+    if episode and to_start < 0:
+        return (7, -to_start, idx)
+
+    # 오늘 시작한 새 소식 → 맨 위
+    if to_start == 0 and not episode:
+        return (0, 0, idx)
+    if episode:
+        return (3, 8 + max(0, to_start), idx)
+    if to_start == 1:
+        return (1, to_start, idx)
+
+    if to_start < 0:
+        # 이미 시작한 항목
+        if to_end is not None:
+            if to_end <= 1:
+                return (1, to_end, idx)
+            if to_end <= 3:
+                return (2, 0.1 + to_end * 0.01, idx)
+        days = -to_start
+        if days <= 3:
+            return (2, (days - 5) * 0.1, idx)   # 막 시작한 진행 중(2일차 -0.3 …)은 2일 뒤 시작보다 위
+        if days <= 7:
+            return (3, days, idx)
+        return (5, days, idx)
+
+    # 아직 시작 전
+    if to_start <= 3:
+        return (2, to_start * 0.1, idx)
+    if to_start <= 7:
+        return (3, to_start, idx)
+    return (4, to_start, idx)
+
+
+def order_items():
+    today = datetime.datetime.fromisoformat(UPDATED_AT).date()
+    ranked = sorted(enumerate(ITEMS), key=lambda p: item_order_key(p[0], p[1], today))
+    ITEMS[:] = [it for _, it in ranked]
+
+
+order_items()
 
 
 # ─────────────────────────── 출력 ───────────────────────────
