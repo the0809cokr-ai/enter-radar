@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21T14:15:00+09:00",
-  "version": 22,
+  "updated_at": "2026-12-21T17:40:00+09:00",
+  "version": 23,
   "latest_app_version_code": 21,
   "latest_app_version_name": "1.2.17",
   "latest_app_update_note": "화이트+일렉트릭 인디고 플랫 디자인 전면 개편 · 그라데이션 제거",
@@ -562,7 +562,7 @@
         }
       ],
       "scheduleTag": "파트2 12/18(금) 17:00 · 파트3 12/25(금) 17:00 · 매주 금 공개",
-      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
+      "blogUrl": "https://gamebebe.tistory.com/48",
       "id": "tantara",
       "svg": "tantara",
       "title": "천천히 강렬하게 — 파트2 공개, 파트3 12월 25일 17시 완결",
@@ -580,11 +580,11 @@
       "eventEnd": "",
       "eventLabel": "파트3 완결",
       "eventOpen": false,
-      "keywords": "천천히강렬하게 넷플릭스 송혜교 공유 노희경 넷플릭스 금요일 금 17:00 공개 파트 공개",
+      "keywords": "천천히강렬하게 천천히강렬하게파트3 천천히강렬하게공개일 천천히강렬하게몇부작 넷플릭스 송혜교 공유 노희경 넷플릭스 금요일 금 17:00 공개 파트 공개",
       "platform": [
         "ott"
       ],
-      "blogCta": "12월 총정리 보기 →",
+      "blogCta": "천천히 강렬하게 글 보기 →",
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/tantara.jpg",
       "meta4Label": "유통·플랫폼",
       "meta4Val": "넷플릭스 (극본 노희경 · 연출 이윤정)",

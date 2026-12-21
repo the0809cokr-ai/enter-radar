@@ -17,9 +17,10 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-21T14:15:00+09:00"
-VERSION = 22
+UPDATED_AT = "2026-12-21T17:40:00+09:00"
+VERSION = 23
 
+# v23: 천천히 강렬하게 /48 공개 발행(12/21 17:11) → tantara 블로그 링크를 12월 총정리 허브에서 /48로 연결 · POSTERS를 플랫 인디고로 정리
 # v22: v1.2.17(21) 게시 확인 — latest_app_version_code 21 / "1.2.17" 반영 (자동 업데이트 안내 문구 갱신)
 # v21: v1.2.16(20) 게시 확인 — latest_app_version_code 20 / "1.2.16" 반영 (자동 업데이트 안내 문구 갱신)
 
@@ -246,129 +247,375 @@ def poster(key, bg1, bg2, accent, kind, label, sub):
 
 
 POSTERS = {
-    # ── 기존 포스터(글자 위치를 배지·평점 자리에서 비켜 놓음) ──
+    # v23: 구 주황/금색 그라데이션 → 플랫 인디고(#4F46E5·#6366F1·#C7D2FE·#EEF2FF·#0F172A) 계열.
+    #      v1.2.17(21) 앱 index.html의 POSTER_SVG와 같은 색·같은 마크업(그라데이션 0).
     "ott_hot": (
-        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#1E1B4B"/><stop offset="50%" stop-color="#4C1D95"/><stop offset="100%" stop-color="#BE185D"/></linearGradient></defs>'
-        '<rect width="800" height="450" fill="url(#g1)"/><circle cx="620" cy="140" r="140" fill="#F43F5E" opacity="0.25"/>'
-        '<circle cx="200" cy="340" r="110" fill="#38BDF8" opacity="0.2"/>'
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="620" cy="140" r="140" fill="#6366F1" opacity="0.25"/><circle cx="200" cy="340" r="110" fill="#38BDF8" opacity="0.2"/>'
         '<rect x="80" y="150" width="260" height="170" rx="18" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="4"/>'
         '<polygon points="195,205 195,265 245,235" fill="#fff" opacity="0.9"/>'
         '<text x="380" y="232" fill="#fff" font-size="52" font-weight="900" font-family="sans-serif">TOP 10</text>'
         '<text x="382" y="272" fill="#FBCFE8" font-size="22" font-weight="600" font-family="sans-serif">WEEKLY OTT CHART</text></svg>'
     ),
     "goblin": (
-        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">'
-        '<stop offset="0%" stop-color="#0B132B"/><stop offset="60%" stop-color="#1C2541"/><stop offset="100%" stop-color="#3A506B"/></linearGradient></defs>'
-        '<rect width="800" height="450" fill="url(#g2)"/><circle cx="600" cy="120" r="65" fill="#FEF08A" opacity="0.85"/>'
-        '<circle cx="140" cy="90" r="3" fill="#fff" opacity="0.8"/><circle cx="260" cy="150" r="2.5" fill="#fff" opacity="0.7"/>'
-        '<circle cx="420" cy="80" r="3.5" fill="#fff" opacity="0.9"/><circle cx="710" cy="210" r="2.5" fill="#fff" opacity="0.7"/>'
-        '<circle cx="330" cy="250" r="2" fill="#fff" opacity="0.6"/>'
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B132B"/>'
+        '<circle cx="600" cy="120" r="65" fill="#C7D2FE" opacity="0.85"/><circle cx="140" cy="90" r="3" fill="#fff" opacity="0.8"/>'
+        '<circle cx="260" cy="150" r="2.5" fill="#fff" opacity="0.7"/><circle cx="420" cy="80" r="3.5" fill="#fff" opacity="0.9"/>'
+        '<circle cx="710" cy="210" r="2.5" fill="#fff" opacity="0.7"/><circle cx="330" cy="250" r="2" fill="#fff" opacity="0.6"/>'
         '<path d="M0 390 Q250 350 500 385 T800 375 L800 450 L0 450 Z" fill="#0F172A"/>'
-        '<path d="M370 175 L430 175 L410 385 L390 385 Z" fill="#EF4444" opacity="0.75"/>'
+        '<path d="M370 175 L430 175 L410 385 L390 385 Z" fill="#6366F1" opacity="0.75"/>'
         '<text x="64" y="336" fill="#F8FAFC" font-size="40" font-weight="800" font-family="sans-serif">찬란한 겨울 명작</text></svg>'
     ),
     "signal": (
-        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#090D16"/><stop offset="100%" stop-color="#1E293B"/></linearGradient></defs>'
-        '<rect width="800" height="450" fill="url(#g3)"/>'
-        '<circle cx="400" cy="225" r="160" fill="none" stroke="#F59E0B" stroke-opacity="0.22" stroke-width="3"/>'
-        '<circle cx="400" cy="225" r="110" fill="none" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="3"/>'
-        '<circle cx="400" cy="225" r="60" fill="none" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="4"/>'
-        '<rect x="372" y="155" width="56" height="125" rx="10" fill="#F59E0B" opacity="0.9"/>'
-        '<rect x="394" y="105" width="12" height="55" rx="4" fill="#F59E0B"/>'
-        '<text x="64" y="404" fill="#FBBF24" font-size="26" font-weight="800" font-family="monospace">11:23 PM · SIGNAL</text></svg>'
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#090D16"/>'
+        '<circle cx="400" cy="225" r="160" fill="none" stroke="#6366F1" stroke-opacity="0.22" stroke-width="3"/>'
+        '<circle cx="400" cy="225" r="110" fill="none" stroke="#6366F1" stroke-opacity="0.4" stroke-width="3"/>'
+        '<circle cx="400" cy="225" r="60" fill="none" stroke="#6366F1" stroke-opacity="0.7" stroke-width="4"/>'
+        '<rect x="372" y="155" width="56" height="125" rx="10" fill="#6366F1" opacity="0.9"/>'
+        '<rect x="394" y="105" width="12" height="55" rx="4" fill="#6366F1"/>'
+        '<text x="64" y="404" fill="#818CF8" font-size="26" font-weight="800" font-family="monospace">11:23 PM · SIGNAL</text></svg>'
     ),
     "chiikawa": (
-        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#FFF1F2"/><stop offset="50%" stop-color="#FFE4E6"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient></defs>'
-        '<rect width="800" height="450" fill="url(#g4)"/><circle cx="170" cy="110" r="85" fill="#FDA4AF" opacity="0.45"/>'
-        '<circle cx="640" cy="340" r="110" fill="#FDE047" opacity="0.4"/>'
-        '<circle cx="400" cy="216" r="105" fill="#fff" stroke="#FB7185" stroke-width="8"/>'
-        '<circle cx="325" cy="131" r="32" fill="#fff" stroke="#FB7185" stroke-width="8"/>'
-        '<circle cx="475" cy="131" r="32" fill="#fff" stroke="#FB7185" stroke-width="8"/>'
-        '<circle cx="368" cy="208" r="9" fill="#3F3F46"/><circle cx="432" cy="208" r="9" fill="#3F3F46"/>'
-        '<ellipse cx="350" cy="231" rx="14" ry="8" fill="#FDA4AF"/><ellipse cx="450" cy="231" rx="14" ry="8" fill="#FDA4AF"/>'
-        '<text x="248" y="348" fill="#E11D48" font-size="26" font-weight="900" font-family="sans-serif">POP-UP &amp; HAPPY MEAL</text></svg>'
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#EEF2FF"/>'
+        '<circle cx="170" cy="110" r="85" fill="#A5B4FC" opacity="0.45"/><circle cx="640" cy="340" r="110" fill="#C7D2FE" opacity="0.4"/>'
+        '<circle cx="400" cy="216" r="105" fill="#fff" stroke="#818CF8" stroke-width="8"/>'
+        '<circle cx="325" cy="131" r="32" fill="#fff" stroke="#818CF8" stroke-width="8"/>'
+        '<circle cx="475" cy="131" r="32" fill="#fff" stroke="#818CF8" stroke-width="8"/><circle cx="368" cy="208" r="9" fill="#3F3F46"/>'
+        '<circle cx="432" cy="208" r="9" fill="#3F3F46"/><ellipse cx="350" cy="231" rx="14" ry="8" fill="#A5B4FC"/>'
+        '<ellipse cx="450" cy="231" rx="14" ry="8" fill="#A5B4FC"/>'
+        '<text x="248" y="348" fill="#4F46E5" font-size="26" font-weight="900" font-family="sans-serif">POP-UP &amp; HAPPY MEAL</text></svg>'
     ),
     "interstellar": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#030712"/>'
-        '<ellipse cx="400" cy="225" rx="280" ry="38" fill="none" stroke="#F59E0B" stroke-width="14" opacity="0.85"/>'
-        '<ellipse cx="400" cy="225" rx="220" ry="26" fill="none" stroke="#FDE68A" stroke-width="6" opacity="0.9"/>'
-        '<circle cx="400" cy="225" r="92" fill="#000" stroke="#FBBF24" stroke-width="5"/>'
-        '<circle cx="130" cy="90" r="2.5" fill="#fff"/><circle cx="670" cy="120" r="2" fill="#fff"/>'
-        '<circle cx="210" cy="360" r="2" fill="#fff"/><circle cx="630" cy="350" r="3" fill="#fff"/>'
-        '<text x="48" y="428" fill="#FDE68A" font-size="22" font-weight="700" font-family="sans-serif">SPACE SCI-FI MASTERPIECE</text></svg>'
+        '<ellipse cx="400" cy="225" rx="280" ry="38" fill="none" stroke="#6366F1" stroke-width="14" opacity="0.85"/>'
+        '<ellipse cx="400" cy="225" rx="220" ry="26" fill="none" stroke="#C7D2FE" stroke-width="6" opacity="0.9"/>'
+        '<circle cx="400" cy="225" r="92" fill="#000" stroke="#818CF8" stroke-width="5"/><circle cx="130" cy="90" r="2.5" fill="#fff"/>'
+        '<circle cx="670" cy="120" r="2" fill="#fff"/><circle cx="210" cy="360" r="2" fill="#fff"/><circle cx="630" cy="350" r="3" fill="#fff"/>'
+        '<text x="48" y="428" fill="#C7D2FE" font-size="22" font-weight="700" font-family="sans-serif">SPACE SCI-FI MASTERPIECE</text></svg>'
     ),
     "palworld": (
-        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#064E3B"/><stop offset="60%" stop-color="#047857"/><stop offset="100%" stop-color="#0EA5E9"/></linearGradient></defs>'
-        '<rect width="800" height="450" fill="url(#g6)"/><circle cx="560" cy="220" r="120" fill="#34D399" opacity="0.25"/>'
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#064E3B"/>'
+        '<circle cx="560" cy="220" r="120" fill="#34D399" opacity="0.25"/>'
         '<path d="M0 320 L180 210 L350 310 L540 170 L800 320 L800 450 L0 450 Z" fill="#065F46"/>'
         '<rect x="65" y="196" width="210" height="58" rx="12" fill="#10B981"/>'
         '<text x="92" y="234" fill="#fff" font-size="28" font-weight="900" font-family="sans-serif">FREE WEEKEND</text>'
         '<text x="68" y="300" fill="#D1FAE5" font-size="44" font-weight="900" font-family="sans-serif">STEAM -30%</text></svg>'
     ),
     "cinema": (
-        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#0B0A1F"/><stop offset="55%" stop-color="#2A1730"/><stop offset="100%" stop-color="#4A1D1D"/></linearGradient></defs>'
-        '<rect width="800" height="450" fill="url(#g7)"/><circle cx="690" cy="80" r="130" fill="#F59E0B" opacity="0.14"/>'
-        '<circle cx="110" cy="380" r="120" fill="#E11D48" opacity="0.16"/>'
-        '<g transform="rotate(-8 400 225)"><rect x="230" y="130" width="360" height="190" rx="16" fill="#F6EFDF"/>'
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B0A1F"/>'
+        '<circle cx="690" cy="80" r="130" fill="#6366F1" opacity="0.14"/><circle cx="110" cy="380" r="120" fill="#4F46E5" opacity="0.16"/>'
+        '<g transform="rotate(-8 400 225)"><rect x="230" y="130" width="360" height="190" rx="16" fill="#EEF2FF"/>'
         '<rect x="252" y="152" width="316" height="146" rx="8" fill="none" stroke="#0B0A1F" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="10 8"/>'
-        '<circle cx="230" cy="225" r="22" fill="url(#g7)"/><circle cx="590" cy="225" r="22" fill="url(#g7)"/>'
+        '<circle cx="230" cy="225" r="22" fill="#0B0A1F"/><circle cx="590" cy="225" r="22" fill="#0B0A1F"/>'
         '<text x="284" y="230" fill="#0B0A1F" font-size="40" font-weight="900" font-family="sans-serif">CGV 특전</text>'
-        '<text x="284" y="266" fill="#6B4A2E" font-size="19" font-weight="700" font-family="sans-serif">TICKET PERK 5 STEPS</text></g>'
-        '<text x="48" y="428" fill="#F6EFDF" font-size="20" font-weight="800" font-family="sans-serif">MOVIE PERK GUIDE</text></svg>'
+        '<text x="284" y="266" fill="#4F46E5" font-size="19" font-weight="700" font-family="sans-serif">TICKET PERK 5 STEPS</text></g>'
+        '<text x="48" y="428" fill="#EEF2FF" font-size="20" font-weight="800" font-family="sans-serif">MOVIE PERK GUIDE</text></svg>'
     ),
     "headset": (
-        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0%" stop-color="#0B1220"/><stop offset="60%" stop-color="#1E293B"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs>'
-        '<rect width="800" height="450" fill="url(#g8)"/><circle cx="400" cy="238" r="158" fill="#E7B952" opacity="0.10"/>'
-        '<path d="M290 250 A 110 110 0 0 1 510 250" fill="none" stroke="#E7B952" stroke-width="18" stroke-linecap="round"/>'
-        '<rect x="256" y="234" width="62" height="108" rx="26" fill="#E7B952"/>'
-        '<rect x="482" y="234" width="62" height="108" rx="26" fill="#E7B952"/>'
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B1220"/>'
+        '<circle cx="400" cy="238" r="158" fill="#818CF8" opacity="0.10"/>'
+        '<path d="M290 250 A 110 110 0 0 1 510 250" fill="none" stroke="#818CF8" stroke-width="18" stroke-linecap="round"/>'
+        '<rect x="256" y="234" width="62" height="108" rx="26" fill="#818CF8"/><rect x="482" y="234" width="62" height="108" rx="26" fill="#818CF8"/>'
         '<circle cx="287" cy="288" r="10" fill="#0B1220"/><circle cx="513" cy="288" r="10" fill="#0B1220"/>'
-        '<text x="48" y="400" fill="#E7B952" font-size="25" font-weight="800" font-family="sans-serif">FROM 69,000 KRW</text>'
+        '<text x="48" y="400" fill="#818CF8" font-size="25" font-weight="800" font-family="sans-serif">FROM 69,000 KRW</text>'
         '<text x="48" y="428" fill="#CBD5E1" font-size="19" font-weight="600" font-family="sans-serif">WIRELESS · 배터리 120시간</text></svg>'
     ),
-    # ── 새 포스터 ──
-    "blackdesert": poster("blackdesert", "#0B0B10", "#3B2A18", "#E7B952", "scythe", "검은사막", "각성 에이전트 · 업데이트 완료"),
-    "sllwinter": poster("sllwinter", "#0A1024", "#1E3A8A", "#60A5FA", "trophy", "SLL WINTER", "4강 12/22~23 · 결승 12/27"),
-    "tga": poster("tga", "#140B2E", "#4C1D95", "#FBBF24", "gift", "GTA 6", "TGA 2026 · 8관왕"),
-    "epic": poster("epic", "#04121A", "#0E7490", "#F59E0B", "anchor", "스팀 겨울세일", "12/18 03:00 · 18일간"),
-    "sandrock": poster("sandrock", "#2A1608", "#B45309", "#FDE68A", "wrench", "샌드락", "에픽 무료 · 24시간"),
-    "plateup": poster("plateup", "#2B1208", "#B45309", "#FDE68A", "plate", "플레이트업!", "에픽 무료 · 24시간"),
-    "resist": poster("resist", "#140A1F", "#7C2D5E", "#F9A8D4", "clone", "1000xRESIST", "에픽 무료 · 24시간 · 한국 잠김"),
-    "graveyard": poster("graveyard", "#0E1A12", "#3F5D3A", "#D8E8B0", "tombstone", "그레이브야드 키퍼", "에픽 무료 · 24시간 · 한국어"),
-    "gift_drama": poster("gift_drama", "#0B132B", "#1E3A8A", "#FDE68A", "baseball", "기프트", "tvN 토일 · 12부작"),
-    "sacred_jewel": poster("sacred_jewel", "#1C1917", "#78350F", "#FCD34D", "jewel", "신의 구슬", "JTBC · 14부작"),
-    "second_signal": poster("second_signal", "#090D16", "#1E293B", "#F59E0B", "signal", "두번째 시그널", "tvN 월화 · 8부작"),
-    "tantara": poster("tantara", "#1A0B14", "#831843", "#FBCFE8", "mic", "천천히 강렬하게", "파트2 12/18 · 파트3 12/25"),
-    "family_plan": poster("family_plan", "#0F172A", "#115E59", "#5EEAD4", "family", "가족계획 2", "쿠팡플레이 · 12/18"),
-    "your_ground": poster("your_ground", "#0B1220", "#1D4ED8", "#93C5FD", "baseball", "너의 그라운드", "MBC 금토 · 12/25"),
-    "dune3": poster("dune3", "#1A1206", "#C2410C", "#FDE68A", "dunes", "듄: 파트 3", "12/16 개봉 · IMAX 3주 독점"),
-    "doomsday": poster("doomsday", "#0B0F19", "#7F1D1D", "#F87171", "mask", "둠스데이", "12/16 개봉 · 인피니티 비전"),
-    "cross2": poster("cross2", "#0B0A1F", "#9F1239", "#FDA4AF", "cross", "크로스 2", "넷플릭스 · 12/25"),
-    "hope": poster("hope", "#10130F", "#14532D", "#FDE047", "forest", "호프", "나홍진 · 12/9 넷플릭스"),
-    "kusuriya": poster("kusuriya", "#141A12", "#3F6212", "#D9F99D", "bottle", "약사의 혼잣말", "극장판 · 국내 1월"),
-    "cyberpunk": poster("cyberpunk", "#0B0614", "#6D28D9", "#22D3EE", "city", "나이트 시티", "2027 · 8편 옴니버스"),
-    "changu": poster("changu", "#2A1B3D", "#9D174D", "#FDE68A", "star", "짱구 극장판", "12/3 개봉 · 100분"),
-    "genshin73": poster("genshin73", "#0D1B3E", "#1E40AF", "#93C5FD", "snowflake", "원신 7.3", "12/16 업데이트 · 아나스타샤·다니카"),
-    "hsr48": poster("hsr48", "#1A0B2E", "#4C1D95", "#F0ABFC", "film", "스타레일 4.8", "12/23 업데이트 · ZZZ 콜라보"),
-    "wuwa40": poster("wuwa40", "#1C1917", "#B45309", "#FDE68A", "dunes", "명조 4.0", "12/20 사전 다운로드 · 12/22 점검"),
-    "lostark": poster("lostark", "#0B1220", "#7C2D12", "#FDBA74", "trophy", "로스트아크", "12/19 16:40 · 신들의 전쟁"),
-    "maple": poster("maple", "#1F0A0A", "#B91C1C", "#FDE68A", "star", "메이플 겨울", "12/17 · 최고 레벨 350"),
-    "loveactually": poster("loveactually", "#2B0B14", "#9F1239", "#FECDD3", "heart", "러브 액츄얼리", "12/23 재개봉 · 130분"),
-    "spyfamily": poster("spyfamily", "#101820", "#14532D", "#86EFAC", "mask", "SPY×FAMILY", "12/16~1/6 · 합정·부산"),
-    "angelsegg": poster("angelsegg", "#07131C", "#0E4F5C", "#A5F3FC", "egg", "천사의 알 4K", "12/30 개봉 · GV 12/23"),
-    "jumpfesta": poster("jumpfesta", "#1A0A0A", "#B91C1C", "#FCA5A5", "trophy", "점프페스타 2027", "12/19~20 · 무료 생중계"),
-    "jujutsu": poster("jujutsu", "#120B1A", "#3B0764", "#D8B4FE", "book", "주술회전 전시회", "홍대 덕스 · ~2027-02-28"),
-    "kratea": poster("kratea", "#1A0B0B", "#7F1D1D", "#F3B14B", "blade", "크라테야", "12/21 06:00 오픈 · 입문 85,500"),
+    "blackdesert": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B0B10"/>'
+        '<circle cx="668" cy="112" r="158" fill="#818CF8" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#818CF8" opacity="0.09"/>'
+        '<g transform="translate(612,206) rotate(-14)"><path d="M-86 132 L14 -104" stroke="#818CF8" stroke-width="14" stroke-linecap="round" fill="none"/>'
+        '<path d="M14 -104 q96 6 122 84 q-88 -36 -146 -22 z" fill="#818CF8" opacity="0.9"/><circle cx="14" cy="-104" r="12" fill="#fff" opacity="0.85"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">검은사막</text>'
+        '<text x="66" y="336" fill="#818CF8" font-size="19" font-weight="700" font-family="sans-serif">각성 에이전트 · 업데이트 완료</text></svg>'
+    ),
+    "sllwinter": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0A1024"/>'
+        '<circle cx="668" cy="112" r="158" fill="#60A5FA" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#60A5FA" opacity="0.09"/>'
+        '<g transform="translate(612,202)"><path d="M-70 -70 h140 v40 a70 70 0 0 1 -140 0 z" fill="none" stroke="#60A5FA" stroke-width="12"/>'
+        '<path d="M-70 -54 h-34 a34 34 0 0 0 34 44 M70 -54 h34 a34 34 0 0 1 -34 44" fill="none" stroke="#60A5FA" stroke-width="10"/>'
+        '<rect x="-8" y="40" width="16" height="44" fill="#60A5FA"/><rect x="-52" y="84" width="104" height="16" rx="8" fill="#60A5FA"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">SLL WINTER</text>'
+        '<text x="66" y="336" fill="#60A5FA" font-size="19" font-weight="700" font-family="sans-serif">4강 12/22~23 · 결승 12/27</text></svg>'
+    ),
+    "tga": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#140B2E"/>'
+        '<circle cx="668" cy="112" r="158" fill="#818CF8" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#818CF8" opacity="0.09"/>'
+        '<g transform="translate(612,204)"><rect x="-90" y="-24" width="180" height="116" rx="10" fill="none" stroke="#818CF8" stroke-width="12"/>'
+        '<rect x="-104" y="-62" width="208" height="40" rx="8" fill="none" stroke="#818CF8" stroke-width="12"/>'
+        '<path d="M0 -62 v154 M-46 -62 q-40 -8 -34 -40 q34 -6 34 40 M46 -62 q40 -8 34 -40 q-34 -6 -34 40" fill="none" stroke="#818CF8" stroke-width="10"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">GTA 6</text>'
+        '<text x="66" y="336" fill="#818CF8" font-size="19" font-weight="700" font-family="sans-serif">TGA 2026 · 8관왕</text></svg>'
+    ),
+    "epic": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#04121A"/>'
+        '<circle cx="668" cy="112" r="158" fill="#6366F1" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#6366F1" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><circle cx="0" cy="-74" r="22" fill="none" stroke="#6366F1" stroke-width="12"/>'
+        '<path d="M0 -52 v158 M-42 106 q42 34 84 0" fill="none" stroke="#6366F1" stroke-width="12"/>'
+        '<path d="M-58 -18 h116" stroke="#6366F1" stroke-width="12" stroke-linecap="round"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">스팀 겨울세일</text>'
+        '<text x="66" y="336" fill="#6366F1" font-size="19" font-weight="700" font-family="sans-serif">12/18 03:00 · 18일간</text></svg>'
+    ),
+    "sandrock": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#C7D2FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C7D2FE" opacity="0.09"/>'
+        '<g transform="translate(612,206) rotate(-18)"><path d="M-28 96 L96 -28" stroke="#C7D2FE" stroke-width="26" stroke-linecap="round"/>'
+        '<path d="M78 -46 a44 44 0 1 0 46 -46 l-22 22 l-24 -24 z" fill="#C7D2FE"/>'
+        '<path d="M-102 -104 a44 44 0 1 1 46 46 l-22 -22 l-24 24 z" fill="#C7D2FE" opacity="0.75"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">샌드락</text>'
+        '<text x="66" y="336" fill="#C7D2FE" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간</text></svg>'
+    ),
+    "plateup": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#C7D2FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C7D2FE" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><ellipse cx="0" cy="86" rx="150" ry="24" fill="none" stroke="#C7D2FE" stroke-width="10"/>'
+        '<path d="M-104 74 a104 76 0 0 1 208 0 z" fill="#C7D2FE" opacity="0.92"/><circle cx="0" cy="-14" r="16" fill="#C7D2FE"/>'
+        '<path d="M-128 56 a140 96 0 0 1 54 -78" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.35"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">플레이트업!</text>'
+        '<text x="66" y="336" fill="#C7D2FE" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간</text></svg>'
+    ),
+    "resist": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#140A1F"/>'
+        '<circle cx="668" cy="112" r="158" fill="#F9A8D4" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#F9A8D4" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><circle r="136" fill="#F9A8D4" opacity="0.10"/>'
+        '<circle cx="0" cy="-56" r="46" fill="none" stroke="#F9A8D4" stroke-width="10"/>'
+        '<circle cx="-56" cy="44" r="46" fill="none" stroke="#F9A8D4" stroke-width="10" opacity="0.85"/>'
+        '<circle cx="56" cy="44" r="46" fill="none" stroke="#F9A8D4" stroke-width="10" opacity="0.85"/><circle cx="0" cy="10" r="13" fill="#F9A8D4"/>'
+        '<path d="M0 -10 L0 -56 M-30 22 L-56 44 M30 22 L56 44" stroke="#F9A8D4" stroke-width="6" opacity="0.6"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">1000xRESIST</text>'
+        '<text x="66" y="336" fill="#F9A8D4" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국 잠김</text></svg>'
+    ),
+    "graveyard": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0E1A12"/>'
+        '<circle cx="668" cy="112" r="158" fill="#D8E8B0" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#D8E8B0" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><path d="M-78 118 v-118 a78 78 0 0 1 156 0 v118 z" fill="none" stroke="#D8E8B0" stroke-width="12"/>'
+        '<path d="M0 -52 v92 M-34 -18 h68" stroke="#D8E8B0" stroke-width="12" stroke-linecap="round"/>'
+        '<path d="M-132 118 h264" stroke="#D8E8B0" stroke-width="10" stroke-linecap="round" opacity="0.7"/>'
+        '<circle cx="-102" cy="86" r="14" fill="#D8E8B0" opacity="0.5"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">그레이브야드 키퍼</text>'
+        '<text x="66" y="336" fill="#D8E8B0" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
+    ),
+    "gift_drama": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B132B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#C7D2FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C7D2FE" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><circle r="96" fill="none" stroke="#C7D2FE" stroke-width="12"/>'
+        '<path d="M-58 -76 q34 38 0 76 q-34 38 0 76" fill="none" stroke="#C7D2FE" stroke-width="8" opacity="0.75"/>'
+        '<path d="M58 -76 q-34 38 0 76 q34 38 0 76" fill="none" stroke="#C7D2FE" stroke-width="8" opacity="0.75"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">기프트</text>'
+        '<text x="66" y="336" fill="#C7D2FE" font-size="19" font-weight="700" font-family="sans-serif">tvN 토일 · 12부작</text></svg>'
+    ),
+    "sacred_jewel": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><path d="M0 -96 L92 -20 L0 118 L-92 -20 Z" fill="none" stroke="#A5B4FC" stroke-width="12"/>'
+        '<path d="M0 -96 L0 118 M-92 -20 L92 -20 M-46 -58 L46 -58" stroke="#A5B4FC" stroke-width="6" opacity="0.6"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">신의 구슬</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">JTBC · 14부작</text></svg>'
+    ),
+    "second_signal": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#090D16"/>'
+        '<circle cx="668" cy="112" r="158" fill="#6366F1" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#6366F1" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><circle r="132" fill="none" stroke="#6366F1" stroke-width="3" opacity="0.2"/>'
+        '<circle r="90" fill="none" stroke="#6366F1" stroke-width="4" opacity="0.4"/>'
+        '<circle r="48" fill="none" stroke="#6366F1" stroke-width="6" opacity="0.75"/><rect x="-18" y="-66" width="36" height="86" rx="8" fill="#6366F1"/>'
+        '<rect x="-6" y="-108" width="12" height="46" rx="4" fill="#6366F1"/>'
+        '<path d="M-30 34 l-14 40 M30 34 l14 40" stroke="#6366F1" stroke-width="8" stroke-linecap="round"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">두번째 시그널</text>'
+        '<text x="66" y="336" fill="#6366F1" font-size="19" font-weight="700" font-family="sans-serif">tvN 월화 · 8부작</text></svg>'
+    ),
+    "tantara": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#FBCFE8" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#FBCFE8" opacity="0.09"/>'
+        '<g transform="translate(612,200)"><rect x="-34" y="-96" width="68" height="150" rx="34" fill="none" stroke="#FBCFE8" stroke-width="12"/>'
+        '<path d="M56 -80 l70 40 M56 -40 l70 40" stroke="#FBCFE8" stroke-width="8" stroke-linecap="round" opacity="0.7"/>'
+        '<path d="M0 56 v46 M-40 102 h80" stroke="#FBCFE8" stroke-width="10" stroke-linecap="round"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">천천히 강렬하게</text>'
+        '<text x="66" y="336" fill="#FBCFE8" font-size="19" font-weight="700" font-family="sans-serif">파트2 12/18 · 파트3 12/25</text></svg>'
+    ),
+    "family_plan": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0F172A"/>'
+        '<circle cx="668" cy="112" r="158" fill="#5EEAD4" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#5EEAD4" opacity="0.09"/>'
+        '<g transform="translate(612,204)"><rect x="-90" y="-24" width="180" height="116" rx="10" fill="none" stroke="#5EEAD4" stroke-width="12"/>'
+        '<rect x="-104" y="-62" width="208" height="40" rx="8" fill="none" stroke="#5EEAD4" stroke-width="12"/>'
+        '<path d="M0 -62 v154 M-46 -62 q-40 -8 -34 -40 q34 -6 34 40 M46 -62 q40 -8 34 -40 q-34 -6 -34 40" fill="none" stroke="#5EEAD4" stroke-width="10"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">가족계획 2</text>'
+        '<text x="66" y="336" fill="#5EEAD4" font-size="19" font-weight="700" font-family="sans-serif">쿠팡플레이 · 12/18</text></svg>'
+    ),
+    "your_ground": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B1220"/>'
+        '<circle cx="668" cy="112" r="158" fill="#93C5FD" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#93C5FD" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><circle r="96" fill="none" stroke="#93C5FD" stroke-width="12"/>'
+        '<path d="M-58 -76 q34 38 0 76 q-34 38 0 76" fill="none" stroke="#93C5FD" stroke-width="8" opacity="0.75"/>'
+        '<path d="M58 -76 q-34 38 0 76 q34 38 0 76" fill="none" stroke="#93C5FD" stroke-width="8" opacity="0.75"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">너의 그라운드</text>'
+        '<text x="66" y="336" fill="#93C5FD" font-size="19" font-weight="700" font-family="sans-serif">MBC 금토 · 12/25</text></svg>'
+    ),
+    "dune3": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#C7D2FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C7D2FE" opacity="0.09"/><g>'
+        '<circle cx="628" cy="140" r="66" fill="#C7D2FE" opacity="0.9"/>'
+        '<path d="M380 330 q120 -86 250 -6 q110 62 170 10 L800 450 L380 450 Z" fill="#C7D2FE" opacity="0.18"/>'
+        '<path d="M330 380 q150 -96 300 0 q80 46 170 -6 L800 450 L330 450 Z" fill="#C7D2FE" opacity="0.3"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">듄: 파트 3</text>'
+        '<text x="66" y="336" fill="#C7D2FE" font-size="19" font-weight="700" font-family="sans-serif">12/16 개봉 · IMAX 3주 독점</text></svg>'
+    ),
+    "doomsday": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B0F19"/>'
+        '<circle cx="668" cy="112" r="158" fill="#818CF8" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#818CF8" opacity="0.09"/>'
+        '<g transform="translate(612,206)">'
+        '<path d="M-86 -70 q86 -34 172 0 q-6 106 -86 152 q-80 -46 -86 -152 z" fill="none" stroke="#818CF8" stroke-width="12"/>'
+        '<path d="M-52 -18 l44 26 M52 -18 l-44 26" stroke="#818CF8" stroke-width="10" stroke-linecap="round"/>'
+        '<path d="M-26 68 q26 14 52 0" fill="none" stroke="#818CF8" stroke-width="8" stroke-linecap="round"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">둠스데이</text>'
+        '<text x="66" y="336" fill="#818CF8" font-size="19" font-weight="700" font-family="sans-serif">12/16 개봉 · 인피니티 비전</text></svg>'
+    ),
+    "cross2": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B0A1F"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><rect x="-118" y="-22" width="236" height="44" rx="12" fill="#A5B4FC" transform="rotate(24)"/>'
+        '<rect x="-118" y="-22" width="236" height="44" rx="12" fill="#A5B4FC" transform="rotate(-24)"/><circle r="22" fill="#0B0A1F"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">크로스 2</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">넷플릭스 · 12/25</text></svg>'
+    ),
+    "hope": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#10130F"/>'
+        '<circle cx="668" cy="112" r="158" fill="#C7D2FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C7D2FE" opacity="0.09"/>'
+        '<g transform="translate(612,196)"><path d="M-110 110 L-56 -10 L-2 110 Z" fill="#C7D2FE" opacity="0.55"/>'
+        '<path d="M-30 110 L38 -70 L106 110 Z" fill="#C7D2FE" opacity="0.8"/><circle cx="104" cy="-70" r="26" fill="#C7D2FE" opacity="0.6"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">호프</text>'
+        '<text x="66" y="336" fill="#C7D2FE" font-size="19" font-weight="700" font-family="sans-serif">나홍진 · 12/9 넷플릭스</text></svg>'
+    ),
+    "kusuriya": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#141A12"/>'
+        '<circle cx="668" cy="112" r="158" fill="#D9F99D" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#D9F99D" opacity="0.09"/>'
+        '<g transform="translate(612,200)"><rect x="-44" y="-30" width="88" height="140" rx="16" fill="none" stroke="#D9F99D" stroke-width="12"/>'
+        '<rect x="-18" y="-86" width="36" height="60" rx="8" fill="none" stroke="#D9F99D" stroke-width="10"/>'
+        '<path d="M-74 44 h148" stroke="#D9F99D" stroke-width="6" opacity="0.5"/><circle cx="0" cy="66" r="16" fill="#D9F99D"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">약사의 혼잣말</text>'
+        '<text x="66" y="336" fill="#D9F99D" font-size="19" font-weight="700" font-family="sans-serif">극장판 · 국내 1월</text></svg>'
+    ),
+    "cyberpunk": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B0614"/>'
+        '<circle cx="668" cy="112" r="158" fill="#22D3EE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#22D3EE" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><rect x="-130" y="-30" width="52" height="150" fill="#22D3EE" opacity="0.55"/>'
+        '<rect x="-56" y="-90" width="56" height="210" fill="#22D3EE" opacity="0.8"/>'
+        '<rect x="22" y="-50" width="48" height="170" fill="#22D3EE" opacity="0.6"/>'
+        '<rect x="88" y="-110" width="44" height="230" fill="#22D3EE" opacity="0.4"/>'
+        '<path d="M-26 -90 v-40 M-26 -130 h40" stroke="#22D3EE" stroke-width="6" opacity="0.9"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">나이트 시티</text>'
+        '<text x="66" y="336" fill="#22D3EE" font-size="19" font-weight="700" font-family="sans-serif">2027 · 8편 옴니버스</text></svg>'
+    ),
+    "changu": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#2A1B3D"/>'
+        '<circle cx="668" cy="112" r="158" fill="#C7D2FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C7D2FE" opacity="0.09"/>'
+        '<g transform="translate(612,200)">'
+        '<path d="M0 -104 l30 70 l76 6 l-58 50 l18 74 l-66 -42 l-66 42 l18 -74 l-58 -50 l76 -6 z" fill="#C7D2FE" opacity="0.9"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">짱구 극장판</text>'
+        '<text x="66" y="336" fill="#C7D2FE" font-size="19" font-weight="700" font-family="sans-serif">12/3 개봉 · 100분</text></svg>'
+    ),
+    "genshin73": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0D1B3E"/>'
+        '<circle cx="668" cy="112" r="158" fill="#93C5FD" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#93C5FD" opacity="0.09"/>'
+        '<g transform="translate(612,206)" stroke="#93C5FD" stroke-linecap="round" fill="none">'
+        '<path d="M0 -112 V112 M-97 -56 L97 56 M-97 56 L97 -56" stroke-width="10"/>'
+        '<path d="M-30 -84 L0 -54 L30 -84 M-30 84 L0 54 L30 84 M-82 -22 L-48 -28 M82 22 L48 28 M-82 22 L-48 28 M82 -22 L48 -28" stroke-width="7" opacity="0.8"/>'
+        '</g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">원신 7.3</text>'
+        '<text x="66" y="336" fill="#93C5FD" font-size="19" font-weight="700" font-family="sans-serif">12/16 업데이트 · 아나스타샤·다니카</text></svg>'
+    ),
+    "hsr48": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1A0B2E"/>'
+        '<circle cx="668" cy="112" r="158" fill="#F0ABFC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#F0ABFC" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><rect x="-130" y="-80" width="260" height="160" rx="16" fill="none" stroke="#F0ABFC" stroke-width="12"/>'
+        '<path d="M-98 -50 v100 M98 -50 v100" stroke="#F0ABFC" stroke-width="5" opacity="0.45"/>'
+        '<path d="M-34 -34 l72 34 l-72 34 z" fill="#F0ABFC" opacity="0.9"/><circle cx="-98" cy="-30" r="7" fill="#F0ABFC"/>'
+        '<circle cx="-98" cy="0" r="7" fill="#F0ABFC"/><circle cx="-98" cy="30" r="7" fill="#F0ABFC"/><circle cx="98" cy="-30" r="7" fill="#F0ABFC"/>'
+        '<circle cx="98" cy="0" r="7" fill="#F0ABFC"/><circle cx="98" cy="30" r="7" fill="#F0ABFC"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">스타레일 4.8</text>'
+        '<text x="66" y="336" fill="#F0ABFC" font-size="19" font-weight="700" font-family="sans-serif">12/23 업데이트 · ZZZ 콜라보</text></svg>'
+    ),
+    "wuwa40": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#C7D2FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C7D2FE" opacity="0.09"/><g>'
+        '<circle cx="628" cy="140" r="66" fill="#C7D2FE" opacity="0.9"/>'
+        '<path d="M380 330 q120 -86 250 -6 q110 62 170 10 L800 450 L380 450 Z" fill="#C7D2FE" opacity="0.18"/>'
+        '<path d="M330 380 q150 -96 300 0 q80 46 170 -6 L800 450 L330 450 Z" fill="#C7D2FE" opacity="0.3"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">명조 4.0</text>'
+        '<text x="66" y="336" fill="#C7D2FE" font-size="19" font-weight="700" font-family="sans-serif">12/20 사전 다운로드 · 12/22 점검</text></svg>'
+    ),
+    "lostark": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B1220"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,202)"><path d="M-70 -70 h140 v40 a70 70 0 0 1 -140 0 z" fill="none" stroke="#A5B4FC" stroke-width="12"/>'
+        '<path d="M-70 -54 h-34 a34 34 0 0 0 34 44 M70 -54 h34 a34 34 0 0 1 -34 44" fill="none" stroke="#A5B4FC" stroke-width="10"/>'
+        '<rect x="-8" y="40" width="16" height="44" fill="#A5B4FC"/><rect x="-52" y="84" width="104" height="16" rx="8" fill="#A5B4FC"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">로스트아크</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/19 16:40 · 신들의 전쟁</text></svg>'
+    ),
+    "maple": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#C7D2FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C7D2FE" opacity="0.09"/>'
+        '<g transform="translate(612,200)">'
+        '<path d="M0 -104 l30 70 l76 6 l-58 50 l18 74 l-66 -42 l-66 42 l18 -74 l-58 -50 l76 -6 z" fill="#C7D2FE" opacity="0.9"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">메이플 겨울</text>'
+        '<text x="66" y="336" fill="#C7D2FE" font-size="19" font-weight="700" font-family="sans-serif">12/17 · 최고 레벨 350</text></svg>'
+    ),
+    "loveactually": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#FECDD3" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#FECDD3" opacity="0.09"/>'
+        '<g transform="translate(612,200)">'
+        '<path d="M0 88 C-104 20 -128 -44 -80 -84 C-44 -112 -8 -80 0 -48 C8 -80 44 -112 80 -84 C128 -44 104 20 0 88 Z" fill="#FECDD3" opacity="0.92"/>'
+        '<path d="M-52 -44 q8 -28 34 -30" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.55"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">러브 액츄얼리</text>'
+        '<text x="66" y="336" fill="#FECDD3" font-size="19" font-weight="700" font-family="sans-serif">12/23 재개봉 · 130분</text></svg>'
+    ),
+    "spyfamily": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#101820"/>'
+        '<circle cx="668" cy="112" r="158" fill="#86EFAC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#86EFAC" opacity="0.09"/>'
+        '<g transform="translate(612,206)">'
+        '<path d="M-86 -70 q86 -34 172 0 q-6 106 -86 152 q-80 -46 -86 -152 z" fill="none" stroke="#86EFAC" stroke-width="12"/>'
+        '<path d="M-52 -18 l44 26 M52 -18 l-44 26" stroke="#86EFAC" stroke-width="10" stroke-linecap="round"/>'
+        '<path d="M-26 68 q26 14 52 0" fill="none" stroke="#86EFAC" stroke-width="8" stroke-linecap="round"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">SPY×FAMILY</text>'
+        '<text x="66" y="336" fill="#86EFAC" font-size="19" font-weight="700" font-family="sans-serif">12/16~1/6 · 합정·부산</text></svg>'
+    ),
+    "angelsegg": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#07131C"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5F3FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5F3FC" opacity="0.09"/>'
+        '<g transform="translate(612,198)"><circle r="138" fill="#A5F3FC" opacity="0.10"/>'
+        '<ellipse cx="0" cy="0" rx="86" ry="112" fill="none" stroke="#A5F3FC" stroke-width="12"/>'
+        '<path d="M-32 -30 l26 26 l-24 28 l28 26" fill="none" stroke="#A5F3FC" stroke-width="7" opacity="0.75"/>'
+        '<circle cx="-24" cy="-58" r="18" fill="#A5F3FC" opacity="0.35"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">천사의 알 4K</text>'
+        '<text x="66" y="336" fill="#A5F3FC" font-size="19" font-weight="700" font-family="sans-serif">12/30 개봉 · GV 12/23</text></svg>'
+    ),
+    "jumpfesta": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,202)"><path d="M-70 -70 h140 v40 a70 70 0 0 1 -140 0 z" fill="none" stroke="#A5B4FC" stroke-width="12"/>'
+        '<path d="M-70 -54 h-34 a34 34 0 0 0 34 44 M70 -54 h34 a34 34 0 0 1 -34 44" fill="none" stroke="#A5B4FC" stroke-width="10"/>'
+        '<rect x="-8" y="40" width="16" height="44" fill="#A5B4FC"/><rect x="-52" y="84" width="104" height="16" rx="8" fill="#A5B4FC"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">점프페스타 2027</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/19~20 · 무료 생중계</text></svg>'
+    ),
+    "jujutsu": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#120B1A"/>'
+        '<circle cx="668" cy="112" r="158" fill="#D8B4FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#D8B4FE" opacity="0.09"/>'
+        '<g transform="translate(612,204)">'
+        '<path d="M-120 -70 q60 -26 120 0 q60 -26 120 0 v140 q-60 -26 -120 0 q-60 -26 -120 0 z" fill="none" stroke="#D8B4FE" stroke-width="12"/>'
+        '<path d="M0 -70 v140" stroke="#D8B4FE" stroke-width="8" opacity="0.7"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">주술회전 전시회</text>'
+        '<text x="66" y="336" fill="#D8B4FE" font-size="19" font-weight="700" font-family="sans-serif">홍대 덕스 · ~2027-02-28</text></svg>'
+    ),
+    "kratea": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/>'
+        '<circle cx="668" cy="112" r="158" fill="#818CF8" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#818CF8" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><circle r="136" fill="#818CF8" opacity="0.10"/>'
+        '<path d="M0 -126 L26 -64 L20 64 L0 104 L-20 64 L-26 -64 Z" fill="none" stroke="#818CF8" stroke-width="10"/>'
+        '<path d="M-64 46 Q0 84 64 46" fill="none" stroke="#818CF8" stroke-width="10" stroke-linecap="round"/>'
+        '<path d="M0 104 V138 M-30 138 H30" stroke="#818CF8" stroke-width="10" stroke-linecap="round"/><circle cx="0" cy="-92" r="10" fill="#818CF8"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">크라테야</text>'
+        '<text x="66" y="336" fill="#818CF8" font-size="19" font-weight="700" font-family="sans-serif">12/21 06:00 오픈 · 입문 85,500</text></svg>'
+    )
 }
-
-# family 아트가 없으므로 기본 gift 그림으로 대체하지 않고 간단한 가족 실루엣을 쓴다.
-POSTERS["family_plan"] = poster("family_plan", "#0F172A", "#115E59", "#5EEAD4", "gift", "가족계획 2", "쿠팡플레이 · 12/18")
 
 
 # ─────────────────────────── 콘텐츠 ───────────────────────────
@@ -605,7 +852,7 @@ ITEMS = [
         meta3Label="제작", meta3Val="노희경 극본 · 이윤정 연출 · 전 회차 청불",
         story="가난을 통과해 음악판에 발을 들인 여자와, 그 꿈을 지키려는 남자. 무대 조명이 뜨거울수록 사람 사이는 더 천천히 타들어갑니다.",
         desc="1960~80년대 한국 연예계를 배경으로 한 넷플릭스 시리즈예요. 22부작을 파트1(1~8화) 12/11, 파트2(9~15화) 12/18, 파트3(16~22화) 12/25에 나눠 공개하고, 세 파트 모두 오후 5시에 올라와요. 파트2는 9~15화 7편이 한 번에 공개됐고, 마지막 파트3(16~22화)가 12월 25일 오후 5시에 올라와요. 송혜교(민자)·공유(동구)·김설현·차승원·이하늬·나문희가 나오고, 노희경 작가가 쓰고 이윤정 감독이 연출했어요. 전 회차 청소년 관람불가예요.",
-        blogUrl=BLOG,
+        blogUrl=BLOG + "48",
     ),
     item(
         id="family_plan2", cat="drama", catLabel="📺 드라마", era="new",
@@ -1012,7 +1259,7 @@ KEYWORDS = {
     "poe2": "패스오브엑자일 피오이2 무료",
     "gta6_tga": "GTA6 지티에이 더게임어워드 TGA 수상",
     "gear_headset": "게이밍 헤드셋 무선 추천 가성비",
-    "tantara": "천천히강렬하게 넷플릭스 송혜교 공유 노희경",
+    "tantara": "천천히강렬하게 천천히강렬하게파트3 천천히강렬하게공개일 천천히강렬하게몇부작 넷플릭스 송혜교 공유 노희경",
     "family_plan2": "가족계획 배두나 백윤식 쿠팡플레이",
     "gift_drama": "기프트 김우빈 야구 웹툰 tvN",
     "sacred_jewel": "신의구슬 안보현 이성민 사극 JTBC",
@@ -1178,8 +1425,8 @@ BLOG_LINK = {
     "changu_movie": (CAT_ANIME, "애니 소식 더 보기 →"),
     # 팝업·전시 달력 (2026-12-20 17:08 개별 글 /46 발행 → 개별 글로 연결)
     "jujutsu_exhibition": (BLOG + "46", "주술회전 전시회 글 보기 →"),
-    # 아직 개별 글이 없는 드라마·영화 → 12월 총정리 허브
-    "tantara": (MONTH_HUB, "12월 총정리 보기 →"),
+    # 천천히 강렬하게 — 2026-12-21 17:11 /48 발행(파트3 25일 공개) → 개별 글로 연결
+    "tantara": (BLOG + "48", "천천히 강렬하게 글 보기 →"),
     "family_plan2": (MONTH_HUB, "12월 총정리 보기 →"),
     "gift_drama": (MONTH_HUB, "12월 총정리 보기 →"),
     "sacred_jewel": (MONTH_HUB, "12월 총정리 보기 →"),
