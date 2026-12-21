@@ -1,6 +1,6 @@
 # 오늘뭐봐 릴리스 서명 안내
 
-앱 ID `com.gamebebe.enterradar`, 현재 버전 **1.2.16 (versionCode 20)**.
+앱 ID `com.gamebebe.enterradar`, 현재 버전 **1.2.17 (versionCode 21)**.
 
 ## 키는 어디에 있나
 
