@@ -17,21 +17,23 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-21T12:10:00+09:00"
-VERSION = 20
+UPDATED_AT = "2026-12-21T13:05:00+09:00"
+VERSION = 21
+
+# v21: v1.2.16(20) 게시 확인 — latest_app_version_code 20 / "1.2.16" 반영 (자동 업데이트 안내 문구 갱신)
 
 # v20: v1.2.15(19) 게시 확인 — latest_app_version_code 19 / "1.2.15" 반영 (자동 업데이트 안내 문구 갱신)
 # v19: 마비노기 모바일 '적염의 군주: 크라테야'(12/21 06:00 입문·어려움 개방, /47) 추가 · 오늘의 픽 갱신 · 목록을 빌드 시점 기준
 #      오늘 시작 → 마감 임박 → 최신 이슈 순으로 자동 정렬(order_items: 앱 render()가 ITEMS 순서 그대로 그리기 때문)
 # v18: 에픽 4일차 무료 게임 그레이브야드 키퍼(Graveyard Keeper, 12/21 01:00~12/22 01:00 KST) — 한국 스토어 정상 수령·한국어 지원·공식 예고편, 다음 무료 '미스터리 게임 6'
 # v17: SLL WINTER 8강 최종전 결과(불밧따연타·팀운고트 정글 2:0 승) → 4강 4팀 확정, 4강 12/22~23 · 결승 12/27
-# 최신 앱 버전(v20, v1.2.15 게시 확인): 전면 UI 정리 — 필터 2단·배지 다이어트·상세 본문 문단 나누기·새 팔레트
+# 최신 앱 버전(v21, v1.2.16 게시 확인): 오늘의 픽 자동 슬라이드·매일 자정 자동 선정·화면/검색/찜 알림 전면 개선
 # - Play 스토어 Alpha 트랙에 '게시 완료'된 버전만 적는다. 아직 '검토 중'인 버전을 적으면
 #   사용자가 스토어에 가도 [업데이트] 버튼이 없어 헛걸음한다.
-# - 2026-12-21 12:09 Play Console 확인: 19 (1.2.15) '선택한 테스터에게 제공됩니다' (게시일 12/21 오전 11:52).
-LATEST_APP_VERSION_CODE = 19
-LATEST_APP_VERSION_NAME = "1.2.15"
-LATEST_APP_UPDATE_NOTE = "필터와 배지를 깔끔하게 정리하고 상세 설명을 읽기 좋게 나눈 새 버전이에요. '지금 업데이트'를 누르면 Play 스토어로 이동해요."
+# - 2026-12-21 13:02 Play Console 확인: 20 (1.2.16) '선택한 테스터에게 제공됩니다' (게시일 12/21 오후 1:01, 12:29 제출).
+LATEST_APP_VERSION_CODE = 20
+LATEST_APP_VERSION_NAME = "1.2.16"
+LATEST_APP_UPDATE_NOTE = "오늘의 픽 자동 슬라이드 · 매일 자정 자동 선정 · 화면/검색/찜 알림 전면 개선"
 
 # 카드 썸네일 이미지: docs/images/<id>.jpg (800x450 JPEG)
 IMG_BASE = "https://the0809cokr-ai.github.io/enter-radar/images/"
