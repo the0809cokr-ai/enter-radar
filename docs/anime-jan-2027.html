@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027년 1월 신작 애니 요일·OTT·속편 필터 | 게임베베</title>
+<meta name="description" content="2027년 1월 신작 애니 9편(원펀맨 3기 2쿨·마슐 3기·샹그릴라 프론티어 3기·사카모토 데이즈 2기 등)과 2월 공개 함정 1편을 요일·OTT·신작/속편으로 골라 보는 필터. 내 정주행 리스트를 담아 카톡·커뮤니티 공유용 텍스트로 복사하세요.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027년 1월 신작 애니 요일·OTT·속편 필터 | 게임베베">
+<meta property="og:description" content="요일·OTT·신작/속편으로 2027년 1월 신작 애니를 골라 보고, 내 정주행 리스트를 공유용 텍스트로 복사하세요.">
+<meta property="og:url" content="https://the0809cokr-ai.github.io/enter-radar/anime-jan-2027.html">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root{
+    /* 화이트 + 일렉트릭 인디고 플랫 — 그라데이션 0 · 주황/금색 0 */
+    --bg:#F8FAFC;--card:#FFFFFF;--card2:#F1F5F9;--line:#E2E8F0;
+    --indigo:#4F46E5;--indigo-strong:#3730A3;--indigo-soft:#EEF2FF;--indigo-line:#C7D2FE;
+    --txt:#0F172A;--sub:#475569;--muted:#64748B;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;background-color:var(--bg);
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Roboto,"Noto Sans KR",sans-serif;
+    font-size:15px;line-height:1.6;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important}
+  .wrap{width:100%;max-width:960px;margin:0 auto;padding:24px 16px 40px}
+
+  /* header */
+  .hero{padding:6px 2px 16px}
+  .brand{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--indigo)}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--indigo)}
+  h1{margin:14px 0 8px;font-size:clamp(26px,7vw,36px);line-height:1.24;font-weight:800;letter-spacing:-.03em;color:var(--txt)}
+  h1 .accent{display:block;color:var(--indigo)}
+  .lead{margin:0;font-size:13.5px;line-height:1.65;color:var(--sub)}
+  .toplink{
+    display:inline-block;max-width:100%;margin-top:12px;padding:9px 12px;border-radius:10px;
+    background:var(--indigo-soft);border:1px solid var(--indigo-line);color:var(--indigo-strong);
+    font-size:12.5px;font-weight:700;line-height:1.45;text-decoration:none;text-align:left;
+  }
+  .toplink:hover{background:#E0E7FF}
+
+  /* panels */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .panel-head h2{margin:0;font-size:15px;font-weight:800;color:var(--txt);letter-spacing:-.02em}
+  .reset{border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;font-family:inherit;line-height:1.2}
+  .reset:hover{border-color:var(--indigo-line);color:var(--indigo);background:var(--indigo-soft)}
+  .reset:disabled{opacity:.45;cursor:not-allowed}
+
+  /* filters */
+  .filter-group{margin-top:12px}
+  .filter-group:first-of-type{margin-top:10px}
+  .fg-label{font-size:12.5px;font-weight:800;color:var(--txt);letter-spacing:-.01em}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);color:var(--sub);
+    font-size:12.5px;font-weight:700;font-family:inherit;white-space:nowrap;cursor:pointer;flex:0 0 auto;line-height:1.2;
+  }
+  .chip .n{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chip:hover{border-color:var(--indigo-line);color:var(--indigo)}
+  .chip[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#FFFFFF}
+  .chip[aria-pressed="true"] .n{color:#E0E7FF}
+  .chip:disabled{opacity:.42;cursor:not-allowed}
+  .chip:disabled:hover{border-color:var(--line);color:var(--sub)}
+
+  .notice{
+    margin-top:13px;padding:11px 13px;border-radius:10px;background:var(--indigo-soft);
+    border:1px solid var(--indigo-line);border-left:4px solid var(--indigo);
+    font-size:12.3px;line-height:1.65;color:var(--sub);
+  }
+  .notice b{color:var(--indigo-strong);font-weight:800}
+  .notice p{margin:0 0 3px}
+  .notice p:last-child{margin-bottom:0}
+
+  /* list */
+  .list{margin-top:16px}
+  .list-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;margin:0 2px 9px}
+  .list-head h2{margin:0;font-size:15px;font-weight:800;color:var(--txt);letter-spacing:-.01em}
+  .list-head .sub{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .cards{display:grid;grid-template-columns:1fr;gap:10px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 11px;
+    min-width:0;display:flex;flex-direction:column;transition:border-color .15s,background-color .15s;
+  }
+  .card.picked{border-color:var(--indigo);background:var(--indigo-soft)}
+  .card-top{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:8px}
+  .tag{
+    display:inline-flex;align-items:center;font-size:11px;font-weight:700;line-height:1.2;
+    padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card2);color:var(--sub);white-space:nowrap;
+  }
+  .tag.day{background:var(--indigo);border-color:var(--indigo);color:#FFFFFF}
+  .tag.ok{background:var(--indigo-soft);border-color:var(--indigo-line);color:var(--indigo-strong)}
+  .card.picked .tag.ok{background:var(--card)}
+  .tag.trap{background:var(--card);border-style:dashed;border-color:var(--indigo-line);color:var(--indigo-strong)}
+  .card h3{margin:0;font-size:16.5px;font-weight:800;color:var(--txt);letter-spacing:-.02em;line-height:1.35}
+  .jp{margin:3px 0 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+  .when{margin:9px 0 0;font-size:14px;font-weight:800;color:var(--txt);line-height:1.4;font-variant-numeric:tabular-nums}
+  .when .sub24{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+  .mrow{display:flex;gap:7px;font-size:12.2px;line-height:1.6;color:var(--sub);margin-top:4px}
+  .mrow .mk{flex:0 0 auto;min-width:34px;color:var(--muted);font-weight:700}
+  .mrow .mv{min-width:0}
+  .note{margin:8px 0 0;font-size:12.3px;line-height:1.62;color:var(--sub)}
+  .note b{color:var(--indigo-strong);font-weight:800}
+  .pick{
+    margin-top:11px;padding-top:10px;border-top:1px dashed var(--line);
+    display:flex;align-items:center;gap:8px;cursor:pointer;
+    font-size:12.5px;font-weight:700;color:var(--indigo-strong);user-select:none;line-height:1.3;
+  }
+  .pick input{width:18px;height:18px;accent-color:var(--indigo);margin:0;flex:0 0 auto;cursor:pointer}
+  .card.picked .pick{border-top-color:var(--indigo-line)}
+
+  .empty{margin-top:10px;padding:22px 16px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--sub);font-size:13px;line-height:1.6;background:var(--card)}
+  .empty b{color:var(--indigo)}
+  .empty .reset{margin-top:10px}
+
+  /* my list */
+  .mylist{margin-top:14px}
+  .mylist h2 .count{
+    display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;margin-left:2px;
+    border-radius:999px;background:var(--indigo);color:#FFFFFF;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;vertical-align:1px;
+  }
+  .my-empty{margin:6px 0 0;font-size:12.3px;line-height:1.6;color:var(--sub)}
+  .my-empty b{color:var(--indigo-strong)}
+  .my-items{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .my-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:8px;background:var(--indigo-soft);border:1px solid var(--indigo-line);font-size:12px;font-weight:700;color:var(--indigo-strong);line-height:1.35}
+  .my-chip span{font-weight:600;color:var(--sub);font-size:11px}
+  .mylist .btn{margin-top:11px;width:100%}
+
+  /* buttons */
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-size:14.5px;font-weight:800;text-decoration:none;cursor:pointer;border:1px solid transparent;font-family:inherit;letter-spacing:-.01em;padding:0 14px;text-align:center;line-height:1.3}
+  .btn.primary{background:var(--indigo);color:#FFFFFF;border-color:var(--indigo)}
+  .btn.primary:hover{background:var(--indigo-strong);border-color:var(--indigo-strong)}
+  .btn.primary.copied{background:var(--indigo-strong);border-color:var(--indigo-strong);color:#FFFFFF}
+  .btn.primary:disabled{opacity:.42;cursor:not-allowed}
+  .btn.outline{background:var(--card);color:var(--indigo);border-color:var(--indigo-line)}
+  .btn.outline:hover{background:var(--indigo-soft)}
+  .copy-hint{margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+  .copy-hint b{color:var(--indigo)}
+
+  .actions{display:grid;gap:8px;margin-top:16px}
+  @media (min-width:600px){
+    .actions{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:640px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:380px){
+    .wrap{padding-left:12px;padding-right:12px}
+    .panel{padding:14px}
+    .card{padding:12px 12px 10px}
+    .chip{padding:0 10px;font-size:12px}
+  }
+
+  footer{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.7}
+  footer p{margin:0 0 3px}
+  footer a{color:var(--indigo);text-decoration:none;border-bottom:1px solid var(--indigo-line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand"><span class="dot"></span>게임베베 · 2027년 1월 신작 애니</div>
+    <h1>2027년 1월 신작 애니 <span class="accent">요일·OTT·속편 필터</span></h1>
+    <p class="lead">요일·OTT·신작/속편 칩으로 골라 보고, 보고 싶은 작품을 ‘내 정주행 리스트’에 담아 카톡·커뮤니티 공유용 텍스트로 한 번에 복사하세요.</p>
+    <a class="toplink" href="https://gamebebe.tistory.com/2" target="_blank" rel="noopener">📖 1월 편성·함정 정리 글(/2) 보러 가기 →</a>
+  </header>
+
+  <section class="panel" aria-label="요일·OTT·구분 필터">
+    <div class="panel-head">
+      <h2>🔎 필터</h2>
+      <button type="button" class="reset" id="resetFilter" hidden>필터 초기화</button>
+    </div>
+
+    <div class="filter-group">
+      <div class="fg-label">요일 <span style="font-weight:600;color:var(--muted);font-size:11.5px">— 한국 기준 방송 요일</span></div>
+      <div class="chips" id="dayChips" role="group" aria-label="요일 필터"></div>
+    </div>
+
+    <div class="filter-group">
+      <div class="fg-label">OTT</div>
+      <div class="chips" id="ottChips" role="group" aria-label="OTT 필터"></div>
+    </div>
+
+    <div class="filter-group">
+      <div class="fg-label">구분</div>
+      <div class="chips" id="typeChips" role="group" aria-label="신작·속편 필터"></div>
+    </div>
+
+    <div class="notice">
+      <p><b>⚠️ 24시 표기 주의</b> — 일본식 “1월 9일 24시”는 달력으로 <b>1월 10일 0시</b>예요. 이 페이지는 한국 기준 날짜·요일로 바꿔서 보여 줘요.</p>
+      <p><b>🍜 더 원피스는 1월이 아니에요</b> — 2027년 2월 4일(목) 넷플릭스 공개예요. 1월 편성에 끼워 두고 기다리면 안 되죠.</p>
+    </div>
+  </section>
+
+  <section class="panel mylist" aria-label="내 정주행 리스트">
+    <div class="panel-head">
+      <h2>🗂 내 정주행 리스트 <span class="count" id="myCount">0</span></h2>
+      <button type="button" class="reset" id="clearPicks" hidden>비우기</button>
+    </div>
+    <p class="my-empty" id="myEmpty">아직 담은 작품이 없어요. 아래 카드에서 <b>내 리스트에 담기</b>를 눌러 보세요.</p>
+    <div class="my-items" id="myItems" hidden></div>
+    <button type="button" class="btn primary" id="copyBtn">📋 공유용 텍스트 복사</button>
+    <p class="copy-hint" id="copyHint">담은 작품이 없으면 지금 필터에 보이는 작품 전체가 복사돼요. 복사문에는 정리 글 링크(<b>/2</b>)와 이 필터 링크가 같이 들어가요.</p>
+  </section>
+
+  <section class="list" aria-live="polite">
+    <div class="list-head">
+      <h2 id="listTitle">전체</h2>
+      <span class="sub" id="listSub"></span>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="empty" id="emptyState" hidden>
+      <p>😶 이 조건에 맞는 작품이 없어요.<br>다른 요일이나 <b>전체</b>로 바꿔 보세요.</p>
+      <button type="button" class="reset" id="emptyReset">필터 초기화</button>
+    </div>
+  </section>
+
+  <div class="actions">
+    <a class="btn primary" href="https://gamebebe.tistory.com/2" target="_blank" rel="noopener">📖 정리 글(/2) 보러 가기</a>
+    <a class="btn outline" href="https://gamebebe.tistory.com" target="_blank" rel="noopener">🏠 게임베베 홈</a>
+  </div>
+
+  <footer>
+    <p>기준: 2026.12.21 · 각 작품 공식 사이트 및 ORICON NEWS 「2027冬アニメ 一覧」(2026-12-21 16:47 갱신) 표기, 게임베베 /2 글 정리 기준</p>
+    <p>국내 OTT 편성은 확인된 작품(넷플릭스 2편)만 표기했고, 나머지는 ‘OTT 미정’이에요. 방송 시간은 방송사 사정으로 바뀔 수 있으니 첫 방송 전에 각 작품 공식 ON AIR 페이지를 한 번 더 확인하세요.</p>
+    <p><a href="https://gamebebe.tistory.com/2" target="_blank" rel="noopener">2027년 1월 신작 애니 날짜와 함정 정리</a> · <a href="https://gamebebe.tistory.com" target="_blank" rel="noopener">게임베베</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var TOOL_URL = 'https://the0809cokr-ai.github.io/enter-radar/anime-jan-2027.html';
+  var POST_URL = 'https://gamebebe.tistory.com/2';
+  var STORE_KEY = 'gamebebe-anime-jan-2027-picks';
+
+  var WORKS = [
+    {
+      id:'iruma', title:'입마군! 마피아편', jp:'魔入りました！入間くん if Episode of 魔フィア',
+      type:'신작', typeNote:'스핀오프', day:'월', dayBadge:'월 23:00',
+      dateText:'1월 4일(월) 23:00', jpDate:'',
+      station:'NHK 종합', ott:'unknown', ottDetail:'미정 (국내 편성 공지 미확인)',
+      note:'본편과 다른 <b>마피아 세계관 스핀오프</b> 신작이에요. NHK 종합, 월요일 밤 11시.',
+      trap:false, sort:20270104.23
+    },
+    {
+      id:'marriagetoxin', title:'마리지 톡신 2기', jp:'マリッジトキシン 第2期',
+      type:'속편', typeNote:'', day:'화', dayBadge:'화 23:00',
+      dateText:'1월 5일(화) 23:00', jpDate:'',
+      station:'후지TV 계열 (간사이TV 제작)', ott:'unknown', ottDetail:'미정 (국내 편성 공지 미확인)',
+      note:'결혼 상대를 찾는 <b>배틀 러브코미디</b>의 2기. 후지TV 계열, 화요일 밤 11시.',
+      trap:false, sort:20270105.23
+    },
+    {
+      id:'onepunch', title:'원펀맨 3기 2쿨', jp:'ワンパンマン 第3期 第2クール',
+      type:'속편', typeNote:'', day:'토', dayBadge:'토 23:00',
+      dateText:'1월 9일(토) 23:00', jpDate:'',
+      station:'테레비도쿄 계열 6국', ott:'unknown', ottDetail:'미정 (국내 편성 공지 미확인)',
+      note:'1월 가장 먼저 시작하는 화제작. 3기 1쿨은 이미 지나갔으니 <b>2쿨부터 보면 사이타마가 왜 또 그 표정인지 모르는 채</b> 시즌이 끝나요.',
+      trap:false, sort:20270109.23
+    },
+    {
+      id:'akane', title:'아카네 이야기 2기', jp:'あかね噺 第2期',
+      type:'속편', typeNote:'', day:'토', dayBadge:'토 23:30',
+      dateText:'1월 9일(토) 23:30', jpDate:'',
+      station:'테레비아사히 계열', ott:'unknown', ottDetail:'미정 (국내 편성 공지 미확인)',
+      note:'라쿠고 만화의 2기. 원펀맨 3기 2쿨(23:00)과 30분 차이라 <b>토요일 밤 연달아 보기</b> 좋아요.',
+      trap:false, sort:20270109.233
+    },
+    {
+      id:'mashle', title:'마슐 3기', jp:'マッシュル-MASHLE- 三魔対争神覚者最終試験編',
+      type:'속편', typeNote:'', day:'일', dayBadge:'일 00:00',
+      dateText:'1월 10일(일) 00:00', jpDate:'1/9(토) 24:00',
+      station:'TOKYO MX·BS11 등', ott:'unknown', ottDetail:'미정 (국내 편성 공지 미확인)',
+      note:'근육으로 마법 이기는 만화의 3기. 부제는 <b>‘삼마대쟁 신각자 최종시험편’</b>이에요.',
+      trap:false, sort:20270110.000
+    },
+    {
+      id:'shangrila', title:'샹그릴라 프론티어 3기', jp:'シャングリラ・フロンティア 3rd season',
+      type:'속편', typeNote:'연속 2쿨', day:'일', dayBadge:'일 17:00',
+      dateText:'1월 10일(일) 17:00', jpDate:'',
+      station:'MBS·TBS 계열 28국', ott:'unknown', ottDetail:'미정 (국내 편성 공지 미확인)',
+      note:'이번 무대는 ‘갤럭시아 히어로즈: 카오스’라는 <b>게임 속 게임</b>. 연속 2쿨이라 봄까지 이어져요.',
+      trap:false, sort:20270110.17
+    },
+    {
+      id:'ramen', title:'라멘 아카네코 2기', jp:'ラーメン赤猫 其の二',
+      type:'속편', typeNote:'', day:'일', dayBadge:'일 17:30',
+      dateText:'1월 10일(일) 17:30', jpDate:'',
+      station:'테레비도쿄 계열', ott:'unknown', ottDetail:'미정 (국내 편성 공지 미확인)',
+      note:'고양이들이 꾸리는 라멘집 일상물의 후속 시리즈. 샹그릴라 3기(17:00) 바로 다음 시간대예요.',
+      trap:false, sort:20270110.173
+    },
+    {
+      id:'spicewolf', title:'늑대와 향신료 2기', jp:'狼と香辛料 MERCHANT MEETS THE WISE WOLF 第2期',
+      type:'속편', typeNote:'', day:'목', dayBadge:'목 00:00',
+      dateText:'1월 14일(목) 00:00', jpDate:'1/13(수) 24:00',
+      station:'테레비도쿄 등', ott:'unknown', ottDetail:'미정 (국내 편성 공지 미확인)',
+      note:'로렌스와 호로가 항구 도시로 가요. OP Saucy Dog · ED Laura day romance · 음악 Kevin Penkin.',
+      trap:false, sort:20270114.000
+    },
+    {
+      id:'sakamoto', title:'사카모토 데이즈 2기', jp:'SAKAMOTO DAYS 第2期',
+      type:'속편', typeNote:'', day:'화', dayBadge:'화 00:00',
+      dateText:'1월 19일(화) 00:00', jpDate:'1/18(월) 24:00',
+      station:'테레비도쿄 계열', ott:'netflix', ottDetail:'넷플릭스 — 1화만 TV와 동시 선행, 나머지는 방송 후 순차 공개',
+      note:'넷플릭스로 몰아보기를 계획했다면 1화 보고 한 주씩 기다려야 해요. OP는 Creepy Nuts.',
+      trap:false, sort:20270119.000
+    },
+    {
+      id:'onepiece', title:'더 원피스 (THE ONE PIECE)', jp:'THE ONE PIECE',
+      type:'신작', typeNote:'리메이크', day:'목', dayBadge:'목 · 2/4',
+      dateText:'2월 4일(목)', jpDate:'',
+      station:'넷플릭스 공개', ott:'netflix', ottDetail:'넷플릭스 — 2월 4일(목) 공개 확정',
+      note:'원작 초반부를 새로 그리는 리메이크. <b>1월이 아니라 2월 4일(목) 공개</b>라 1월 달력에 넣으면 안 돼요.',
+      trap:true, sort:20270204.000
+    }
+  ];
+
+  var DAYS = ['월','화','수','목','금','토','일','미정'];
+
+  var state = { day:'all', ott:'all', type:'all', picked:{} };
+
+  var dayChipsEl = document.getElementById('dayChips');
+  var ottChipsEl = document.getElementById('ottChips');
+  var typeChipsEl = document.getElementById('typeChips');
+  var cardsEl = document.getElementById('cards');
+  var emptyState = document.getElementById('emptyState');
+  var listTitle = document.getElementById('listTitle');
+  var listSub = document.getElementById('listSub');
+  var myCount = document.getElementById('myCount');
+  var myEmpty = document.getElementById('myEmpty');
+  var myItems = document.getElementById('myItems');
+  var clearPicksBtn = document.getElementById('clearPicks');
+  var copyBtn = document.getElementById('copyBtn');
+  var copyHint = document.getElementById('copyHint');
+  var resetFilterBtn = document.getElementById('resetFilter');
+  var emptyResetBtn = document.getElementById('emptyReset');
+
+  var lastCopyText = '';
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function noteHTML(s){ return String(s == null ? '' : s); }
+
+  function matches(w, skip){
+    if (skip !== 'day' && state.day !== 'all' && w.day !== state.day) return false;
+    if (skip !== 'ott' && state.ott !== 'all' && w.ott !== state.ott) return false;
+    if (skip !== 'type' && state.type !== 'all' && w.type !== state.type) return false;
+    return true;
+  }
+  function filtered(){
+    return WORKS.filter(function(w){ return matches(w, null); });
+  }
+  function countFor(dim, val){
+    var n = 0;
+    for (var i = 0; i < WORKS.length; i++) {
+      var w = WORKS[i];
+      if (!matches(w, dim)) continue;
+      if (val === 'all' || w[dim] === val) n++;
+    }
+    return n;
+  }
+
+  /* ---- filter chips ---- */
+  var CHIP_DEFS = {
+    day:  { el: dayChipsEl,  label: '요일', vals: ['all'].concat(DAYS), allLabel: '전체' },
+    ott:  { el: ottChipsEl,  label: 'OTT',  vals: ['all','netflix','unknown'] },
+    type: { el: typeChipsEl, label: '구분', vals: ['all','신작','속편'] }
+  };
+  function valLabel(dim, val){
+    if (val === 'all') return '전체';
+    if (dim === 'ott') return val === 'netflix' ? '넷플릭스' : '미정';
+    return val;
+  }
+  function buildChips(dim){
+    var def = CHIP_DEFS[dim];
+    var html = '';
+    def.vals.forEach(function(v){
+      var label = valLabel(dim, v);
+      html += '<button type="button" class="chip" data-dim="' + dim + '" data-val="' + esc(v) + '" aria-pressed="' + (state[dim] === v ? 'true' : 'false') + '">' +
+              esc(label) + '<span class="n">' + countFor(dim, v) + '</span></button>';
+    });
+    def.el.innerHTML = html;
+  }
+  function refreshChips(){
+    ['day','ott','type'].forEach(function(dim){
+      var el = CHIP_DEFS[dim].el;
+      var btns = el.querySelectorAll('.chip');
+      for (var i = 0; i < btns.length; i++) {
+        var b = btns[i];
+        var v = b.getAttribute('data-val');
+        var n = countFor(dim, v);
+        b.setAttribute('aria-pressed', state[dim] === v ? 'true' : 'false');
+        var nEl = b.querySelector('.n');
+        if (nEl) nEl.textContent = String(n);
+        b.disabled = (n === 0 && state[dim] !== v);
+      }
+    });
+  }
+
+  function renderCards(){
+    var list = filtered();
+    var html = '';
+    list.forEach(function(w){ html += cardHTML(w); });
+    cardsEl.innerHTML = html;
+    var anyFilter = state.day !== 'all' || state.ott !== 'all' || state.type !== 'all';
+    resetFilterBtn.hidden = !anyFilter;
+    if (list.length === 0) {
+      cardsEl.hidden = true;
+      emptyState.hidden = false;
+    } else {
+      cardsEl.hidden = false;
+      emptyState.hidden = true;
+    }
+    var janCount = list.filter(function(w){ return !w.trap; }).length;
+    listTitle.textContent = anyFilter ? ('조건에 맞는 ' + list.length + '편') : ('전체 ' + list.length + '편');
+    listSub.textContent = anyFilter ? ('1월 ' + janCount + '편' + (list.length - janCount ? ' · 2월(함정) ' + (list.length - janCount) + '편' : '')) : '1월 9편 + 2월 공개 함정 1편 · 방송일 순';
+  }
+
+  function cardHTML(w){
+    var picked = !!state.picked[w.id];
+    var h = '<article class="card' + (picked ? ' picked' : '') + '" data-id="' + esc(w.id) + '">';
+    h += '<div class="card-top">';
+    h += '<span class="tag day">' + esc(w.dayBadge) + '</span>';
+    h += '<span class="tag">' + esc(w.type) + (w.typeNote ? ' · ' + esc(w.typeNote) : '') + '</span>';
+    h += '<span class="tag ' + (w.ott === 'netflix' ? 'ok' : '') + '">' + (w.ott === 'netflix' ? '넷플릭스' : 'OTT 미정') + '</span>';
+    if (w.trap) h += '<span class="tag trap">⚠️ 1월 아님</span>';
+    h += '</div>';
+    h += '<h3>' + esc(w.title) + '</h3>';
+    h += '<p class="jp">' + esc(w.jp) + '</p>';
+    h += '<p class="when">' + esc(w.dateText) + (w.jpDate ? '<span class="sub24">일본 표기 ' + esc(w.jpDate) + ' → 한국 기준</span>' : '') + '</p>';
+    h += '<div class="mrow"><span class="mk">방송</span><span class="mv">' + esc(w.station) + '</span></div>';
+    h += '<div class="mrow"><span class="mk">OTT</span><span class="mv">' + esc(w.ottDetail) + '</span></div>';
+    h += '<p class="note">' + noteHTML(w.note) + '</p>';
+    h += '<label class="pick"><input type="checkbox" data-pick="' + esc(w.id) + '"' + (picked ? ' checked' : '') + '><span>' + (picked ? '내 리스트에 담김' : '내 리스트에 담기') + '</span></label>';
+    h += '</article>';
+    return h;
+  }
+
+  /* ---- picked list ---- */
+  function pickedList(){
+    return WORKS.filter(function(w){ return !!state.picked[w.id]; });
+  }
+  function savePicks(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(Object.keys(state.picked))); } catch(e){}
+  }
+  function loadPicks(){
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function(id){
+        for (var i = 0; i < WORKS.length; i++) if (WORKS[i].id === id) state.picked[id] = true;
+      });
+    } catch(e){}
+  }
+
+  function buildCopyText(){
+    var picked = pickedList();
+    var usePicked = picked.length > 0;
+    var list = usePicked ? picked : filtered();
+    var head = usePicked
+      ? ('📺 2027년 1월 신작 애니 — 내 정주행 리스트 (' + list.length + '편)')
+      : ('📺 2027년 1월 신작 애니 — 필터 결과 (' + list.length + '편)');
+    var lines = [head];
+    list.forEach(function(w){
+      var line = '· ' + w.title + ' — ' + w.dateText + ' · ' + (w.ott === 'netflix' ? '넷플릭스' : 'OTT 미정');
+      if (w.jpDate) line += ' (일본 ' + w.jpDate + ')';
+      if (w.trap) line += ' ⚠️ 2월 공개';
+      lines.push(line);
+    });
+    lines.push('');
+    lines.push('🔗 방송일·함정 정리: ' + POST_URL);
+    lines.push('🧮 요일·OTT 필터: ' + TOOL_URL);
+    return lines.join('\n');
+  }
+
+  function renderMyList(){
+    var picked = pickedList();
+    var n = picked.length;
+    myCount.textContent = String(n);
+    clearPicksBtn.hidden = n === 0;
+    if (n === 0) {
+      myEmpty.hidden = false;
+      myItems.hidden = true;
+      myItems.innerHTML = '';
+    } else {
+      myEmpty.hidden = true;
+      myItems.hidden = false;
+      var html = '';
+      picked.forEach(function(w){
+        html += '<span class="my-chip">' + esc(w.title) + ' <span>' + esc(w.dayBadge) + '</span></span>';
+      });
+      myItems.innerHTML = html;
+    }
+    var vis = filtered().length;
+    lastCopyText = buildCopyText();
+    copyBtn.disabled = (n === 0 && vis === 0);
+    if (n > 0) copyBtn.textContent = '📋 내 리스트 복사 (' + n + '편)';
+    else copyBtn.textContent = (vis > 0 ? '📋 지금 필터 결과 복사 (' + vis + '편)' : '📋 공유용 텍스트 복사');
+  }
+
+  function renderAll(){
+    var list = filtered();
+    buildChips('day'); buildChips('ott'); buildChips('type');
+    refreshChips();
+    renderCards();
+    renderMyList();
+    return list;
+  }
+
+  /* ---- events ---- */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    var chip = (t && t.closest) ? t.closest('.chip') : null;
+    if (chip) {
+      var dim = chip.getAttribute('data-dim');
+      var val = chip.getAttribute('data-val');
+      if (dim && Object.prototype.hasOwnProperty.call(state, dim)) {
+        state[dim] = val;
+        renderAll();
+      }
+      return;
+    }
+  });
+
+  cardsEl.addEventListener('change', function(e){
+    var cb = e.target;
+    if (!cb || !cb.getAttribute || !cb.getAttribute('data-pick')) return;
+    var id = cb.getAttribute('data-pick');
+    if (cb.checked) state.picked[id] = true; else delete state.picked[id];
+    savePicks();
+    var card = (cb.closest) ? cb.closest('.card') : null;
+    if (card) {
+      card.classList.toggle('picked', cb.checked);
+      var sp = card.querySelector('.pick span');
+      if (sp) sp.textContent = cb.checked ? '내 리스트에 담김' : '내 리스트에 담기';
+    }
+    renderMyList();
+  });
+
+  clearPicksBtn.addEventListener('click', function(){
+    state.picked = {};
+    savePicks();
+    renderAll();
+  });
+
+  function resetFilter(){
+    state.day = 'all'; state.ott = 'all'; state.type = 'all';
+    renderAll();
+  }
+  resetFilterBtn.addEventListener('click', resetFilter);
+  emptyResetBtn.addEventListener('click', resetFilter);
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  var copyTimer = null;
+  copyBtn.addEventListener('click', function(){
+    if (!lastCopyText) return;
+    var done = function(ok){
+      copyBtn.classList.toggle('copied', ok);
+      copyBtn.textContent = ok ? '✅ 복사됐어요! 카톡·커뮤니티에 붙여넣기' : '⚠️ 복사 실패 — 다시 눌러 주세요';
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function(){
+        copyBtn.classList.remove('copied');
+        renderMyList();
+      }, 2800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastCopyText).then(function(){ done(true); }, function(){
+        done(fallbackCopy(lastCopyText));
+      });
+    } else {
+      done(fallbackCopy(lastCopyText));
+    }
+  });
+
+  /* ---- init ---- */
+  loadPicks();
+  (function initFromQuery(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var d = q.get('day'), o = q.get('ott'), t = q.get('type');
+      if (d && (d === 'all' || DAYS.indexOf(d) >= 0)) state.day = d;
+      if (o && (o === 'all' || o === 'netflix' || o === 'unknown')) state.ott = o;
+      if (t && (t === 'all' || t === '신작' || t === '속편')) state.type = t;
+    } catch(e){}
+  })();
+
+  renderAll();
+
+  // read-only test hook
+  window.animeJan2027 = {
+    getFiltered: filtered,
+    getPicked: pickedList,
+    getCopyText: function(){ return lastCopyText; },
+    state: state
+  };
+})();
+</script>
+</body>
+</html>
