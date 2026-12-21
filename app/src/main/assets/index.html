@@ -6,50 +6,61 @@
 <title>오늘뭐봐 — 게임·드라마·애니·영화</title>
 <style>
   :root {
-    --bg: #F6F5F0;
+    /* v1.2.15: 누런 크림·탁한 황토 → 쿨 뉴트럴 오프화이트 + 앰버골드·딥인디고·코랄 */
+    --bg: #F8FAFC;
     --surface: #FFFFFF;
-    --surface-2: #EFECE4;
-    --text: #18181B;
-    --text-sub: #52525B;
-    --border: #E4E1D8;
+    --surface-2: #F1F5F9;
+    --text: #0F172A;
+    --text-sub: #475569;
+    --border: #E2E8F0;
+    --header-bg: rgba(248, 250, 252, 0.94);
     --accent: #E11D48;
     --accent-soft: #FFE4E6;
-    --gold: #A5711A;
-    --gold-soft: #F7E7B4;
-    --gold-light: #8A5F12;
-    --gold-line: rgba(192, 138, 46, 0.42);
-    --gold-glow: rgba(192, 138, 46, 0.16);
+    --gold: #F59E0B;
+    --gold-soft: #FEF3C7;
+    --gold-light: #B45309;
+    --gold-ink: #92400E;
+    --gold-line: rgba(245, 158, 11, 0.45);
+    --gold-glow: rgba(245, 158, 11, 0.18);
+    --indigo: #4F46E5;
+    --indigo-soft: #EEF2FF;
+    --indigo-line: rgba(79, 70, 229, 0.28);
     --teal: #0F766E;
     --teal-soft: #CCFBF1;
-    --ad-bg: #E7E5E4;
-    --shadow: 0 4px 16px rgba(0,0,0,0.06);
+    --ad-bg: #E2E8F0;
+    --shadow: 0 4px 16px rgba(15,23,42,0.06);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0D0F14;
-      --surface: #171A23;
-      --surface-2: #222633;
-      --text: #F4F4F5;
-      --text-sub: #A1A1AA;
-      --border: #272B3A;
+      --bg: #0B1220;
+      --surface: #121A2B;
+      --surface-2: #1E293B;
+      --text: #F8FAFC;
+      --text-sub: #94A3B8;
+      --border: #253248;
+      --header-bg: rgba(11, 18, 32, 0.94);
       --accent: #FB7185;
-      --accent-soft: rgba(225, 29, 72, 0.22);
-      --gold: #C08A2E;
-      --gold-soft: rgba(192, 138, 46, 0.18);
-      --gold-light: #F7E7B4;
-      --gold-line: rgba(192, 138, 46, 0.46);
-      --gold-glow: rgba(247, 231, 180, 0.14);
+      --accent-soft: rgba(244, 63, 94, 0.2);
+      --gold: #FBBF24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --gold-light: #FDE68A;
+      --gold-ink: #FDE68A;
+      --gold-line: rgba(251, 191, 36, 0.42);
+      --gold-glow: rgba(251, 191, 36, 0.14);
+      --indigo: #818CF8;
+      --indigo-soft: rgba(99, 102, 241, 0.2);
+      --indigo-line: rgba(129, 140, 248, 0.35);
       --teal: #2DD4BF;
       --teal-soft: rgba(45, 212, 191, 0.18);
-      --ad-bg: #1E222D;
+      --ad-bg: #1E293B;
       --shadow: 0 6px 20px rgba(0,0,0,0.4);
     }
   }
 
-  /* 밝은 화면에서는 샴페인 금이 묻히므로 진한 금으로 */
+  /* 밝은 화면에서는 밝은 앰버가 묻히므로 선명한 주황-앰버로 */
   @media (prefers-color-scheme: light) {
     .brand-title {
-      background: linear-gradient(96deg, #C08A2E 0%, #A5711A 55%, #8A5F12 100%);
+      background: linear-gradient(96deg, #EA580C 0%, #D97706 55%, #B45309 100%);
       -webkit-background-clip: text; background-clip: text;
     }
   }
@@ -57,7 +68,10 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    background: radial-gradient(140% 52% at 50% -8%, rgba(192, 138, 46, 0.10), rgba(192, 138, 46, 0) 72%), var(--bg);
+    background:
+      radial-gradient(120% 44% at 50% -8%, rgba(245, 158, 11, 0.13), rgba(245, 158, 11, 0) 72%),
+      radial-gradient(72% 30% at 100% 4%, rgba(79, 70, 229, 0.07), rgba(79, 70, 229, 0) 72%),
+      var(--bg);
     background-attachment: fixed; background-repeat: no-repeat;
     color: var(--text);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -70,7 +84,7 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--bg);
+    background: var(--header-bg);
     border-bottom: 1px solid var(--border);
     padding: 14px 16px 10px;
     backdrop-filter: blur(10px);
@@ -80,7 +94,7 @@
     position: absolute;
     left: 0; right: 0; bottom: -1px;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(192, 138, 46, 0.75), rgba(247, 231, 180, 0.35), transparent);
+    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.8), rgba(79, 70, 229, 0.4), transparent);
     pointer-events: none;
   }
   .header-top {
@@ -101,20 +115,20 @@
     font-size: 24px;
     letter-spacing: -0.02em;
     margin: 0;
-    background: linear-gradient(96deg, #F7E7B4 0%, #E2B765 38%, #C08A2E 72%, #A5711A 100%);
+    background: linear-gradient(96deg, #FDE68A 0%, #FBBF24 38%, #F59E0B 72%, #D97706 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
-    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.22));
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.18));
   }
   .brand-dot {
     display: inline-block;
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: linear-gradient(180deg, #F7E7B4, #C08A2E);
-    box-shadow: 0 0 0 3px var(--gold-glow), 0 0 9px rgba(192, 138, 46, 0.55);
+    background: linear-gradient(180deg, #FDE68A, #F59E0B);
+    box-shadow: 0 0 0 3px var(--gold-glow), 0 0 9px rgba(245, 158, 11, 0.55);
     margin-left: 2px;
   }
   .brand-date {
@@ -139,10 +153,10 @@
     gap: 5px;
   }
   .fav-toggle.active {
-    background: linear-gradient(180deg, #E7C071, #C08A2E);
-    color: #1A1206;
-    border-color: #C08A2E;
-    box-shadow: 0 2px 10px rgba(192, 138, 46, 0.3);
+    background: linear-gradient(180deg, #FCD34D, #F59E0B);
+    color: #1F1300;
+    border-color: #F59E0B;
+    box-shadow: 0 2px 10px rgba(245, 158, 11, 0.34);
   }
 
   /* Search & Tabs */
@@ -166,6 +180,8 @@
     outline: none;
   }
   .search-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-glow); }
+  .search-input::placeholder { color: var(--text-sub); opacity: 0.72; }
+  .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
   .search-icon {
     position: absolute;
     left: 12px;
@@ -177,63 +193,70 @@
 
   .tabs {
     display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 2px;
+    gap: 6px;
   }
-  .tabs::-webkit-scrollbar { display: none; }
   .tab {
-    flex: 0 0 auto;
+    flex: 1 1 0;
+    min-width: 0;
     border: 1px solid var(--border);
     background: var(--surface);
     color: var(--text-sub);
-    border-radius: 10px;
-    padding: 7px 14px;
-    font-size: 14px;
+    border-radius: 11px;
+    padding: 8px 4px;
+    font-family: inherit;
+    font-size: 13.5px;
     font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
     cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
   }
   .tab.active {
-    background: linear-gradient(180deg, #EDD08F, #C08A2E);
-    color: #241705;
-    border-color: #C08A2E;
-    box-shadow: 0 2px 10px rgba(192, 138, 46, 0.28);
+    background: linear-gradient(180deg, #FCD34D 0%, #F59E0B 100%);
+    color: #1F1300;
+    border-color: #F59E0B;
+    box-shadow: 0 4px 12px -4px rgba(245, 158, 11, 0.55);
   }
 
-  .sub-filters {
+  /* v1.2.15: 보조 필터는 한 줄(빠른 필터)로 합쳤다 — '전체' 중복 없음 */
+  .quick-filters {
     max-width: 1040px;
     margin: 12px auto 0;
     padding: 0 16px;
     display: flex;
-    gap: 8px;
+    gap: 7px;
     align-items: center;
     overflow-x: auto;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-  .sub-filters::-webkit-scrollbar { display: none; }
-  .pill {
+  .quick-filters::-webkit-scrollbar { display: none; }
+  .quick-chip {
     flex: 0 0 auto;
     white-space: nowrap;
-    border: none;
-    background: var(--surface-2);
+    border: 1px solid var(--border);
+    background: var(--surface);
     color: var(--text-sub);
-    border-radius: 8px;
-    padding: 5px 11px;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-family: inherit;
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
   }
-  .pill.active {
-    background: var(--gold-soft);
-    color: var(--gold-light);
-    box-shadow: inset 0 0 0 1px var(--gold-line);
+  .quick-chip.active {
+    background: var(--indigo);
+    border-color: var(--indigo);
+    color: #FFFFFF;
+    box-shadow: 0 6px 14px -8px rgba(79, 70, 229, 0.9);
   }
 
   /* 오늘의 픽 · 마감 임박 */
   .pick-section {
     max-width: 1040px;
-    margin: 12px auto 0;
+    margin: 14px auto 0;
     padding: 0 16px;
   }
   .pick-head {
@@ -257,8 +280,8 @@
     font-family: 'Pretendard', sans-serif;
     font-size: 11.5px;
     font-weight: 800;
-    color: var(--gold-light);
-    background: var(--gold-glow);
+    color: var(--gold-ink);
+    background: var(--gold-soft);
     border-radius: 6px;
     padding: 3px 7px;
     letter-spacing: 0;
@@ -282,13 +305,14 @@
     flex-direction: column;
     gap: 6px;
     text-decoration: none;
-    color: #F6EFDF;
-    background: linear-gradient(158deg, #080B1D 0%, #0A0E22 58%, #14100A 100%);
-    border: 1px solid rgba(192, 138, 46, 0.5);
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 16px;
-    box-shadow: inset 0 0 0 1px rgba(247, 231, 180, 0.07), 0 6px 18px rgba(0, 0, 0, 0.26);
+    box-shadow: 0 1px 2px rgba(15,23,42,0.05), 0 10px 24px -14px rgba(15,23,42,0.22);
     padding: 13px 14px 12px;
     overflow: hidden;
+    transition: transform .16s ease, box-shadow .16s ease;
   }
   .pick::after {
     content: "";
@@ -297,7 +321,7 @@
     right: -34px;
     width: 128px;
     height: 128px;
-    background: radial-gradient(circle, rgba(247, 231, 180, 0.26), transparent 68%);
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.16), transparent 68%);
     pointer-events: none;
   }
   .pick:active { transform: scale(0.985); }
@@ -308,14 +332,15 @@
     letter-spacing: 0.01em;
     padding: 3px 8px;
     border-radius: 6px;
-    background: #C08A2E;
-    color: #fff;
+    background: var(--gold-soft);
+    color: var(--gold-ink);
+    box-shadow: inset 0 0 0 1px var(--gold-line);
     position: relative;
     z-index: 1;
   }
-  .pick-badge.hot { background: #E11D48; }
-  .pick-badge.soon { background: #0F766E; }
-  .pick-badge.gold { background: #C08A2E; }
+  .pick-badge.hot { background: #E11D48; color: #fff; box-shadow: none; }
+  .pick-badge.soon { background: var(--indigo); color: #fff; box-shadow: none; }
+  .pick-badge.gold { background: #F59E0B; color: #1F1300; box-shadow: none; }
   .pick-name {
     font-family: 'Do Hyeon', sans-serif;
     font-size: 17px;
@@ -327,7 +352,7 @@
   .pick-line {
     font-size: 12.5px;
     line-height: 1.45;
-    color: #B6B0A2;
+    color: var(--text-sub);
     position: relative;
     z-index: 1;
   }
@@ -336,7 +361,7 @@
     padding-top: 4px;
     font-size: 12px;
     font-weight: 800;
-    color: #F7E7B4;
+    color: var(--indigo);
     position: relative;
     z-index: 1;
   }
@@ -416,7 +441,7 @@
     aspect-ratio: 16 / 9;
     background: #111;
     overflow: hidden;
-    box-shadow: inset 0 -1px 0 rgba(192, 138, 46, 0.26);
+    box-shadow: inset 0 -1px 0 rgba(245, 158, 11, 0.28);
   }
   .card-cover img,
   .card-cover svg {
@@ -428,7 +453,7 @@
   .cover-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 55%);
+    background: linear-gradient(to top, rgba(2,6,23,0.62) 0%, rgba(2,6,23,0) 46%);
     pointer-events: none;
   }
   .cover-badges {
@@ -446,17 +471,19 @@
     padding: 3px 8px;
     border-radius: 6px;
     backdrop-filter: blur(6px);
+    letter-spacing: -0.01em;
+    box-shadow: 0 1px 6px rgba(0,0,0,.18);
   }
-  .badge-hot { background: rgba(225, 29, 72, 0.92); color: #fff; }
-  .badge-classic { background: rgba(192, 138, 46, 0.95); color: #fff; }
-  .badge-free { background: rgba(15, 118, 110, 0.92); color: #fff; }
-  .badge-cat { background: rgba(24, 24, 27, 0.78); color: #fff; }
+  .badge-hot { background: rgba(225, 29, 72, 0.94); color: #fff; }
+  .badge-classic { background: rgba(67, 56, 202, 0.94); color: #fff; }
+  .badge-free { background: rgba(15, 118, 110, 0.94); color: #fff; }
+  .badge-cat { background: rgba(15, 23, 42, 0.78); color: #fff; }
   .rating-pill {
     position: absolute;
     bottom: 10px;
     right: 10px;
-    background: rgba(12, 11, 8, 0.84);
-    color: #F7E7B4;
+    background: rgba(15, 23, 42, 0.84);
+    color: #FDE68A;
     font-size: 12px;
     font-weight: 800;
     padding: 4px 9px;
@@ -465,7 +492,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    border: 1px solid rgba(192, 138, 46, 0.55);
+    border: 1px solid rgba(251, 191, 36, 0.45);
   }
   .rating-pill .tier {
     color: #fff;
@@ -500,6 +527,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     padding-top: 10px;
     border-top: 1px dashed var(--border);
     font-size: 12.5px;
@@ -508,6 +536,13 @@
   .meta-place {
     font-weight: 600;
     color: var(--text);
+  }
+  .card-rating {
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold-ink);
+    white-space: nowrap;
   }
   .btn-heart {
     border: none;
@@ -548,6 +583,8 @@
     overflow: hidden;
     max-height: 88vh;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
     box-shadow: 0 -4px 30px rgba(0,0,0,0.35);
   }
   @media (min-width: 680px) {
@@ -570,7 +607,7 @@
     position: absolute;
     top: 12px;
     right: 12px;
-    border: 1px solid rgba(247, 231, 180, 0.28);
+    border: 1px solid rgba(251, 191, 36, 0.45);
     background: rgba(0,0,0,0.6);
     color: #fff;
     width: 34px;
@@ -593,7 +630,19 @@
     font-family: 'Do Hyeon', sans-serif;
     font-size: 22px;
     margin: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
+  .modal-tier {
+    margin: 6px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-sub);
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .modal-tier .star { color: var(--gold-ink); font-weight: 800; }
   .modal-info-box {
     background: var(--surface-2);
     border-radius: 12px;
@@ -612,9 +661,13 @@
   .info-val { font-weight: 700; text-align: right; }
   .modal-desc {
     font-size: 14.5px;
-    line-height: 1.65;
+    line-height: 1.7;
     margin: 10px 0 18px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
+  .modal-desc p { margin: 0 0 12px; }
+  .modal-desc p:last-child { margin-bottom: 0; }
   .story-box {
     background: var(--gold-soft);
     border-left: 4px solid var(--gold);
@@ -625,26 +678,30 @@
   .story-label {
     font-size: 12px;
     font-weight: 800;
-    color: var(--gold);
+    color: var(--gold-ink);
     margin-bottom: 4px;
     display: block;
   }
   .story-text {
     font-size: 14px;
-    line-height: 1.55;
+    line-height: 1.6;
     margin: 0;
     color: var(--text);
     font-weight: 500;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
+  .story-text p { margin: 0 0 8px; }
+  .story-text p:last-child { margin-bottom: 0; }
   .modal-actions { display: flex; gap: 8px; }
   .btn-primary {
     flex: 1;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(180deg, #EDD08F, #C08A2E);
-    color: #201403;
-    box-shadow: 0 4px 14px rgba(192, 138, 46, 0.28);
+    background: linear-gradient(180deg, #FCD34D, #F59E0B);
+    color: #1F1300;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
     text-decoration: none;
     border: none;
     border-radius: 12px;
@@ -691,7 +748,7 @@
     text-overflow: ellipsis;
   }
   .dday-pill.today { background: #E11D48; border-color: #E11D48; }
-  .dday-pill.tomorrow { background: #EA580C; border-color: #EA580C; }
+  .dday-pill.tomorrow { background: #C2410C; border-color: #C2410C; }
   .dday-pill.week { background: #B45309; border-color: #B45309; }
   .dday-pill.closing { background: #BE123C; border-color: #BE123C; }
   .dday-pill.ongoing { background: #0F766E; border-color: #0F766E; }
@@ -755,7 +812,7 @@
     margin: 8px 0 0;
     font-size: 12.5px;
     font-weight: 800;
-    color: var(--gold-light);
+    color: var(--gold-ink);
     opacity: 0.9;
   }
   .grid-sep::after { content: ""; flex: 1; height: 1px; background: var(--border); }
@@ -845,42 +902,7 @@
   }
   .rating-pill { border-radius: 9px; }
 
-  /* ── v1.2.4: 플랫폼/태그 빠른 필터 ── */
-  .tag-filters {
-    max-width: 1040px;
-    margin: 8px auto 0;
-    padding: 0 16px;
-    display: flex;
-    gap: 7px;
-    align-items: center;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .tag-filters::-webkit-scrollbar { display: none; }
-  .tag-chip {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-sub);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 12.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background .15s, color .15s, border-color .15s;
-  }
-  .tag-chip.active {
-    background: var(--teal);
-    border-color: var(--teal);
-    color: #fff;
-    box-shadow: 0 6px 14px -8px rgba(15,118,110,.9);
-  }
-  .tag-chip .tag-emoji { font-size: 13px; }
-
+  /* v1.2.15: 플랫폼 빠른 필터(tag-filters)는 위의 quick-filters 한 줄로 통합 */
   /* ── v1.2.4: 상세 바텀시트 ── */
   .modal-backdrop { backdrop-filter: blur(2px); }
   .modal { box-shadow: 0 -8px 40px rgba(0,0,0,.4); }
@@ -898,7 +920,7 @@
   .modal-actions + .modal-actions { margin-top: 8px; }
   .modal-actions[hidden] { display: none; }
   .modal-actions .btn-secondary { min-width: 0; white-space: nowrap; }
-  #mCalBtn { background: var(--teal-soft); color: var(--teal); }
+  #mCalBtn { background: var(--indigo-soft); color: var(--indigo); box-shadow: inset 0 0 0 1px var(--indigo-line); }
   .btn-secondary[disabled] { opacity: .45; cursor: default; }
   @media (max-width: 400px) {
     .modal-actions .btn-secondary { font-size: 13px; padding: 11px 8px; gap: 4px; }
@@ -940,7 +962,7 @@
     padding: 5px 12px;
     border-radius: 999px;
     background: var(--gold-soft);
-    color: var(--gold-light);
+    color: var(--gold-ink);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -973,9 +995,9 @@
     font-family: inherit;
     font-size: 15px;
     font-weight: 800;
-    color: #201403;
-    background: linear-gradient(180deg, #EDD08F, #C08A2E);
-    box-shadow: 0 6px 16px rgba(192, 138, 46, 0.32);
+    color: #1F1300;
+    background: linear-gradient(180deg, #FCD34D, #F59E0B);
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.34);
     cursor: pointer;
   }
   .update-now:active { transform: translateY(1px); }
@@ -1035,12 +1057,12 @@
       <button class="search-clear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
     </div>
 
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-cat="all">🔥 HOT 전체</button>
-      <button class="tab" data-cat="game">🎮 게임</button>
-      <button class="tab" data-cat="drama">📺 드라마</button>
-      <button class="tab" data-cat="movie">🍿 영화</button>
-      <button class="tab" data-cat="anime">🎬 애니</button>
+    <div class="tabs" id="tabs" role="tablist" aria-label="카테고리">
+      <button class="tab active" data-cat="all" type="button">전체</button>
+      <button class="tab" data-cat="game" type="button">게임</button>
+      <button class="tab" data-cat="drama" type="button">드라마</button>
+      <button class="tab" data-cat="movie" type="button">영화</button>
+      <button class="tab" data-cat="anime" type="button">애니</button>
     </div>
   </div>
 </header>
@@ -1053,19 +1075,14 @@
   <div class="pick-row" id="pickRow"></div>
 </section>
 
-<div class="sub-filters" id="subFilters">
-  <button class="pill active" data-era="all">전체 보기</button>
-  <button class="pill" data-era="new">✨ 신작·실시간 이슈</button>
-  <button class="pill" data-era="classic">🏛️ 추억의 레전드</button>
-  <button class="pill" data-era="week">📅 이번 주 일정</button>
-</div>
-
-<div class="tag-filters" id="tagFilters" aria-label="플랫폼 빠른 필터">
-  <button class="tag-chip active" data-platform="all" type="button"><span class="tag-emoji">✨</span> 전체</button>
-  <button class="tag-chip" data-platform="ott" type="button"><span class="tag-emoji">🎬</span> 넷플릭스·OTT</button>
-  <button class="tag-chip" data-platform="pc" type="button"><span class="tag-emoji">🖥️</span> 스팀·PC</button>
-  <button class="tag-chip" data-platform="mobile" type="button"><span class="tag-emoji">📱</span> 모바일·콘솔</button>
-  <button class="tag-chip" data-platform="theater" type="button"><span class="tag-emoji">🎟️</span> 극장·팝업</button>
+<div class="quick-filters" id="quickFilters" aria-label="빠른 필터">
+  <button class="quick-chip" data-quick="new" type="button" aria-pressed="false">신작·이슈</button>
+  <button class="quick-chip" data-quick="week" type="button" aria-pressed="false">이번 주 일정</button>
+  <button class="quick-chip" data-quick="classic" type="button" aria-pressed="false">명작</button>
+  <button class="quick-chip" data-quick="ott" type="button" aria-pressed="false">넷플릭스·OTT</button>
+  <button class="quick-chip" data-quick="pc" type="button" aria-pressed="false">스팀·PC</button>
+  <button class="quick-chip" data-quick="mobile" type="button" aria-pressed="false">모바일·콘솔</button>
+  <button class="quick-chip" data-quick="theater" type="button" aria-pressed="false">극장·팝업</button>
 </div>
 
 <div class="search-note" id="searchNote" hidden>
@@ -1090,6 +1107,7 @@
     <div class="modal-inner">
       <div class="modal-badges" id="mBadges"></div>
       <h2 class="modal-title" id="mTitle"></h2>
+      <p class="modal-tier" id="mTier"></p>
       <div class="modal-info-box" id="mInfo"></div>
       <div class="story-box">
         <span class="story-label">🎬 스포 없는 감질맛 줄거리</span>
@@ -2610,8 +2628,17 @@ function getCoverMedia(item) {
   return posterFor(item);
 }
 
+/* v1.2.15: 카드에는 핵심 배지 1개만 — hot/free 우선, 없으면 첫 배지 */
+function primaryBadgeOf(item) {
+  const badges = item.badges || [];
+  for (let i = 0; i < badges.length; i++) {
+    if (badges[i].cls === "badge-hot" || badges[i].cls === "badge-free") return badges[i];
+  }
+  return badges[0] || null;
+}
 function cardNode(item, d, tokens) {
   const fav = isFav(item.id);
+  const badge = primaryBadgeOf(item);
   const el = document.createElement("article");
   el.className = "card" + (d && d.state === "past" ? " is-past" : "")
     + (d && (d.state === "today" || d.state === "closing") ? " is-imminent" : "");
@@ -2619,11 +2646,7 @@ function cardNode(item, d, tokens) {
     <div class="card-cover">
       ${getCoverMedia(item)}
       <div class="cover-overlay"></div>
-      <div class="cover-badges">
-        <span class="badge badge-cat">${escapeHtml(item.catLabel)}</span>
-        ${(item.badges || []).map(b => `<span class="badge ${escapeHtml(b.cls)}">${escapeHtml(b.text)}</span>`).join("")}
-      </div>
-      <div class="rating-pill">★ ${escapeHtml(item.rating)} <span class="tier">· ${escapeHtml(item.tier)}</span></div>
+      ${badge ? `<div class="cover-badges"><span class="badge ${escapeHtml(badge.cls)}">${escapeHtml(badge.text)}</span></div>` : ""}
       ${d ? `<span class="dday-pill ${d.state}">${escapeHtml(d.text)}</span>` : ""}
     </div>
     <div class="card-body">
@@ -2633,6 +2656,7 @@ function cardNode(item, d, tokens) {
       </div>
       <div class="card-footer">
         <span class="meta-place">${escapeHtml(item.scheduleTag ? item.scheduleTag + " · " + item.place : item.place)}</span>
+        <span class="card-rating">★ ${escapeHtml(item.rating)}</span>
         <button class="btn-heart${fav ? " is-on" : ""}" type="button" aria-label="찜하기">${fav ? "❤️" : "🤍"}</button>
       </div>
     </div>
@@ -2664,7 +2688,7 @@ function updateSearchNote(count) {
   if (q) bits.push("‘" + q + "’");
   if (currentCat !== "all") bits.push(catName(currentCat));
   if (currentEra === "new") bits.push("신작·이슈");
-  else if (currentEra === "classic") bits.push("추억의 레전드");
+  else if (currentEra === "classic") bits.push("명작");
   else if (currentEra === "week") bits.push("이번 주 일정");
   if (currentPlatform !== "all") bits.push(platformName(currentPlatform) || "플랫폼");
   if (favOnly) bits.push("찜한 작품");
@@ -2754,20 +2778,59 @@ function render() {
   }
 }
 
+/* v1.2.15: 상세 본문 줄글을 2~3문장 단위 문단으로 나눠 모바일에서 읽기 편하게.
+   문장 끝은 '. ' 기준(한국어 문장) — '도전! 크라테야' 같은 감탄부호는 문장 끝으로 보지 않는다. */
+function splitSentences(text) {
+  return String(text || "").trim().replace(/\.\s+/g, ".\n").split("\n").map(s => s.trim()).filter(Boolean);
+}
+function paragraphize(text) {
+  const src = String(text || "").trim();
+  if (!src) return "";
+  const sentences = splitSentences(src);
+  if (sentences.length <= 2) return "<p>" + escapeHtml(src) + "</p>";
+  const groups = [];
+  let cur = [], curLen = 0;
+  sentences.forEach(s => {
+    if (cur.length && (cur.length >= 3 || curLen + s.length > 220)) {
+      groups.push(cur);
+      cur = [];
+      curLen = 0;
+    }
+    cur.push(s);
+    curLen += s.length;
+  });
+  if (cur.length) groups.push(cur);
+  if (groups.length >= 2) {
+    const last = groups[groups.length - 1];
+    const prev = groups[groups.length - 2];
+    if (last.length === 1 && prev.length <= 2 && (prev.join(" ").length + last.join(" ").length) <= 220) {
+      prev.push(last[0]);
+      groups.pop();
+    }
+  }
+  return groups.map(g => "<p>" + g.map(escapeHtml).join(" ") + "</p>").join("");
+}
+
 function openModal(item) {
   activeModalItem = item;
   const d = ddayOf(item);
+  // v1.2.15: 어떤 글을 열든(다른 글·같은 글 모두) 상세 창 스크롤을 맨 위로 되돌린다.
+  const modalEl = document.getElementById("modalContent");
+  if (modalEl) modalEl.scrollTop = 0;
   document.getElementById("mCover").innerHTML =
     getCoverMedia(item) +
-    `<div class="rating-pill">★ ${escapeHtml(item.rating)} <span class="tier">· ${escapeHtml(item.tier)}</span></div>` +
     (d ? `<span class="dday-pill ${d.state}">${escapeHtml(d.text)}</span>` : "") +
-    `<button class="modal-close" id="mClose" type="button">✕</button>`;
+    `<button class="modal-close" id="mClose" type="button" aria-label="닫기">✕</button>`;
   document.getElementById("mClose").addEventListener("click", closeModal);
 
   document.getElementById("mBadges").innerHTML =
     `<span class="badge badge-cat">${escapeHtml(item.catLabel)}</span>` +
     (item.badges || []).map(b => `<span class="badge ${escapeHtml(b.cls)}">${escapeHtml(b.text)}</span>`).join("");
   document.getElementById("mTitle").textContent = item.title;
+  const tierEl = document.getElementById("mTier");
+  if (tierEl) {
+    tierEl.innerHTML = `<span class="star">★ ${escapeHtml(item.rating)}</span>` + (item.tier ? ` · ${escapeHtml(item.tier)}` : "");
+  }
   const ddayClass = d && d.state === "past" ? " is-past" : (d && (d.state === "ongoing" || d.state === "closing") ? " is-teal" : "");
   document.getElementById("mInfo").innerHTML = `
     ${d ? `<div class="info-row dday-row${ddayClass}"><span class="info-label">일정</span><span class="info-val">${escapeHtml(ddayDetail(item, d))}</span></div>` : ""}
@@ -2777,8 +2840,10 @@ function openModal(item) {
     <div class="info-row"><span class="info-label">${escapeHtml(item.meta3Label)}</span><span class="info-val">${escapeHtml(item.meta3Val)}</span></div>
     ${item.meta4Val ? `<div class="info-row"><span class="info-label">${escapeHtml(item.meta4Label || "제작·배급")}</span><span class="info-val">${escapeHtml(item.meta4Val)}</span></div>` : ""}
   `;
-  document.getElementById("mStory").textContent = item.story;
-  document.getElementById("mDesc").textContent = item.desc;
+  const storyEl = document.getElementById("mStory");
+  if (storyEl) storyEl.innerHTML = paragraphize(item.story || "");
+  const descEl = document.getElementById("mDesc");
+  if (descEl) descEl.innerHTML = paragraphize(item.desc || "");
 
   const fav = isFav(item.id);
   document.getElementById("mFavBtn").textContent = fav ? "❤️ 찜됨" : "🤍 찜하기";
@@ -2814,6 +2879,13 @@ function openModal(item) {
   }
 
   document.getElementById("modalBackdrop").classList.add("open");
+  // 내용·레이아웃이 바뀐 뒤에도 한 번 더 맨 위로 (스크롤 초기화 보장)
+  if (modalEl) {
+    modalEl.scrollTop = 0;
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => { modalEl.scrollTop = 0; });
+    }
+  }
   // 상세를 열면 하단 배너를 띄운다 (앱에서만 동작, 웹에서는 아무 일도 없음)
   setDetailAdVisible(true);
 }
@@ -2988,22 +3060,29 @@ document.getElementById("tabs").addEventListener("click", (e) => {
   scrollToListTop();
 });
 
-document.getElementById("subFilters").addEventListener("click", (e) => {
-  const btn = e.target.closest(".pill");
-  if (!btn) return;
-  document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  currentEra = btn.dataset.era;
-  render();
-  scrollToListTop();
-});
+/* v1.2.15: 보조 필터는 한 줄(빠른 필터)로 합쳤다. 칩 하나만 켜지고, 다시 누르면 해제된다. */
+const QUICK_PLATFORMS = ["ott", "pc", "mobile", "theater"];
+function syncQuickChips() {
+  const active = currentEra !== "all" ? currentEra : (currentPlatform !== "all" ? currentPlatform : "");
+  document.querySelectorAll(".quick-chip").forEach(c => {
+    const on = !!active && c.dataset.quick === active;
+    c.classList.toggle("active", on);
+    c.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
 
-document.getElementById("tagFilters").addEventListener("click", (e) => {
-  const btn = e.target.closest(".tag-chip");
+document.getElementById("quickFilters").addEventListener("click", (e) => {
+  const btn = e.target.closest(".quick-chip");
   if (!btn) return;
-  document.querySelectorAll(".tag-chip").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
-  currentPlatform = btn.dataset.platform || "all";
+  const value = btn.dataset.quick || "";
+  if (value === "new" || value === "week" || value === "classic") {
+    currentEra = currentEra === value ? "all" : value;
+    currentPlatform = "all";
+  } else if (QUICK_PLATFORMS.indexOf(value) !== -1) {
+    currentPlatform = currentPlatform === value ? "all" : value;
+    currentEra = "all";
+  }
+  syncQuickChips();
   render();
   scrollToListTop();
 });
@@ -3019,6 +3098,7 @@ document.getElementById("searchInput").addEventListener("input", (e) => {
   searchQuery = e.target.value;
   document.getElementById("searchClear").hidden = !e.target.value;
   render();
+  scrollToListTop();
 });
 
 document.getElementById("searchClear").addEventListener("click", () => {
@@ -3049,8 +3129,7 @@ function resetAllFilters(rerender) {
   const clear = document.getElementById("searchClear");
   if (clear) clear.hidden = true;
   document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.cat === "all"));
-  document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.era === "all"));
-  document.querySelectorAll(".tag-chip").forEach(c => c.classList.toggle("active", c.dataset.platform === "all"));
+  syncQuickChips();
   document.getElementById("favFilterBtn").classList.remove("active");
   if (rerender !== false) {
     render();
@@ -3059,6 +3138,7 @@ function resetAllFilters(rerender) {
 }
 
 updateFavCount();
+syncQuickChips();
 render();
 syncFavoritesToNative();
 

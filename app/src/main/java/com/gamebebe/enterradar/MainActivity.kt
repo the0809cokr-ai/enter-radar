@@ -104,8 +104,11 @@ class MainActivity : AppCompatActivity() {
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val url = request?.url?.toString() ?: return false
+                // v1.2.15: 개인정보처리방침(GitHub Pages) 링크도 외부 브라우저로 연다.
+                // WebView 안에서 열리면 돌아올 방법이 없어 뒤로 가기로 앱이 종료됐다.
                 if (url.startsWith("https://gamebebe.tistory.com") ||
-                    url.startsWith("https://calendar.google.com")
+                    url.startsWith("https://calendar.google.com") ||
+                    url.startsWith("https://the0809cokr-ai.github.io/enter-radar/")
                 ) {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                     return true
