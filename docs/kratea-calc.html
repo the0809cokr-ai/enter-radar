@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>크라테야·어비스 합격 판정 계산기 — 마비노기 모바일 | 게임베베</title>
+<meta name="description" content="마비노기 모바일 크라테야·룬다 어비스 신규 3구역 입장 조건을 내 전투력·마도 저항으로 바로 판정하는 계산기. 캐릭터 100레벨 해금 여부, 지금 갈 수 있는 최고 난이도, 다음 목표까지 부족분과 파밍 팁을 알려 줘요.">
+<meta name="theme-color" content="#12100c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="크라테야·어비스 합격 판정 계산기 — 마비노기 모바일 | 게임베베">
+<meta property="og:description" content="전투력·마도 저항을 넣으면 크라테야 입문·어려움, 룬다 어비스 신규 3구역 입문·어려움의 입장 가능 여부를 바로 판정해 줘요.">
+<meta property="og:url" content="https://the0809cokr-ai.github.io/enter-radar/kratea-calc.html">
+<meta property="og:locale" content="ko_KR">
+<style>
+  :root{
+    --bg:#12100c;--card:#1e1913;--card2:#241e17;--line:#3a2f20;--line-soft:#2b2419;
+    --gold:#C08A2E;--gold-bright:#E0A94A;--gold-pale:#F1D69F;
+    --txt:#F3EBDD;--sub:#B7A78E;--muted:#8F816C;
+    --ok:#3FCF8E;--fail:#F07263;--teal:#2E8B84;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;min-height:100vh;background-color:#12100c;
+    background-image:
+      radial-gradient(900px 420px at 50% -120px, rgba(192,138,46,.22), rgba(192,138,46,0) 70%),
+      linear-gradient(180deg,#16120c 0%,#12100c 42%,#0f0d09 100%);
+    background-repeat:no-repeat;
+    color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",Roboto,"Noto Sans KR",sans-serif;
+    font-size:15px;line-height:1.6;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{display:none !important}
+  .wrap{width:100%;max-width:720px;margin:0 auto;padding:24px 16px 40px}
+
+  /* header */
+  .hero{padding:6px 2px 18px}
+  .brand{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--gold-bright)}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(192,138,46,.9)}
+  h1{margin:14px 0 8px;font-size:clamp(26px,7vw,36px);line-height:1.24;font-weight:800;letter-spacing:-.03em;color:#FFF5E3}
+  h1 .gold{display:block;color:#E0A94A;background:linear-gradient(95deg,#F2C879 0%,#DBA447 48%,#C08A2E 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .lead{margin:0;font-size:13.5px;line-height:1.65;color:var(--sub)}
+
+  /* panels */
+  .panel{background:linear-gradient(180deg,rgba(41,33,23,.94),rgba(28,23,17,.97));border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.04)}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .panel-head h2{margin:0;font-size:15px;font-weight:800;color:#F7EAD3;letter-spacing:-.02em}
+  .panel-head h2::before{content:"";display:inline-block;width:4px;height:14px;background:var(--gold);border-radius:2px;margin-right:8px;vertical-align:-2px}
+  .reset{border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;padding:5px 10px;border-radius:999px;cursor:pointer;font-family:inherit}
+  .reset:hover{color:var(--txt);border-color:var(--gold)}
+
+  .field{padding:12px 0;border-top:1px solid var(--line-soft)}
+  .field:first-of-type{border-top:0;padding-top:0}
+  .field:last-of-type{padding-bottom:0}
+  .field-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .field label{font-size:13px;font-weight:700;color:#E9DCC5}
+  .field .hint{font-size:11.5px;color:var(--muted);text-align:right}
+
+  .num-input{
+    width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:#13100b;color:#FFF3DE;
+    font-size:19px;font-weight:700;padding:0 12px;font-family:inherit;font-variant-numeric:tabular-nums;
+    letter-spacing:.01em;outline:none;appearance:none;-webkit-appearance:none;border-radius:10px;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .num-input::placeholder{color:#6E6251;font-weight:500;font-size:15px}
+  .num-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(192,138,46,.18)}
+
+  .stepper{display:flex;align-items:center;gap:8px}
+  .stepper .num-input{width:110px;text-align:center;flex:0 0 auto}
+  .step-btn{width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:#17130d;color:#F1D69F;font-size:20px;font-weight:700;line-height:1;cursor:pointer;font-family:inherit;flex:0 0 auto}
+  .step-btn:hover{border-color:var(--gold)}
+  .step-btn:active{transform:translateY(1px)}
+
+  .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+  .chip{height:34px;border-radius:8px;border:1px solid var(--line);background:#17130d;color:#D9C6A4;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;padding:0 2px;font-variant-numeric:tabular-nums}
+  .chip:hover{border-color:var(--gold);color:#FFF0D6}
+  .chip:active{transform:translateY(1px)}
+  .chip.plus{color:#F1D69F;border-color:rgba(192,138,46,.45)}
+
+  .lock-note{margin:8px 0 0;padding:9px 11px;border-radius:8px;background:rgba(240,114,99,.10);border:1px solid rgba(240,114,99,.35);color:#FFC2B8;font-size:12.5px;line-height:1.55}
+  .lock-note b{color:#FFD9D1}
+
+  /* results */
+  .empty{margin-top:14px;padding:22px 16px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--sub);font-size:13px;background:rgba(255,255,255,.015)}
+  .empty b{color:var(--gold-pale)}
+
+  .verdict{position:relative;overflow:hidden;margin-top:14px;padding:16px;border-radius:16px;border:1px solid rgba(192,138,46,.55);background:linear-gradient(135deg,rgba(192,138,46,.22),rgba(192,138,46,.05) 55%,rgba(28,23,17,.92))}
+  .verdict-label{display:inline-block;font-size:11.5px;font-weight:700;color:#F1C97E;letter-spacing:.02em;padding:3px 9px;border-radius:999px;background:rgba(192,138,46,.16);border:1px solid rgba(192,138,46,.35)}
+  .verdict-main{margin-top:9px;font-size:clamp(20px,6vw,26px);font-weight:800;line-height:1.3;color:#FFF4DF;letter-spacing:-.02em}
+  .verdict-main.none{color:#E6D6BB;font-size:clamp(18px,5.2vw,22px)}
+  .verdict-sub{margin:4px 0 0;font-size:12.5px;color:var(--sub);line-height:1.55}
+  .verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .vg-item{background:rgba(14,11,8,.55);border:1px solid var(--line-soft);border-radius:10px;padding:8px 10px;min-width:0}
+  .vg-item span{display:block;font-size:11px;color:var(--muted)}
+  .vg-item b{display:block;font-size:13px;color:#F5E8D2;margin-top:1px;line-height:1.4}
+  .next-goal{margin-top:12px;padding-top:11px;border-top:1px dashed rgba(192,138,46,.35)}
+  .ng-label{font-size:11px;font-weight:700;color:var(--gold-bright);letter-spacing:.04em}
+  .ng-title{font-size:14.5px;font-weight:800;color:#FFE9C2;margin-top:2px;line-height:1.4}
+  .ng-gaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+  .gap-chip{font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;background:rgba(240,114,99,.12);border:1px solid rgba(240,114,99,.35);color:#FFBDB2;font-variant-numeric:tabular-nums;line-height:1.35}
+  .gap-chip.calm{background:rgba(192,138,46,.14);border-color:rgba(192,138,46,.4);color:#F1D69F}
+  .ng-note{margin:6px 0 0;font-size:11.5px;color:var(--sub);line-height:1.55}
+
+  .section{margin-top:16px}
+  .section-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 2px 8px;font-size:14px;font-weight:800;color:#F0E2CA;letter-spacing:-.01em}
+  .section-title .sub{font-weight:500;font-size:11.5px;color:var(--muted)}
+
+  .res-grid{display:grid;grid-template-columns:1fr;gap:9px}
+  .res{background:linear-gradient(180deg,rgba(34,28,20,.95),rgba(24,20,14,.96));border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:12px 13px;min-width:0}
+  .res.ok{border-left-color:#3FCF8E}
+  .res.cut{border-left-color:#E0A94A}
+  .res.fail{border-left-color:#F07263}
+  .res.locked{border-left-color:#7C6F5C}
+  .res-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px}
+  .res-name{font-size:14px;font-weight:800;color:#F8ECDA;letter-spacing:-.02em;line-height:1.4}
+  .badge{font-size:11.5px;font-weight:700;line-height:1.4;padding:4px 8px;border-radius:8px;border:1px solid transparent;white-space:normal}
+  .badge.ok{background:rgba(63,207,142,.13);border-color:rgba(63,207,142,.4);color:#8DF0C3}
+  .badge.cut{background:rgba(224,169,74,.14);border-color:rgba(224,169,74,.45);color:#F3CE8C}
+  .badge.fail{background:rgba(240,114,99,.12);border-color:rgba(240,114,99,.4);color:#FFB6AB}
+  .badge.locked{background:rgba(124,111,92,.16);border-color:rgba(124,111,92,.45);color:#CBBDA3}
+  .res .stat{margin-top:10px}
+  .stat-line{display:flex;align-items:baseline;justify-content:space-between;gap:4px 6px;flex-wrap:wrap}
+  .stat-label{font-size:11.5px;color:var(--muted);font-weight:600}
+  .stat-num{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums}
+  .stat-num b{font-size:13px;color:#FFF1DA;font-weight:800}
+  .stat-num .rec{color:var(--muted);font-size:11px}
+  .bar{position:relative;height:8px;border-radius:999px;background:#120f0a;border:1px solid #2b2419;margin-top:5px;overflow:hidden}
+  .bar .fill{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#B0781F,#E3B055);width:0;transition:width .25s ease}
+  .bar .fill.ok{background:linear-gradient(90deg,#2BAE76,#56E0A6)}
+  .bar .fill.fail{background:linear-gradient(90deg,#B84A3E,#F07263)}
+  .bar .cutmark{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.5)}
+  .res-note{margin:8px 0 0;font-size:11.5px;color:var(--sub);line-height:1.55}
+
+  .tips{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .tips li{position:relative;padding:10px 12px 10px 28px;background:rgba(28,23,17,.84);border:1px solid var(--line-soft);border-radius:10px;font-size:12.8px;line-height:1.65;color:#D9CDBB}
+  .tips li::before{content:"";position:absolute;left:12px;top:16px;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(192,138,46,.8)}
+  .tips b{color:#F6DFB4;font-weight:700}
+
+  .actions{display:grid;gap:8px;margin-top:16px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;font-size:14.5px;font-weight:800;text-decoration:none;cursor:pointer;border:1px solid transparent;font-family:inherit;letter-spacing:-.01em;padding:0 14px;text-align:center;line-height:1.3}
+  .btn.primary{background:linear-gradient(180deg,#E0AC4F,#C08A2E);color:#1A1308;border-color:#E5B65E;box-shadow:0 8px 22px rgba(192,138,46,.28)}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn.primary.copied{background:linear-gradient(180deg,#56E0A6,#2BAE76);border-color:#7DEDBD;box-shadow:0 8px 22px rgba(43,174,118,.25);color:#08281b}
+  .btn.primary:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+  .btn.outline{background:rgba(192,138,46,.06);color:#F1D69F;border-color:rgba(192,138,46,.55)}
+  .btn.outline:hover{background:rgba(192,138,46,.14);color:#FFF0D2}
+  .copy-hint{margin:7px 0 0;text-align:center;font-size:11.5px;color:var(--muted)}
+  .copy-hint b{color:var(--gold-pale)}
+
+  footer{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:11.5px;color:var(--muted);line-height:1.7}
+  footer p{margin:0 0 3px}
+  footer a{color:#D9B675;text-decoration:none;border-bottom:1px solid rgba(217,182,117,.35)}
+
+  @media (min-width:560px){
+    .actions{grid-template-columns:1fr 1fr}
+    .copy-hint{grid-column:1 / -1}
+  }
+  @media (min-width:620px){
+    .res-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:380px){
+    .wrap{padding-left:12px;padding-right:12px}
+    .panel{padding:14px}
+    .chip{font-size:11px}
+    .res{padding:11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand"><span class="dot"></span>게임베베 · 마비노기 모바일</div>
+    <h1>크라테야·어비스 <span class="gold">합격 판정 계산기</span></h1>
+    <p class="lead">캐릭터 레벨·전투력·마도 저항을 넣으면 크라테야와 룬다 어비스 신규 3구역, 4개 난이도의 입장 가능 여부를 바로 판정해 줘요.</p>
+  </header>
+
+  <section class="panel" aria-label="내 캐릭터 수치 입력">
+    <div class="panel-head">
+      <h2>내 캐릭터 수치</h2>
+      <button type="button" class="reset" id="resetBtn">초기화</button>
+    </div>
+
+    <div class="field">
+      <div class="field-top">
+        <label for="level">캐릭터 레벨</label>
+        <span class="hint">기본 100 · 레이드 메뉴는 100레벨부터</span>
+      </div>
+      <div class="stepper">
+        <button type="button" class="step-btn" data-step="level" data-delta="-1" aria-label="레벨 1 내리기">−</button>
+        <input id="level" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*" value="100" maxlength="3" autocomplete="off" aria-describedby="levelNote">
+        <button type="button" class="step-btn" data-step="level" data-delta="1" aria-label="레벨 1 올리기">+</button>
+      </div>
+      <p class="lock-note" id="levelNote" hidden>🔒 <b>캐릭터 100레벨 미만</b>이면 레이드 메뉴가 열리지 않아 크라테야에 입장할 수 없어요. 100레벨을 먼저 달성하세요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-top">
+        <label for="power">현재 전투력</label>
+        <span class="hint">크라테야 입문 컷 85,500</span>
+      </div>
+      <input id="power" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="예: 95,000" maxlength="9" autocomplete="off">
+      <div class="chips" role="group" aria-label="전투력 빠른 증감">
+        <button type="button" class="chip" data-target="power" data-delta="-10000" aria-label="전투력 10,000 빼기">−10,000</button>
+        <button type="button" class="chip" data-target="power" data-delta="-1000" aria-label="전투력 1,000 빼기">−1,000</button>
+        <button type="button" class="chip plus" data-target="power" data-delta="1000" aria-label="전투력 1,000 더하기">+1,000</button>
+        <button type="button" class="chip plus" data-target="power" data-delta="10000" aria-label="전투력 10,000 더하기">+10,000</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-top">
+        <label for="res">현재 마도 저항</label>
+        <span class="hint">어비스 입문 컷 1,500</span>
+      </div>
+      <input id="res" class="num-input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="예: 2,100" maxlength="9" autocomplete="off">
+      <div class="chips" role="group" aria-label="마도 저항 빠른 증감">
+        <button type="button" class="chip" data-target="res" data-delta="-500" aria-label="마도 저항 500 빼기">−500</button>
+        <button type="button" class="chip" data-target="res" data-delta="-100" aria-label="마도 저항 100 빼기">−100</button>
+        <button type="button" class="chip plus" data-target="res" data-delta="100" aria-label="마도 저항 100 더하기">+100</button>
+        <button type="button" class="chip plus" data-target="res" data-delta="500" aria-label="마도 저항 500 더하기">+500</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-live="polite">
+    <div class="empty" id="emptyState">💡 <b>전투력</b>과 <b>마도 저항</b>을 입력하면 4개 난이도 판정이 바로 나와요.</div>
+    <div id="resultBody" hidden>
+      <div class="verdict" id="verdict">
+        <span class="verdict-label">지금 바로 입장 가능한 최고 난이도</span>
+        <div class="verdict-main" id="verdictMain">—</div>
+        <p class="verdict-sub" id="verdictSub"></p>
+        <div class="verdict-grid">
+          <div class="vg-item"><span>⚔️ 크라테야 최고</span><b id="bestRaid">—</b></div>
+          <div class="vg-item"><span>🌊 어비스 최고</span><b id="bestAbyss">—</b></div>
+        </div>
+        <div class="next-goal">
+          <div class="ng-label">다음 목표</div>
+          <div class="ng-title" id="ngTitle">—</div>
+          <div class="ng-gaps" id="ngGaps"></div>
+          <p class="ng-note" id="ngNote"></p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">⚔️ 크라테야 <span class="sub">4인 레이드 · 입문 / 어려움 (매우 어려움은 2027년 1월)</span></h2>
+        <div class="res-grid" id="groupKratea"></div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">🌊 룬다 어비스 신규 3구역 <span class="sub">해저에 버려진 신전 · 환영의 닻 · 진홍의 요람</span></h2>
+        <div class="res-grid" id="groupAbyss"></div>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title">🎯 다음 목표까지 파밍 팁</h2>
+        <ul class="tips" id="tips"></ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button type="button" class="btn primary" id="copyBtn" disabled>📋 결과 복사하기</button>
+    <a class="btn outline" href="https://gamebebe.tistory.com/47" target="_blank" rel="noopener">📖 공략 글(/47) 보러 가기</a>
+  </div>
+  <p class="copy-hint">복사한 결과에는 공략 글 링크(<b>/47</b>)와 계산기 링크가 같이 들어가요.</p>
+
+  <footer>
+    <p>기준: 2026.12.21 · 마비노기 모바일 12/17 업데이트 노트 공개 수치</p>
+    <p>일정과 보상은 서버 사정으로 달라질 수 있으니 입장 전에 게임 안 공지를 한 번 더 확인하세요.</p>
+    <p><a href="https://gamebebe.tistory.com/47" target="_blank" rel="noopener">크라테야 개방 공략 글</a> · <a href="https://gamebebe.tistory.com" target="_blank" rel="noopener">게임베베</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var CALC_URL = 'https://the0809cokr-ai.github.io/enter-radar/kratea-calc.html';
+  var POST_URL = 'https://gamebebe.tistory.com/47';
+
+  var RULES = [
+    { id:'kratea-entry', group:'kratea', tier:1, name:'크라테야 입문', shortName:'크라테야 입문', needPower:85500, recPower:90000, needRes:2000 },
+    { id:'kratea-hard',  group:'kratea', tier:2, name:'크라테야 어려움', shortName:'크라테야 어려움', needPower:112000, recPower:118000, needRes:2900 },
+    { id:'abyss-entry',  group:'abyss',  tier:1, name:'룬다 어비스 신규 3구역 입문', shortName:'어비스 입문', needPower:88000, recPower:93000, needRes:1500 },
+    { id:'abyss-hard',   group:'abyss',  tier:2, name:'룬다 어비스 신규 3구역 어려움', shortName:'어비스 어려움', needPower:105000, recPower:111000, needRes:2200 }
+  ];
+  // 난이도 순위: 어려움 > 입문, 같은 단계면 크라테야(레이드) → 어비스, 그다음 요구 전투력
+  function rankCompare(a, b){
+    if (b.rule.tier !== a.rule.tier) return b.rule.tier - a.rule.tier;
+    var ga = a.rule.group === 'kratea' ? 1 : 0, gb = b.rule.group === 'kratea' ? 1 : 0;
+    if (gb !== ga) return gb - ga;
+    return b.rule.needPower - a.rule.needPower;
+  }
+
+  var levelInput = document.getElementById('level');
+  var powerInput = document.getElementById('power');
+  var resInput = document.getElementById('res');
+  var levelNote = document.getElementById('levelNote');
+  var emptyState = document.getElementById('emptyState');
+  var resultBody = document.getElementById('resultBody');
+  var verdictMain = document.getElementById('verdictMain');
+  var verdictSub = document.getElementById('verdictSub');
+  var bestRaidEl = document.getElementById('bestRaid');
+  var bestAbyssEl = document.getElementById('bestAbyss');
+  var ngTitle = document.getElementById('ngTitle');
+  var ngGaps = document.getElementById('ngGaps');
+  var ngNote = document.getElementById('ngNote');
+  var groupKratea = document.getElementById('groupKratea');
+  var groupAbyss = document.getElementById('groupAbyss');
+  var tipsEl = document.getElementById('tips');
+  var copyBtn = document.getElementById('copyBtn');
+  var resetBtn = document.getElementById('resetBtn');
+
+  function fmt(n){
+    n = Math.max(0, Math.floor(Number(n) || 0));
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function digits(s){ return String(s == null ? '' : s).replace(/[^\d]/g, ''); }
+  function toInt(s, max){
+    var d = digits(s).replace(/^0+(?=\d)/, '').slice(0, 9);
+    var n = d ? parseInt(d, 10) : 0;
+    if (typeof max === 'number') n = Math.min(n, max);
+    return n;
+  }
+
+  /* ---- input formatting ---- */
+  function formatField(inp, maxDigits){
+    var raw = inp.value || '';
+    var pos = (typeof inp.selectionStart === 'number') ? inp.selectionStart : raw.length;
+    var digitsBefore = digits(raw.slice(0, pos)).length;
+    var d = digits(raw).replace(/^0+(?=\d)/, '').slice(0, maxDigits);
+    var val = d ? fmt(parseInt(d, 10)) : '';
+    inp.value = val;
+    if (document.activeElement === inp) {
+      var cnt = 0, i = 0;
+      if (digitsBefore === 0) {
+        inp.setSelectionRange(0, 0);
+      } else {
+        for (; i < val.length; i++) {
+          if (/\d/.test(val.charAt(i))) cnt++;
+          if (cnt >= digitsBefore) { i++; break; }
+        }
+        var p = Math.min(i, val.length);
+        inp.setSelectionRange(p, p);
+      }
+    }
+  }
+
+  function bump(targetId, delta){
+    var inp = document.getElementById(targetId);
+    var cur = toInt(inp.value, targetId === 'level' ? 999 : 9999999);
+    var min = targetId === 'level' ? 1 : 0;
+    var max = targetId === 'level' ? 999 : 9999999;
+    cur = Math.max(min, Math.min(max, cur + delta));
+    inp.value = fmt(cur);
+    render();
+  }
+
+  /* ---- evaluation ---- */
+  function evaluate(power, res, level){
+    var levelOk = level >= 100;
+    return RULES.map(function(r){
+      var powerGap = Math.max(0, r.needPower - power);
+      var resGap = Math.max(0, r.needRes - res);
+      var locked = (r.group === 'kratea' && !levelOk);
+      var statsOk = powerGap === 0 && resGap === 0;
+      var state;
+      if (locked) state = 'locked';
+      else if (!statsOk) state = 'fail';
+      else state = (power >= r.recPower) ? 'ok' : 'cut';
+      return {
+        rule: r,
+        state: state,
+        powerGap: powerGap,
+        resGap: resGap,
+        accessible: (state === 'ok' || state === 'cut')
+      };
+    });
+  }
+
+  function badgeText(ev){
+    if (ev.state === 'ok') return '입장 가능 · 권장 충족';
+    if (ev.state === 'cut') return '입장 가능 · 최소 컷 통과';
+    if (ev.state === 'locked') return '입장 불가 (캐릭터 100레벨 미만 · 레이드 메뉴 미해금)';
+    var parts = [];
+    if (ev.powerGap > 0) parts.push('전투력 ' + fmt(ev.powerGap) + ' 부족');
+    if (ev.resGap > 0) parts.push('마도 저항 ' + fmt(ev.resGap) + ' 부족');
+    return '입장 불가 (' + parts.join(' · ') + ')';
+  }
+  function badgeCopyText(ev){
+    if (ev.state === 'ok') return '입장 가능 (권장 충족)';
+    if (ev.state === 'cut') return '입장 가능 (최소 컷 통과)';
+    if (ev.state === 'locked') return '입장 불가 (캐릭터 100레벨 미만 · 레이드 메뉴 미해금)';
+    var parts = [];
+    if (ev.powerGap > 0) parts.push('전투력 ' + fmt(ev.powerGap) + ' 부족');
+    if (ev.resGap > 0) parts.push('마도 저항 ' + fmt(ev.resGap) + ' 부족');
+    return '입장 불가 (' + parts.join(' · ') + ')';
+  }
+
+  function cardHTML(ev, power, res){
+    var r = ev.rule;
+    var powerPct = Math.min(100, (power / r.recPower) * 100);
+    var resPct = Math.min(100, (res / r.needRes) * 100);
+    var cutPct = Math.min(100, (r.needPower / r.recPower) * 100);
+    var powerFill = power >= r.recPower ? 'ok' : (power >= r.needPower ? '' : 'fail');
+    var resFill = res >= r.needRes ? 'ok' : 'fail';
+    var html = '';
+    html += '<article class="res ' + ev.state + '">';
+    html += '<div class="res-head"><span class="res-name">' + r.name + '</span><span class="badge ' + ev.state + '">' + badgeText(ev) + '</span></div>';
+    html += '<div class="stat">';
+    html += '<div class="stat-line"><span class="stat-label">전투력</span><span class="stat-num"><b>' + fmt(power) + '</b> / ' + fmt(r.needPower) + ' <span class="rec">· 권장 ' + fmt(r.recPower) + '</span></span></div>';
+    html += '<div class="bar" role="img" aria-label="전투력 진행률 ' + powerPct.toFixed(0) + '%"><span class="fill ' + powerFill + '" style="width:' + powerPct.toFixed(1) + '%"></span><span class="cutmark" style="left:calc(' + cutPct.toFixed(1) + '% - 1px)"></span></div>';
+    html += '</div>';
+    html += '<div class="stat">';
+    html += '<div class="stat-line"><span class="stat-label">마도 저항</span><span class="stat-num"><b>' + fmt(res) + '</b> / ' + fmt(r.needRes) + '</span></div>';
+    html += '<div class="bar" role="img" aria-label="마도 저항 진행률 ' + resPct.toFixed(0) + '%"><span class="fill ' + resFill + '" style="width:' + resPct.toFixed(1) + '%"></span></div>';
+    html += '</div>';
+    if (ev.state === 'locked') {
+      var extra = '';
+      if (ev.powerGap > 0 || ev.resGap > 0) {
+        var gp = [];
+        if (ev.powerGap > 0) gp.push('전투력 ' + fmt(ev.powerGap));
+        if (ev.resGap > 0) gp.push('마도 저항 ' + fmt(ev.resGap));
+        extra = ' 지금 수치로는 ' + gp.join(' · ') + '이 더 필요해요.';
+      } else {
+        extra = ' 전투력·마도 저항은 이미 입문 컷 이상이에요.';
+      }
+      html += '<p class="res-note">🔒 캐릭터 100레벨을 달성하면 레이드 메뉴가 열려요.' + extra + '</p>';
+    }
+    html += '</article>';
+    return html;
+  }
+
+  function computeNextGoal(evals, level, power, res){
+    var levelOk = level >= 100;
+    var accessible = evals.filter(function(e){ return e.accessible; });
+    var krateaEntry = evals[0];
+
+    if (!levelOk) {
+      var gapParts = ['레벨 +' + (100 - level)];
+      if (krateaEntry.powerGap > 0) gapParts.push('전투력 +' + fmt(krateaEntry.powerGap));
+      if (krateaEntry.resGap > 0) gapParts.push('마도 저항 +' + fmt(krateaEntry.resGap));
+      var note = '100레벨을 달성하면 레이드 메뉴가 열려요.';
+      if (accessible.length) note += ' 룬다 어비스는 지금 수치로 입장 가능해요.';
+      if (krateaEntry.powerGap > 0 || krateaEntry.resGap > 0) {
+        var kp = [];
+        if (krateaEntry.powerGap > 0) kp.push('전투력 +' + fmt(krateaEntry.powerGap));
+        if (krateaEntry.resGap > 0) kp.push('마도 저항 +' + fmt(krateaEntry.resGap));
+        note += ' 해금 후 크라테야 입문까지 ' + kp.join(' · ') + ' 남아요.';
+      } else {
+        note += ' 전투력·마도 저항은 이미 크라테야 입문 컷을 넘었어요.';
+      }
+      return {
+        title: '캐릭터 레벨 100 달성 (' + (100 - level) + '레벨 남음)',
+        gaps: gapParts,
+        note: note,
+        calm: false
+      };
+    }
+
+    var locked = evals.filter(function(e){ return !e.accessible; })
+      .sort(function(a,b){ return a.rule.needPower - b.rule.needPower; });
+
+    if (locked.length) {
+      var t = locked[0];
+      var gaps = [];
+      if (t.powerGap > 0) gaps.push('전투력 +' + fmt(t.powerGap));
+      if (t.resGap > 0) gaps.push('마도 저항 +' + fmt(t.resGap));
+      var recGap = Math.max(0, t.rule.recPower - power);
+      var note2 = recGap > 0 ? '권장 전투력 ' + fmt(t.rule.recPower) + '까지는 전투력 +' + fmt(recGap) + ' 더 필요해요.' : '권장 전투력까지는 이미 충족했어요.';
+      if (locked.length > 1) {
+        note2 += ' 그다음 목표는 ' + locked[1].rule.name + '이에요.';
+      }
+      return { title: t.rule.name, gaps: gaps, note: note2, calm: false };
+    }
+
+    // all accessible → recommended goal
+    var recUnmet = evals.filter(function(e){ return e.rule.recPower > power; })
+      .sort(function(a,b){ return a.rule.needPower - b.rule.needPower; });
+    if (recUnmet.length) {
+      var r0 = recUnmet[0];
+      return {
+        title: '권장 목표 · ' + r0.rule.name,
+        gaps: ['전투력 +' + fmt(r0.rule.recPower - power)],
+        note: '권장 전투력 ' + fmt(r0.rule.recPower) + '까지 채우면 더 안정적으로 잡을 수 있어요.',
+        calm: true
+      };
+    }
+    return {
+      title: '4개 난이도 모두 권장 충족!',
+      gaps: ['전부 입장 가능'],
+      note: '이번 주는 룬다 어비스 신규 3구역을 먼저 돌고, 크라테야 어려움으로 적색 아티팩트(★10)를 노려 보세요.',
+      calm: true
+    };
+  }
+
+  function buildTips(evals, level, power, res){
+    var levelOk = level >= 100;
+    var tips = [];
+    if (!levelOk) {
+      tips.push('캐릭터 <b>100레벨</b>을 먼저 찍으세요. <b>레이드 메뉴</b>가 100레벨부터 열려요.');
+      var ke = evals[0];
+      if (ke.powerGap > 0 || ke.resGap > 0) {
+        var g = [];
+        if (ke.powerGap > 0) g.push('전투력 +' + fmt(ke.powerGap));
+        if (ke.resGap > 0) g.push('마도 저항 +' + fmt(ke.resGap));
+        tips.push('레벨 100을 찍은 뒤 크라테야 입문까지 <b>' + g.join(' · ') + '</b> 남았어요. 입문 컷은 전투력 85,500 · 마도 저항 2,000이에요.');
+      }
+    } else {
+      var locked = evals.filter(function(e){ return !e.accessible; })
+        .sort(function(a,b){ return a.rule.needPower - b.rule.needPower; });
+      if (locked.length) {
+        var t = locked[0];
+        var parts = [];
+        if (t.powerGap > 0) parts.push('전투력 +' + fmt(t.powerGap));
+        if (t.resGap > 0) parts.push('마도 저항 +' + fmt(t.resGap));
+        var line = t.rule.name + '까지 <b>' + parts.join(' · ') + '</b> 남았어요.';
+        if (t.rule.id === 'kratea-hard') line += ' 크라테야 어려움 이상에서 적색 아티팩트(★10)가 나와요.';
+        if (t.rule.group === 'abyss') line += ' 어비스 신규 3구역에서는 새 재화 \'아득한 심해의 화석\'도 나와요.';
+        tips.push(line);
+      } else {
+        tips.push('4개 난이도 모두 입장 가능해요. 권장 전투력까지 채우면 클리어가 한결 안정적이에요.');
+      }
+    }
+    tips.push('<b>적색 아티팩트(★10)</b>는 크라테야 <b>어려움 이상</b> 클리어 보상과 고양이 선장 상점에서 나와요. 공통 아티팩트보다 성능이 좋은 대신, 색마다 효과는 하나만 적용돼요.');
+    tips.push('<b>신화 방어구 인챈트 스크롤 「어스름불(★10)」</b>은 클리어 보상이 아니라 고양이 선장 상점에서 <b>금빛 영광의 휘장 조각 90개</b>로 사요. 휘장 조각은 입문 10개·어려움 20개씩 주고, 황금색·적색 팔라딘 아티팩트 상자(60개)나 적색 선택 상자(90개·누적 180개 소모 후)로도 바꿔요.');
+    tips.push('<b>룬다 어비스 주간 전리품 3회</b>는 기존·신규 구역이 같이 써요. 기존 구역을 먼저 돌면 신규 3구역 몫이 사라지니 <b>신규 3구역을 먼저</b> 도세요. 첫 주간 정산은 12월 28일 오전 6시예요.');
+    tips.push('<b>도전! 크라테야</b> 이벤트는 2027년 1월 14일 5시 59분까지 — 입문·어려움을 한 번씩 깨면 데카 500개·룬의 파편 600개를 받아요(서버 단위). 크라테야 <b>매우 어려움</b>은 2027년 1월 오픈 예정이에요.');
+    return tips;
+  }
+
+  function buildCopyText(evals, level, power, res, best, nextGoal){
+    var lines = [];
+    lines.push('🧮 마비노기 모바일 크라테야·어비스 합격 판정');
+    lines.push('');
+    lines.push('캐릭터 Lv.' + level + ' · 전투력 ' + fmt(power) + ' · 마도 저항 ' + fmt(res));
+    if (level < 100) lines.push('🔒 캐릭터 100레벨 미만 — 레이드 메뉴 미해금');
+    lines.push('');
+    evals.forEach(function(ev){
+      var mark = (ev.state === 'ok' || ev.state === 'cut') ? '✅' : (ev.state === 'locked' ? '🔒' : '❌');
+      lines.push(mark + ' ' + ev.rule.name + ' — ' + badgeCopyText(ev));
+    });
+    lines.push('');
+    lines.push('▶ 지금 갈 수 있는 최고 난이도: ' + (best ? best.rule.name : '없음'));
+    lines.push('▶ 다음 목표: ' + nextGoal.title + (nextGoal.gaps.length && nextGoal.gaps[0] !== '전부 입장 가능' ? ' (' + nextGoal.gaps.join(' · ') + ')' : ''));
+    lines.push('');
+    lines.push('내 수치도 판정해 보기 👉 ' + CALC_URL);
+    lines.push('공략 글 👉 ' + POST_URL);
+    lines.push('※ 기준: 2026.12.21 · 마비노기 모바일 12/17 업데이트 노트');
+    return lines.join('\n');
+  }
+
+  var lastCopyText = '';
+  var lastState = null;
+
+  function render(){
+    var level = toInt(levelInput.value, 999);
+    var power = toInt(powerInput.value, 9999999);
+    var res = toInt(resInput.value, 9999999);
+    var hasInput = (powerInput.value !== '' || resInput.value !== '');
+
+    if (levelInput.value !== '' && level < 1) level = 1;
+    levelNote.hidden = (level >= 100);
+
+    if (!hasInput) {
+      emptyState.hidden = false;
+      resultBody.hidden = true;
+      copyBtn.disabled = true;
+      copyBtn.classList.remove('copied');
+      copyBtn.textContent = '📋 결과 복사하기';
+      lastCopyText = '';
+      lastState = null;
+      return;
+    }
+
+    emptyState.hidden = true;
+    resultBody.hidden = false;
+    copyBtn.disabled = false;
+
+    var evals = evaluate(power, res, level);
+    var accessible = evals.filter(function(e){ return e.accessible; })
+      .sort(rankCompare);
+    var best = accessible[0] || null;
+
+    // verdict main
+    if (best) {
+      verdictMain.textContent = best.rule.name;
+      verdictMain.className = 'verdict-main';
+      if (best.state === 'cut') {
+        verdictSub.textContent = '최소 컷 통과 — 권장 전투력 ' + fmt(best.rule.recPower) + '까지 전투력 ' + fmt(Math.max(0, best.rule.recPower - power)) + ' 남았어요.';
+      } else {
+        verdictSub.textContent = '권장 전투력 ' + fmt(best.rule.recPower) + '까지 충족했어요.';
+      }
+    } else {
+      verdictMain.textContent = '아직 입장 가능한 난이도가 없어요';
+      verdictMain.className = 'verdict-main none';
+      verdictSub.textContent = (level < 100)
+        ? '캐릭터 100레벨 미만 — 레이드 메뉴가 아직 열리지 않았어요.'
+        : '입문 컷을 먼저 넘겨 보세요.';
+    }
+
+    function groupBest(group){
+      var list = accessible.filter(function(e){ return e.rule.group === group; });
+      return list.length ? list[0].rule.shortName : '—';
+    }
+    bestRaidEl.textContent = groupBest('kratea');
+    bestAbyssEl.textContent = groupBest('abyss');
+
+    var nextGoal = computeNextGoal(evals, level, power, res);
+    ngTitle.textContent = nextGoal.title;
+    ngGaps.innerHTML = '';
+    nextGoal.gaps.forEach(function(g){
+      var span = document.createElement('span');
+      span.className = 'gap-chip' + (nextGoal.calm ? ' calm' : '');
+      span.textContent = g;
+      ngGaps.appendChild(span);
+    });
+    ngNote.textContent = nextGoal.note;
+
+    // cards
+    var krateaHTML = '', abyssHTML = '';
+    evals.forEach(function(ev){
+      if (ev.rule.group === 'kratea') krateaHTML += cardHTML(ev, power, res);
+      else abyssHTML += cardHTML(ev, power, res);
+    });
+    groupKratea.innerHTML = krateaHTML;
+    groupAbyss.innerHTML = abyssHTML;
+
+    // tips
+    var tips = buildTips(evals, level, power, res);
+    var tipsHTML = '';
+    tips.forEach(function(t){ tipsHTML += '<li>' + t + '</li>'; });
+    tipsEl.innerHTML = tipsHTML;
+
+    lastState = { evals: evals, level: level, power: power, res: res, best: best, nextGoal: nextGoal };
+    lastCopyText = buildCopyText(evals, level, power, res, best, nextGoal);
+    copyBtn.dataset.text = lastCopyText;
+  }
+
+  /* ---- events ---- */
+  levelInput.addEventListener('input', function(){
+    var pos = levelInput.selectionStart;
+    var raw = levelInput.value;
+    var d = digits(raw).replace(/^0+(?=\d)/, '').slice(0, 3);
+    levelInput.value = d;
+    try { levelInput.setSelectionRange(Math.min(pos == null ? d.length : pos, d.length), Math.min(pos == null ? d.length : pos, d.length)); } catch(e){}
+    render();
+  });
+  levelInput.addEventListener('blur', function(){
+    if (levelInput.value === '') { levelInput.value = '100'; render(); }
+  });
+
+  powerInput.addEventListener('input', function(){ formatField(powerInput, 7); render(); });
+  resInput.addEventListener('input', function(){ formatField(resInput, 7); render(); });
+
+  document.querySelectorAll('[data-target]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      bump(btn.getAttribute('data-target'), parseInt(btn.getAttribute('data-delta'), 10));
+    });
+  });
+  document.querySelectorAll('[data-step]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var targetId = btn.getAttribute('data-step');
+      var delta = parseInt(btn.getAttribute('data-delta'), 10);
+      bump(targetId, delta);
+      if (targetId === 'level') {
+        levelInput.value = digits(levelInput.value).replace(/^0+(?=\d)/, '').slice(0, 3) || '100';
+        render();
+      }
+    });
+  });
+
+  resetBtn.addEventListener('click', function(){
+    levelInput.value = '100';
+    powerInput.value = '';
+    resInput.value = '';
+    copyBtn.classList.remove('copied');
+    render();
+    powerInput.focus();
+  });
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  var copyTimer = null;
+  copyBtn.addEventListener('click', function(){
+    if (!lastCopyText) return;
+    var done = function(ok){
+      copyBtn.classList.toggle('copied', ok);
+      copyBtn.textContent = ok ? '✅ 복사됐어요! 카톡·커뮤니티에 붙여넣기' : '⚠️ 복사 실패 — 다시 눌러 주세요';
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function(){
+        copyBtn.classList.remove('copied');
+        copyBtn.textContent = '📋 결과 복사하기';
+      }, 2800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastCopyText).then(function(){ done(true); }, function(){
+        done(fallbackCopy(lastCopyText));
+      });
+    } else {
+      done(fallbackCopy(lastCopyText));
+    }
+  });
+
+  /* ---- prefill from query (?lv=100&p=95000&r=2100) ---- */
+  (function initFromQuery(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var lv = q.get('lv'), p = q.get('p') || q.get('power'), r = q.get('r') || q.get('res');
+      if (lv != null) {
+        var ld = digits(lv).slice(0, 3);
+        levelInput.value = ld || '100';
+      }
+      if (p != null) {
+        var pd = digits(p).replace(/^0+(?=\d)/, '').slice(0, 7);
+        powerInput.value = pd ? fmt(parseInt(pd, 10)) : '';
+      }
+      if (r != null) {
+        var rd = digits(r).replace(/^0+(?=\d)/, '').slice(0, 7);
+        resInput.value = rd ? fmt(parseInt(rd, 10)) : '';
+      }
+    } catch(e){}
+  })();
+
+  // test hook (read-only helpers)
+  window.krateaCalc = {
+    evaluate: evaluate,
+    getCopyText: function(){ return lastCopyText; },
+    getState: function(){ return lastState; },
+    render: render
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
