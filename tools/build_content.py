@@ -19,9 +19,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-22T23:56:00+09:00"
-VERSION = 27
+UPDATED_AT = "2026-12-23T01:05:00+09:00"
+VERSION = 28
 
+# v28: 에픽 6일차 무료 게임 던전 크롤러(Dungeon Clawler, 12/23 01:00~12/24 01:00 KST) — 한국 스토어 정상 무료·한국어 지원, 스팀 88% 매우 긍정적·겨울세일 9,750원
 # v27: SLL 윈터 4강 1경기 결과 — 교톰사고 3:2 팀운고트 정글(5세트 미드 김민교 빅토르) → 교톰사고 결승 진출, 4강 2경기 12/23 18:00 낙구리방범대 vs 불밧따연타
 # v26: 데모닉 마작 한국어판 보강 — 스팀은 한국어 미지원, 스토브(STOVE)에 '황천마작'(스토브 한글화·15세 이용가·16,650원)으로 정식 출시 확인
 # v25: 에픽 5일차 무료 게임 데모닉 마작(Demonic Mahjong, 12/22 01:00~12/23 01:00 KST) — 한국 스토어 지역 차단(출시 절차 확인 중), 스팀 95% 압도적으로 긍정적·겨울세일 25% 13,870원
@@ -217,11 +218,14 @@ def art(kind, a):
             f'<path d="M-132 118 h264" stroke="{a}" stroke-width="10" stroke-linecap="round" opacity="0.7"/>'
             f'<circle cx="-102" cy="86" r="14" fill="{a}" opacity="0.5"/></g>'
         ),
-        "mahjong": (
+        "claw": (
             f'<g transform="translate(612,206)">'
-            f'<rect x="-84" y="-118" width="168" height="220" rx="20" fill="none" stroke="{a}" stroke-width="12"/>'
-            f'<rect x="-52" y="-86" width="104" height="156" rx="12" fill="{a}" opacity="0.22"/>'
-            f'<text x="0" y="40" text-anchor="middle" fill="{a}" font-size="100" font-weight="900" font-family="sans-serif">中</text></g>'
+            f'<rect x="-112" y="-140" width="224" height="256" rx="18" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M-88 -104 H88" stroke="{a}" stroke-width="8" opacity="0.7"/>'
+            f'<path d="M0 -104 V-62" stroke="{a}" stroke-width="8"/>'
+            f'<path d="M0 -62 Q-46 -50 -40 -6 Q-36 14 -16 10" fill="none" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
+            f'<path d="M0 -62 Q46 -50 40 -6 Q36 14 16 10" fill="none" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
+            f'<path d="M0 8 L22 38 L0 66 L-22 38 Z" fill="{a}" opacity="0.85"/></g>'
         ),
         "film": (
             f'<g transform="translate(612,206)">'
@@ -408,14 +412,17 @@ POSTERS = {
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">그레이브야드 키퍼</text>'
         '<text x="66" y="336" fill="#D8E8B0" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
     ),
-    "mahjong": (
-        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#17102E"/>'
+    "claw": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#12102B"/>'
         '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
-        '<g transform="translate(612,206)"><rect x="-84" y="-118" width="168" height="220" rx="20" fill="none" stroke="#A5B4FC" stroke-width="12"/>'
-        '<rect x="-52" y="-86" width="104" height="156" rx="12" fill="#A5B4FC" opacity="0.22"/>'
-        '<text x="0" y="40" text-anchor="middle" fill="#A5B4FC" font-size="100" font-weight="900" font-family="sans-serif">中</text></g>'
-        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">데모닉 마작</text>'
-        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국 잠김</text></svg>'
+        '<g transform="translate(612,206)"><rect x="-112" y="-140" width="224" height="256" rx="18" fill="none" stroke="#A5B4FC" stroke-width="12"/>'
+        '<path d="M-88 -104 H88" stroke="#A5B4FC" stroke-width="8" opacity="0.7"/>'
+        '<path d="M0 -104 V-62" stroke="#A5B4FC" stroke-width="8"/>'
+        '<path d="M0 -62 Q-46 -50 -40 -6 Q-36 14 -16 10" fill="none" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/>'
+        '<path d="M0 -62 Q46 -50 40 -6 Q36 14 16 10" fill="none" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/>'
+        '<path d="M0 8 L22 38 L0 66 L-22 38 Z" fill="#A5B4FC" opacity="0.85"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">던전 크롤러</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
     ),
     "gift_drama": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B132B"/>'
@@ -730,17 +737,17 @@ ITEMS = [
     ),
     item(
         id="epic_sandrock", cat="game", catLabel="🎮 게임", era="new",
-        svg="mahjong", rating="4.7", tier="🎁 24시간만 무료 · 한국 잠김",
-        badges=[{"text": "12/22 01:00 공개", "cls": "hot"}, {"text": "한국 스토어 잠김", "cls": "free"}],
-        title="에픽 무료 — 데모닉 마작, 12월 23일 새벽 1시까지 (한국 잠김)",
-        hook="마작을 로그라이크 덱빌딩으로 비틀어 만든 게임 · 스팀 95% 압도적으로 긍정적 · 한국 에픽 스토어는 '출시 절차 확인 중'으로 잠김, 한국어는 스토브 '황천마작'",
-        place="에픽게임즈 스토어 (PC · Windows·Mac) · 한국 스토어 잠김",
-        scheduleTag="12/22 01:00 ~ 12/23 01:00 · 24시간",
-        meta1Label="무료 기간", meta1Val="2026-12-22 01:00 ~ 12-23 01:00 (KST)",
-        meta2Label="다음 무료", meta2Val="12/23 01:00 '미스터리 게임 7'",
-        meta3Label="정가/평점", meta3Val="18,500원 · 스팀 95% 긍정적",
-        story="마작 패로 조합을 짓고 점수를 쌓아 보스를 잡는 로그라이크 덱빌딩. 스팀에서 95%가 긍정적일 만큼 평가가 좋지만, 이번 무료는 한국 에픽 스토어에서 잠겨 있어요.",
-        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 22일 새벽 1시부터 24시간 동안은 'Demonic Mahjong'(데모닉 마작)이에요. 마작 규칙을 로그라이크 덱빌딩으로 비틀어 손에 든 패로 조합을 만들고 점수를 쌓아 보스를 잡는 게임으로, 2025년 7월 15일에 나왔어요. 개발은 Boxed Lighting Games, 배급은 Omegames Studio와 NPC Entertainment가 맡았어요. 스팀 이용자 평가는 4,041개 중 95%가 긍정적(압도적으로 긍정적)이고 최근 30일도 66개 중 96%가 긍정적이며, 정가는 18,500원이고 겨울세일로 25% 할인된 13,870원에 팔고 있어요. 스팀판 지원 언어는 중국어 간체·번체, 영어, 일본어뿐이라 한국어는 없고, 한국어로 하려면 스토브(STOVE)에 '황천마작'으로 정식 출시된 판(스토브 한글화·15세 이용가·16,650원)이 있어요. 한국 에픽 스토어에서는 '본 게임의 대한민국 출시 절차를 확인 또는 준비 중입니다'라는 안내만 뜨고 '받기' 버튼이 없고, 한국 무료 게임 페이지에도 '잠긴 무료 게임' 카드만 보여요. 3일차 1000xRESIST 때와 같은 지역 차단이라 우회는 추천하지 않고, 스팀 겨울세일 13,870원이나 스토브 '황천마작'이 대안이에요. 다음 무료작은 12월 23일 새벽 1시에 '미스터리 게임 7'로 교체되고, 이름은 그 시각에 공개돼요.",
+        svg="claw", rating="4.7", tier="🎁 24시간만 무료 · 한국어",
+        badges=[{"text": "12/23 01:00 공개", "cls": "hot"}, {"text": "한국어 지원", "cls": "free"}],
+        title="에픽 무료 — 던전 크롤러, 12월 24일 새벽 1시까지 (한국어)",
+        hook="인형 뽑기(크레인)로 던전 아이템을 집는 로그라이크 덱빌딩 · 스팀 88% 매우 긍정적 · 한국 에픽 스토어에서 정상 무료, 한국어 지원",
+        place="에픽게임즈 스토어 (PC · 윈도우·맥)",
+        scheduleTag="12/23 01:00 ~ 12/24 01:00 · 24시간",
+        meta1Label="무료 기간", meta1Val="2026-12-23 01:00 ~ 12-24 01:00 (KST)",
+        meta2Label="다음 무료", meta2Val="12/24 01:00 '미스터리 게임 8'",
+        meta3Label="정가/평점", meta3Val="15,000원 · 스팀 88% 긍정적",
+        story="인형 뽑기 기계(크레인)로 무기와 아이템을 집어 올려 던전을 헤치는 로그라이크 덱빌딩. 스팀에서 88%가 긍정적이고, 이번엔 한국 에픽 스토어에서 한국어로 받을 수 있어요.",
+        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 23일 새벽 1시부터 24시간 동안은 'Dungeon Clawler'(던전 크롤러)예요. 인형 뽑기 기계(크레인)에서 무기와 아이템을 집어 올려 적과 싸우는 로그라이크 덱빌딩 게임이에요. 2026년 4월 30일에 정식 출시됐고 개발은 Stray Fawn Studio, 배급은 Stray Fawn Publishing이 맡았어요. 스팀 이용자 평가는 4,052개 중 88%가 긍정적(매우 긍정적)이고 최근 30일은 276개 중 98%가 긍정적이며, 스팀 정가는 15,000원이고 겨울세일로 35% 할인된 9,750원에 팔고 있어요. 이번엔 한국 에픽 스토어에서 '받기' 버튼이 열려 있고 지원 언어 '텍스트'에 한국어가 들어 있어요(음성은 영어만). 무료 기간은 12월 24일 새벽 1시까지 24시간이고, 다음 무료작은 12월 24일 새벽 1시에 '미스터리 게임 8'로 교체돼요.",
         blogUrl=BLOG + "41",
     ),
     item(
@@ -1218,11 +1225,11 @@ ITEMS = [
 
 
 PICKS = [
-    {"tag": "오늘 05시 점검", "tone": "hot", "title": "명조 4.0 업데이트", "line": "점검 05~12시 · PC 56GB·모바일 22GB", "url": BLOG + "45"},
-    {"tag": "12/23 01시 마감", "tone": "gold", "title": "에픽 무료 데모닉 마작", "line": "한국 잠김 · 스팀 13,870원 · 스토브 '황천마작' 한국어", "url": BLOG + "41"},
-    {"tag": "내일 18시 4강", "tone": "gold", "title": "SOOP SLL 윈터 4강 2경기", "line": "낙구리방범대 vs 불밧따연타 · 결승 12/27", "url": BLOG + "23"},
+    {"tag": "오늘 18시 4강", "tone": "gold", "title": "SOOP SLL 윈터 4강 2경기", "line": "낙구리방범대 vs 불밧따연타 · 결승 12/27", "url": BLOG + "23"},
+    {"tag": "12/24 01시 마감", "tone": "gold", "title": "에픽 무료 던전 크롤러", "line": "인형 뽑기 로그라이크 · 스팀 15,000원 · 한국어", "url": BLOG + "41"},
+    {"tag": "오늘 업데이트", "tone": "hot", "title": "로스트아크 '신들의 전쟁' 2부", "line": "세이크리아 개방 · 신규 클래스 트레이서", "url": BLOG + "43"},
     {"tag": "1/5까지", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표 ~1/3", "url": BLOG + "41"},
-    {"tag": "오늘 마감", "tone": "gold", "title": "실버 팰리스 쿠폰", "line": "SILVERPALACE1214 · 12/22까지", "url": BLOG + "27"},
+    {"tag": "오늘 재개봉", "tone": "hot", "title": "러브 액츄얼리", "line": "씨네큐 시리즈 티켓 · 130분 · 15세", "url": BLOG + "36"},
     {"tag": "팝업 ~12/27", "tone": "hot", "title": "주술회전 전시회 홍대", "line": "성인 26,000원 · 엽서 12/21부터 회옥·옥절 5종", "url": BLOG + "46"},
 ]
 
@@ -1238,7 +1245,7 @@ EVENTS = {
     "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
-    "epic_sandrock": ("2026-12-22", "2026-12-23", "에픽 무료", False),
+    "epic_sandrock": ("2026-12-23", "2026-12-24", "에픽 무료", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
     "wuwa_40": ("2026-12-22", "2027-02-02", "4.0 업데이트", False),
     "hsr_48": ("2026-12-23", "", "4.8 업데이트", False),
@@ -1273,7 +1280,7 @@ KEYWORDS = {
     "black_desert": "검은사막 각성 에이전트 쿠폰 사신",
     "maple_winter": "메이플 메이플스토리 350 울티마 챌린저스",
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
-    "epic_sandrock": "에픽 무료게임 데모닉 마작 Demonic Mahjong 황천마작 스토브 마작 로그라이크 덱빌딩 미스터리게임 에픽게임즈 한국 잠김", 
+    "epic_sandrock": "에픽 무료게임 던전 크롤러 Dungeon Clawler 인형뽑기 크레인 로그라이크 덱빌딩 미스터리게임 에픽게임즈 스팀 겨울세일", 
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
     "hsr_48": "스타레일 붕괴 엘렌 아스트라야오 젠레스",
@@ -1376,7 +1383,7 @@ COMPANY = {
     "black_desert": ("개발·배급", "펄어비스"),
     "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
-    "epic_sandrock": ("개발·배급", "Boxed Lighting Games · Omegames Studio·NPC Entertainment"),
+    "epic_sandrock": ("개발·배급", "Stray Fawn Studio · Stray Fawn Publishing"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
     "wuwa_40": ("개발·배급", "쿠로게임즈(Kuro Games)"),
     "hsr_48": ("개발·배급", "호요버스(HoYoverse)"),
@@ -1505,7 +1512,7 @@ TRAILERS = {
     # jump_festa(w2Wx4K0_vmM)는 12/20 생중계 종료 뒤 비공개로 바뀌어 12/21 제거 — 전체 다시보기는 12/26 10:00 공개 예정
     # v10: 공식 예고편 9편 추가 (docs/data.json 221673d)
     "epic_free": "0VV4ioVUtcU",
-    # epic_sandrock(데모닉 마작)은 공식 예고편 영상이 확인되지 않아 12/22 제거 — 공식 채널(@DemonicMahjong)에 DLC 트레일러·캐릭터 소개만 있음
+    # epic_sandrock(던전 크롤러)은 공식 예고편 영상 미확인 — 12/23 6일차 교체 시점에도 trailerUrl 없음
     "sll_winter": "X7gW4FUWH0Y",
     "gta6_tga": "qiQQC3mxq_E",
     "goblin_drama": "QKo8j4QQFfc",
