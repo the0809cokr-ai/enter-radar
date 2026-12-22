@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T01:25:00+09:00",
-  "version": 26,
+  "updated_at": "2026-12-22T23:56:00+09:00",
+  "version": 27,
   "latest_app_version_code": 21,
   "latest_app_version_name": "1.2.17",
   "latest_app_update_note": "화이트+일렉트릭 인디고 플랫 디자인 전면 개편 · 그라데이션 제거",
@@ -20,10 +20,10 @@
       "url": "https://gamebebe.tistory.com/41"
     },
     {
-      "tag": "오늘 18시 4강",
+      "tag": "내일 18시 4강",
       "tone": "gold",
-      "title": "SOOP SLL 윈터 4강",
-      "line": "교톰사고 vs 팀운고트 정글 · 결승 12/27",
+      "title": "SOOP SLL 윈터 4강 2경기",
+      "line": "낙구리방범대 vs 불밧따연타 · 결승 12/27",
       "url": "https://gamebebe.tistory.com/23"
     },
     {
@@ -138,50 +138,6 @@
       "meta4Label": "개발·배급",
       "meta4Val": "쿠로게임즈(Kuro Games)",
       "trailerUrl": "https://www.youtube.com/watch?v=lhfmkjzVQ-4"
-    },
-    {
-      "cat": "game",
-      "catLabel": "🎮 게임",
-      "era": "new",
-      "rating": "4.6",
-      "tier": "🔥 4강 12/22~23",
-      "badges": [
-        {
-          "text": "4강 4팀 확정",
-          "cls": "hot"
-        },
-        {
-          "text": "12/22 18:00 4강 1경기",
-          "cls": "free"
-        }
-      ],
-      "scheduleTag": "4강 12/22(화)·12/23(수) 18:00 · 결승 12/27(일) 18:00",
-      "blogUrl": "https://gamebebe.tistory.com/23",
-      "id": "sll_winter",
-      "svg": "sllwinter",
-      "title": "SOOP SLL WINTER 4강 — 12/22 교톰사고 vs 팀운고트 정글",
-      "hook": "12/22 18:00 교톰사고 vs 팀운고트 정글 · 12/23 18:00 낙구리방범대 vs 불밧따연타, 4강부터 5판 3선승",
-      "place": "SOOP SLL 공식 방송국",
-      "meta1Label": "4강 1경기",
-      "meta1Val": "12/22 18:00 교톰사고 vs 팀운고트 정글",
-      "meta2Label": "4강 2경기",
-      "meta2Val": "12/23 18:00 낙구리방범대 vs 불밧따연타",
-      "meta3Label": "결승",
-      "meta3Val": "12/27 18:00 잠실 DN 콜로세움 · 5판 3선승",
-      "story": "이름값보다 자리 뽑기. 8강은 3판 2선승, 4강부터는 5판 3선승. 12월 27일 잠실 DN 콜로세움에서 열리는 결승과 우승 상금 2,000만 원을 두고 스트리머 4강 4팀이 붙어요.",
-      "desc": "12월 20일 8강 최종전에서 불밧따연타가 정글창이를 2:0으로 꺾고 A조 2위로 4강에 올랐고, 팀운고트 정글이 과거에 사는 남자를 2:0으로 눌러 B조 2위로 합류했어요. 이로써 4강은 교톰사고(A조 1위)·낙구리방범대(B조 1위)·불밧따연타·팀운고트 정글 4팀으로 확정됐어요. 4강 1경기는 12월 22일(화) 저녁 6시 교톰사고 vs 팀운고트 정글, 4강 2경기는 12월 23일(수) 저녁 6시 낙구리방범대 vs 불밧따연타예요. 4강과 결승은 5판 3선승이고, 결승은 12월 27일(일) 오후 6시 잠실 DN 콜로세움에서 열려요(우승 2,000만 원). 전 경기 하드 피어리스 밴픽으로 치러요.",
-      "eventDate": "2026-12-22",
-      "eventEnd": "2026-12-27",
-      "eventLabel": "4강·결승",
-      "eventOpen": false,
-      "keywords": "롤 리그오브레전드 이스포츠 e스포츠 4강 결승 교톰사고 낙구리방범대 불밧따연타 팀운고트 정글",
-      "platform": [
-        "ott"
-      ],
-      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/sll_winter.jpg",
-      "meta4Label": "주최·중계",
-      "meta4Val": "SOOP · 종목 리그 오브 레전드(라이엇 게임즈)",
-      "trailerUrl": "https://www.youtube.com/watch?v=X7gW4FUWH0Y"
     },
     {
       "cat": "game",
@@ -317,6 +273,50 @@
       "meta4Label": "개발·배급",
       "meta4Val": "호요버스(HoYoverse)",
       "trailerUrl": "https://www.youtube.com/watch?v=eYPJqHbbYZM"
+    },
+    {
+      "cat": "game",
+      "catLabel": "🎮 게임",
+      "era": "new",
+      "rating": "4.6",
+      "tier": "🔥 4강 2경기 12/23",
+      "badges": [
+        {
+          "text": "교톰사고 결승 진출",
+          "cls": "hot"
+        },
+        {
+          "text": "12/23 18:00 4강 2경기",
+          "cls": "free"
+        }
+      ],
+      "scheduleTag": "4강 1경기 교톰사고 3:2 승 · 4강 2경기 12/23(수) 18:00 · 결승 12/27(일) 18:00",
+      "blogUrl": "https://gamebebe.tistory.com/23",
+      "id": "sll_winter",
+      "svg": "sllwinter",
+      "title": "SOOP SLL WINTER 4강 — 교톰사고 3:2 결승 진출, 12/23 낙구리방범대 vs 불밧따연타",
+      "hook": "12/22 4강 1경기 교톰사고 3:2 승(5세트 김민교 빅토르) · 12/23 18:00 낙구리방범대 vs 불밧따연타 · 결승 12/27",
+      "place": "SOOP SLL 공식 방송국",
+      "meta1Label": "4강 1경기 결과",
+      "meta1Val": "교톰사고 3 : 2 팀운고트 정글 · 결승 진출",
+      "meta2Label": "4강 2경기",
+      "meta2Val": "12/23 18:00 낙구리방범대 vs 불밧따연타",
+      "meta3Label": "결승",
+      "meta3Val": "12/27 18:00 잠실 DN 콜로세움 · 교톰사고 vs 4강 2경기 승자",
+      "story": "4강 1경기는 5판 3선승 풀세트까지 갔어요. 교톰사고가 2대0으로 앞서가다 3·4세트를 내줬지만, 5세트 미드 김민교의 빅토르가 승리를 마무리했어요. 남은 결승 티켓은 12월 23일 저녁 6시 낙구리방범대 vs 불밧따연타가 가져가요.",
+      "desc": "12월 22일 4강 1경기에서 교톰사고가 팀운고트 정글을 3대2로 꺾고 결승에 먼저 올랐어요. 1·2세트를 먼저 챙긴 교톰사고가 3·4세트를 내주며 2대2로 몰렸지만, 5세트 미드 김민교의 빅토르가 제대로 일하면서 경기를 가져왔어요. 교톰사고는 이번 대회 3승 무패로 결승에 올랐어요. 4강 2경기는 12월 23일(수) 저녁 6시 낙구리방범대 vs 불밧따연타이고, 이긴 팀이 12월 27일(일) 오후 6시 잠실 DN 콜로세움에서 열리는 결승에서 교톰사고와 맞붙어요. 우승 상금은 2,000만 원, 4강과 결승은 5판 3선승에 하드 피어리스 밴픽이에요.",
+      "eventDate": "2026-12-23",
+      "eventEnd": "2026-12-27",
+      "eventLabel": "4강 2경기·결승",
+      "eventOpen": false,
+      "keywords": "롤 리그오브레전드 이스포츠 e스포츠 4강 결승 교톰사고 김민교 빅토르 낙구리방범대 불밧따연타 팀운고트 정글",
+      "platform": [
+        "ott"
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/sll_winter.jpg",
+      "meta4Label": "주최·중계",
+      "meta4Val": "SOOP · 종목 리그 오브 레전드(라이엇 게임즈)",
+      "trailerUrl": "https://www.youtube.com/watch?v=X7gW4FUWH0Y"
     },
     {
       "cat": "movie",
