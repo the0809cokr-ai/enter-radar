@@ -130,7 +130,7 @@ class MainActivity : AppCompatActivity() {
      *  - permissionGranted()     : 지금 알림을 띄울 수 있는지(권한 + 시스템 알림 켜짐)를 돌려준다.
      * v1.2.14: 새 버전 자동 업데이트 안내 통로.
      *  - getVersionCode()        : 설치된 앱의 versionCode.
-     *  - openPlayStore()         : Play 스토어의 오늘뭐봐 상세 화면으로 이동(없으면 웹 주소로 폴백).
+     *  - openPlayStore()         : Play 스토어의 핫작 상세 화면으로 이동(없으면 웹 주소로 폴백).
      *  - setUpdatePromptOpen(b)  : 업데이트 안내 창이 열려 있는지 알려 준다(뒤로 가기 처리용).
      */
     inner class NotifyBridge {

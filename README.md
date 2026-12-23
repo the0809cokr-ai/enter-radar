@@ -1,4 +1,4 @@
-# 오늘뭐봐
+# 핫작
 
 게임·영화·드라마 소식을 한 화면에서 골라 보는 안드로이드 앱입니다. 앱 안의 화면은 로컬 웹
 에셋(`app/src/main/assets/`)으로 그려지고, 광고는 AdMob 배너로 붙어 있습니다.
@@ -56,7 +56,7 @@
 - **새 버전 자동 업데이트 안내 → Play 스토어 직행**: 앱을 켤 때 원격 `docs/data.json` 의
   `latest_app_version_code` 와 설치된 앱의 `versionCode`(`AndroidNotify.getVersionCode()`, `BuildConfig.VERSION_CODE`)를
   비교해 **더 새 버전이 있으면** 골드 테마 안내 창(`새 버전(vX.X.X)이 나왔어요`)을 띄웁니다.
-  `지금 업데이트` → `AndroidNotify.openPlayStore()` 로 Play 스토어의 오늘뭐봐 상세 화면(`market://details?id=com.gamebebe.enterradar`,
+  `지금 업데이트` → `AndroidNotify.openPlayStore()` 로 Play 스토어의 핫작 상세 화면(`market://details?id=com.gamebebe.enterradar`,
   스토어 앱이 없으면 `https://play.google.com/store/apps/details?id=com.gamebebe.enterradar`)을 엽니다.
   `나중에` · 바깥을 누름 · 뒤로 가기는 해당 버전을 **오늘 하루**만 닫습니다(다음 날 다시 안내).
 - **뒤로 가기 연동**: 안내 창이 떠 있는 동안 뒤로 가기는 앱을 끝내지 않고 안내 창만 닫습니다(`AndroidNotify.setUpdatePromptOpen`).

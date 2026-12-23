@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>핫작 v1.3.0 400px 검증 하네스</title>
+<style>
+  body{margin:0;background:#e2e8f0;font-family:-apple-system,"Malgun Gothic",sans-serif}
+  .bar{padding:8px 12px;font-size:12px;font-weight:700;background:#0f172a;color:#fff;text-align:center}
+  .frame{width:400px;margin:0 auto;background:#fff;box-shadow:0 0 0 1px #94a3b8}
+  iframe{width:400px;height:900px;border:0;display:block}
+  #out{background:#fff;padding:8px 12px;font-size:12px;white-space:pre-wrap;width:400px;margin:0 auto;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="bar">400px 하네스 — 핫작 v1.3.0 6탭·뮤직·팝업 점검</div>
+<div class="frame"><iframe id="fr" src="preview-hotjak-1223.html"></iframe></div>
+<div id="out">loading...</div>
+<script>
+const fr = document.getElementById('fr'), out = document.getElementById('out');
+const lines = [];
+function log(k, v) { lines.push(k + ': ' + v); out.textContent = lines.join('\n'); }
+function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+fr.addEventListener('load', async () => {
+  try {
+    const w = fr.contentWindow, d = fr.contentDocument;
+    await wait(900);
+    log('innerWidth', w.innerWidth);
+    log('doc scrollW/clientW', d.documentElement.scrollWidth + '/' + d.documentElement.clientWidth);
+    log('brand', d.querySelector('.brand-title').textContent.trim());
+    log('title', d.title);
+    log('footer', d.querySelector('.foot-brand').textContent.trim() + ' | ' + d.querySelector('.foot-inner span:nth-of-type(2)').textContent.trim());
+    const tabs = [...d.querySelectorAll('#tabs .tab')];
+    log('tabs (' + tabs.length + ')', tabs.map(t => t.textContent.trim()).join(' · '));
+    // 탭 한 줄·잘림 확인
+    const tb = tabs.map(t => t.getBoundingClientRect());
+    const oneRow = Math.max(...tb.map(b => b.top)) - Math.min(...tb.map(b => b.top)) < 2;
+    const clipped = tabs.filter(t => t.scrollWidth > t.clientWidth + 1).map(t => t.textContent.trim());
+    log('tabs one row', oneRow + ' · clipped ' + clipped.length + (clipped.length ? ' ' + clipped.join(',') : ''));
+    log('musicChips hidden at start', d.getElementById('musicChips').hidden);
+    log('all cards', d.querySelectorAll('#cardGrid .card').length);
+    log('searchNote hidden', d.getElementById('searchNote').hidden);
+
+    // 1) 전체 → 🎪 팝업 필터 + 팝업 모달 소제목
+    const pop = d.querySelector('.quick-chip[data-quick="popup"]');
+    log('popup chip exists', !!pop);
+    pop.click(); await wait(400);
+    const pcards = [...d.querySelectorAll('#cardGrid .card')];
+    log('popup cards', pcards.length);
+    log('popup titles [지역]', pcards.every(c => c.querySelector('.card-title').textContent.trim().startsWith('[')));
+    log('popup note', d.getElementById('searchNoteText').textContent);
+    pcards[0].click(); await wait(450);
+    log('popup modal label', d.getElementById('mStoryLabel').textContent);
+    log('popup modal mv label', d.getElementById('mTrailerBtn').textContent + ' hidden=' + d.getElementById('mTrailerBtn').hidden);
+    d.getElementById('mClose').click(); await wait(300);
+    pop.click(); await wait(300);
+
+    // 2) 뮤직 탭
+    tabs[5].click(); await wait(600);
+    log('music tab active', tabs[5].classList.contains('active'));
+    log('musicChips hidden', d.getElementById('musicChips').hidden, );
+    log('quickFilters hidden', d.getElementById('quickFilters').hidden);
+    const mchips = [...d.querySelectorAll('#musicChips [data-mchip]')];
+    log('music chips', mchips.map(c => c.textContent.trim()).join(' · '));
+    let mcards = [...d.querySelectorAll('#cardGrid .card')];
+    log('music all cards', mcards.length);
+    log('music first 5', mcards.slice(0, 5).map(c => c.querySelector('.card-title').textContent.trim().slice(0, 28)).join(' | '));
+    const overEls = [...d.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > d.documentElement.clientWidth + 0.5).map(el => el.className || el.tagName);
+    log('overflow elements (music)', overEls.length + (overEls.length ? ' ' + overEls.slice(0, 5).join(',') : ''));
+    for (const [key, label, expect] of [['top10','인기곡 TOP10',10],['latest','최신곡·컴백',5],['rain','비 오는 날',4],['snow','눈 오는 날',3],['drive','드라이브·야간',5]]) {
+      d.querySelector('#musicChips [data-mchip="' + key + '"]').click(); await wait(350);
+      const cs = [...d.querySelectorAll('#cardGrid .card')];
+      log('chip ' + key + ' -> ' + cs.length + ' (expect ' + expect + ')', 'note=' + d.getElementById('searchNoteText').textContent);
+    }
+    // 3) 뮤직 카드 상세 (TOP10 1위: 머무르 = MV 버튼)
+    d.querySelector('#musicChips [data-mchip="top10"]').click(); await wait(400);
+    mcards = [...d.querySelectorAll('#cardGrid .card')];
+    mcards[0].click(); await wait(450);
+    log('music modal label', d.getElementById('mStoryLabel').textContent);
+    log('music modal badges', d.getElementById('mBadges').textContent.trim().slice(0, 60));
+    log('music modal info label', d.querySelector('#mInfo .info-row:nth-child(2) .info-label').textContent);
+    log('music modal MV', d.getElementById('mTrailerBtn').textContent + ' hidden=' + d.getElementById('mTrailerBtn').hidden);
+    log('music modal listen hidden', d.getElementById('mListenBtn').hidden);
+    log('music modal cta', d.getElementById('mPromptBtn').textContent + ' -> ' + d.getElementById('mPromptBtn').getAttribute('href'));
+    log('music modal cal hidden', d.getElementById('mCalRow').hidden);
+    d.getElementById('mClose').click(); await wait(300);
+    // 4) 공식 음원 바로듣기 버튼 (최유리 7위)
+    const cyr = mcards.find(c => c.querySelector('.card-title').textContent.indexOf('최유리') !== -1);
+    cyr.click(); await wait(400);
+    log('choiyuree MV hidden', d.getElementById('mTrailerBtn').hidden, ' listen', d.getElementById('mListenBtn').hidden + ' ' + d.getElementById('mListenBtn').textContent);
+    d.getElementById('mClose').click(); await wait(250);
+    // 5) 이미지 로드 (뮤직 21장)
+    d.querySelector('#musicChips [data-mchip="all"]').click(); await wait(500);
+    const imgs = [...d.querySelectorAll('#cardGrid img')];
+    imgs.forEach(im => { im.loading = 'eager'; });
+    await wait(3000);
+    let loaded = 0, broken = 0;
+    imgs.forEach(im => { if (im.complete) { if (im.naturalWidth > 0) loaded++; else broken++; } });
+    log('music images loaded', loaded + '/' + imgs.length + ' broken ' + broken);
+    // 6) 다른 탭 복귀 → 빠른 필터 복원, 뮤직 칩 숨김
+    tabs[0].click(); await wait(500);
+    log('back to 전체: quickFilters hidden', d.getElementById('quickFilters').hidden, ' musicChips hidden', d.getElementById('musicChips').hidden, ' cards', d.querySelectorAll('#cardGrid .card').length);
+    // 7) 360px 폭에서 탭 한 줄·잘림
+    fr.style.width = '360px'; await wait(500);
+    const tabs2 = [...d.querySelectorAll('#tabs .tab')];
+    const b2 = tabs2.map(t => t.getBoundingClientRect());
+    log('360 tabs one row', (Math.max(...b2.map(b => b.top)) - Math.min(...b2.map(b => b.top)) < 2) + ' clipped ' + tabs2.filter(t => t.scrollWidth > t.clientWidth + 1).length + ' docW ' + d.documentElement.scrollWidth + '/' + d.documentElement.clientWidth);
+    fr.style.width = '400px'; await wait(300);
+    window.__ready = true;
+  } catch (e) {
+    log('ERROR', e && e.stack || e);
+    window.__ready = true;
+  }
+});
+</script>
+</body>
+</html>

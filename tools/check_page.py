@@ -53,7 +53,7 @@ def check(path):
     for need in ("pickRow", "pickSection", "cardGrid", "modalBackdrop"):
         if need not in p.ids:
             p.errors.append("missing id: " + need)
-    for txt in ("foot-inner", "privacy.html", "오늘뭐봐"):
+    for txt in ("foot-inner", "privacy.html", "핫작"):
         if txt not in src:
             p.errors.append("missing text: " + txt)
     for err in p.errors:

@@ -22,8 +22,8 @@ android {
         applicationId = "com.gamebebe.enterradar"
         minSdk = 24
         targetSdk = 36
-        versionCode = 21
-        versionName = "1.2.17"
+        versionCode = 22
+        versionName = "1.3.0"
     }
 
     // v1.2.14: 페이지(AndroidNotify.getVersionCode)가 설치된 앱의 versionCode 를 읽어

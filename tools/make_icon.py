@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""오늘뭐봐 런처 아이콘 생성 (v2 — 삼성 One UI 스퀴클 여백 보정).
+"""(구) 오늘뭐봐 런처 아이콘 생성 — v1.3.0부터 핫작 아이콘은 work/hotjak_make_icons.py (v2 — 삼성 One UI 스퀴클 여백 보정).
 
 원본: tools/app-icon-source.png (네이버·플레이스토어 프리뷰용 1254px 마스터, 모서리 바깥이 검정)
 원본의 둥근 사각형 바깥 검정 여백을 배경 네이비로 채운 뒤,
@@ -10,7 +10,7 @@
 를 만든다.
 
 v1.1.0까지는 어댑티브 전경의 아트를 108dp 중 64%로 크게 넣어서, 삼성 One UI
-스퀴클 마스크 모서리에서 '오늘뭐봐?' 글자의 양 끝('오', '?')이 잘렸다.
+스퀴클 마스크 모서리에서 '오늘뭐봐?' 글자(구 아이콘)의 양 끝('오', '?')이 잘렸다.
 어댑티브 아이콘은 108dp 캔버스 가운데 72dp만 보이므로, 아트를 52%로 줄이면
 보이는 영역(72dp) 기준 78%가 되어 스퀴클 모서리에도 여백이 남는다.
 실행: python3 tools/make_icon.py
@@ -288,7 +288,7 @@ def make_sheet(fg, fg_old, legacy, round_img, bg, m_new, m_old, m_legacy):
     INK_D = (226, 230, 238)
     INK_D_SUB = (150, 158, 174)
 
-    d.text((36, 26), "오늘뭐봐 아이콘 시트 v2 — 삼성 One UI 스퀴클 마스크 확인", font=f_title, fill=INK)
+    d.text((36, 26), "(구) 오늘뭐봐 아이콘 시트 v2 — 삼성 One UI 스퀴클 마스크 확인", font=f_title, fill=INK)
     d.text((36, 70),
            f"어댑티브: 108dp 캔버스 중 가운데 72dp만 보임 · 아트 {int(ADAPTIVE_ART * 100)}%"
            f" · 위로 {ADAPTIVE_SHIFT_UP * 100:.1f}% 보정   |   레거시: 아트 {int(LEGACY_ART * 100)}%",

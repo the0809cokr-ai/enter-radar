@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>오늘뭐봐 — 게임·드라마·애니·영화</title>
-<meta name="description" content="게임·드라마·애니·영화를 한 화면에서 골라 보는 안드로이드 앱, 오늘뭐봐. 오늘의 픽과 개인정보처리방침, 앱 안내.">
+<title>핫작 — 게임·드라마·애니·영화·뮤직</title>
+<meta name="description" content="게임·드라마·애니·영화·뮤직을 한 화면에서 골라 보는 안드로이드 앱, 핫작. 오늘의 픽, 6탭(전체·게임·드라마·애니·영화·뮤직), 뮤직 인기곡 TOP10·상황별 플레이리스트, 개인정보처리방침 안내.">
 <meta name="theme-color" content="#FFFFFF">
 <style>
   :root{
-    /* v1.2.17: 화이트 + 일렉트릭 인디고 플랫 모던 */
+    /* v1.3.0: 화이트 + 일렉트릭 인디고 플랫 모던 */
     --bg:#F8FAFC;--card:#FFFFFF;--line:#E2E8F0;--txt:#0F172A;--sub:#475569;--muted:#64748B;
     --indigo:#4F46E5;--indigo-strong:#4338CA;--indigo-soft:#EEF2FF;--indigo-line:#C7D2FE;
   }
@@ -24,7 +24,9 @@
   .brand{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--indigo);text-transform:uppercase}
   .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--indigo)}
   h1{font-size:30px;line-height:1.3;margin:16px 0 10px;letter-spacing:-0.03em;color:var(--txt)}
-  .lead{color:var(--sub);margin:0 0 34px;font-size:16px}
+  .lead{color:var(--sub);margin:0 0 18px;font-size:16px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px}
+  .tabs span{font-size:13px;font-weight:700;color:var(--indigo);background:var(--indigo-soft);border:1px solid var(--indigo-line);border-radius:999px;padding:5px 12px}
   .cards{display:grid;gap:12px}
   a.card{
     display:block;text-decoration:none;color:inherit;
@@ -42,23 +44,26 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><span class="dot"></span>오늘뭐봐</div>
-  <h1>오늘뭐봐</h1>
-  <p class="lead">게임·드라마·애니·영화를 한 화면에서 골라 보는 안드로이드 앱입니다.
-  회원가입 없이 바로 쓰고, 마음에 든 작품은 찜해 둘 수 있습니다.</p>
+  <div class="brand"><span class="dot"></span>HOTJAK · 핫작</div>
+  <h1>핫작</h1>
+  <p class="lead">게임·드라마·애니·영화·뮤직 — 요즘 뜨는 것들을 한 화면에서 골라 보는 안드로이드 앱입니다.
+  회원가입 없이 바로 쓰고, 마음에 든 작품과 곡은 찜해 둘 수 있습니다.</p>
+  <div class="tabs" aria-label="카테고리">
+    <span>전체</span><span>게임</span><span>드라마</span><span>애니</span><span>영화</span><span>뮤직</span>
+  </div>
 
   <div class="cards">
     <a class="card" href="privacy.html">
       <b>개인정보처리방침 <span class="arrow">→</span></b>
-      <span>앱이 어떤 정보를 다루고 다루지 않는지 안내합니다. (시행일 2026-12-14)</span>
+      <span>앱이 어떤 정보를 다루고 다루지 않는지 안내합니다. (시행일 2026-12-23)</span>
     </a>
     <a class="card" href="https://github.com/the0809cokr-ai/enter-radar">
       <b>앱 소스와 안내 <span class="arrow">→</span></b>
       <span>GitHub 저장소에서 설치 방법과 구조를 볼 수 있습니다.</span>
     </a>
-    <a class="card" href="https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/oneulmwobwa-1.2.17.apk">
+    <a class="card" href="https://raw.githubusercontent.com/the0809cokr-ai/enter-radar/main/builds/hotjak-1.3.0.apk">
       <b>APK 내려받기 <span class="arrow">→</span></b>
-      <span>안드로이드 폰에서 바로 내려받아 설치하는 v1.2.17 릴리스 빌드입니다(화이트 + 일렉트릭 인디고 플랫 리디자인 — 그라데이션·주황/금색 제거, 헤더·탭·오늘의 픽·카드·상세·업데이트 안내 통일 · 오늘의 픽 자동 슬라이드와 날짜 기준 자동 선정 · 새 버전 자동 업데이트 안내 · 찜한 작품 일정 알림 · 상세에서만 하단 광고). 예전 debug 빌드가 깔려 있으면 먼저 삭제해 주세요.</span></b>
+      <span>안드로이드 폰에서 바로 내려받아 설치하는 v1.3.0 릴리스 빌드입니다(이름 「핫작」·새 v1 아이콘 · 6탭 전체·게임·드라마·애니·영화·뮤직 · 🎪 팝업 필터 · 뮤직 인기곡 TOP10·최신곡·컴백·비/눈 오는 날·드라이브·야간 플레이리스트 · 오늘의 픽·찜 알림·캘린더 추가). 예전 debug 빌드가 깔려 있으면 먼저 삭제해 주세요.</span>
     </a>
     <a class="card" href="https://gamebebe.tistory.com">
       <b>게임베베 <span class="arrow">→</span></b>
@@ -69,7 +74,7 @@
   <p class="note">
     문의: <a href="https://github.com/the0809cokr-ai/enter-radar/issues">GitHub Issues</a> ·
     the0809cokr@gmail.com<br>
-    오늘뭐봐 · 패키지 com.gamebebe.enterradar
+    핫작 · 패키지 com.gamebebe.enterradar
   </p>
 </div>
 </body>
