@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23T11:30:00+09:00",
-  "version": 29,
+  "updated_at": "2026-12-23T12:05:00+09:00",
+  "version": 30,
   "latest_app_version_code": 21,
   "latest_app_version_name": "1.2.17",
   "latest_app_update_note": "화이트+일렉트릭 인디고 플랫 디자인 전면 개편 · 그라데이션 제거",
@@ -233,7 +233,7 @@
       "catLabel": "🍿 영화",
       "era": "new",
       "rating": "4.8",
-      "tier": "🎄 재개봉 D-2",
+      "tier": "🎄 12/23 재개봉",
       "badges": [
         {
           "text": "12/23 재개봉",
@@ -262,7 +262,7 @@
       "eventDate": "2026-12-23",
       "eventEnd": "",
       "eventLabel": "재개봉",
-      "eventOpen": false,
+      "eventOpen": true,
       "keywords": "러브액츄얼리 크리스마스 팝업 재개봉",
       "platform": [
         "theater"
@@ -278,7 +278,7 @@
       "catLabel": "🎬 애니",
       "era": "new",
       "rating": "4.7",
-      "tier": "🔥 12/23 오늘 판매 시작",
+      "tier": "🔥 12/23 판매 시작",
       "badges": [
         {
           "text": "12/23 판매 시작",
@@ -322,7 +322,7 @@
       "catLabel": "🎬 애니",
       "era": "new",
       "rating": "4.6",
-      "tier": "🔥 12/23 오늘 오픈",
+      "tier": "🔥 12/23 오픈",
       "badges": [
         {
           "text": "12/23~2/21",
@@ -337,7 +337,7 @@
       "blogUrl": "https://gamebebe.tistory.com/pages/collab-popup-calendar",
       "id": "shinchan_bakery_jamsil",
       "popup": true,
-      "title": "[잠실] 짱구 베이커리 카페 겨울 이벤트 — 12/23 오늘 오픈, 2/21까지",
+      "title": "[잠실] 짱구 베이커리 카페 겨울 이벤트 — 12/23 오픈, 2/21까지",
       "hook": "겨울 한정 메뉴 주문 시 14일 챌린지 엽서 · 4만 원 이상 구매 시 멀티클리너",
       "place": "롯데백화점 잠실점 2층 키네틱그라운드 (팝퍼블 잠실점)",
       "meta1Label": "기간",
@@ -944,6 +944,51 @@
       "trailerUrl": "https://www.youtube.com/watch?v=0VV4ioVUtcU"
     },
     {
+      "cat": "drama",
+      "catLabel": "📺 드라마",
+      "era": "new",
+      "rating": "4.9",
+      "tier": "👑 최고 기대작",
+      "badges": [
+        {
+          "text": "8회 12/28",
+          "cls": "hot"
+        },
+        {
+          "text": "8부작",
+          "cls": "cat"
+        }
+      ],
+      "scheduleTag": "12/7 첫방 · 월화 22:00 · 8회(최종) 12/28",
+      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
+      "id": "second_signal",
+      "svg": "second_signal",
+      "title": "두번째 시그널 — 무전기가 다시 울린다",
+      "hook": "이제훈·김혜수 귀환 · 월·화 22:00, 5회 6.0% 자체 최고",
+      "place": "tvN · 티빙",
+      "meta1Label": "편성/회차",
+      "meta1Val": "tvN 월·화 22:00 · 8부작",
+      "meta2Label": "출연",
+      "meta2Val": "이제훈 · 김혜수 · 조진웅 · 안재홍",
+      "meta3Label": "다음 회",
+      "meta3Val": "8회(최종) 12/28(월) 22:00 · 편성 계산",
+      "story": "11시 23분, 낡은 무전기 너머에서 다시 걸려온 목소리. 과거의 형사와 현재의 프로파일러가 각자의 시간에서 같은 진범을 쫓아요.",
+      "desc": "2016년 '시그널' 이후 10년 만의 후속작이에요. 12/7 첫 방송에서 1·2회를 연달아 내보냈고, 8일 3회를 지나 이후로는 월·화 한 회씩 8부작으로 가요. 12/15 방송된 5회는 전국 6.0%(닐슨, 보도 기준)로 자체 최고를 세웠고, 6회는 12월 21일 밤 10시에 방영했으며 7회는 12월 22일 밤 10시에 나왔어요. 첫 주 3회 편성으로 계산하면 8회(마지막회)는 12/28(월) 밤 10시예요(공식 발표 전). 티빙에서 다시보기.",
+      "eventDate": "2026-12-28",
+      "eventEnd": "",
+      "eventLabel": "마지막회",
+      "eventOpen": false,
+      "keywords": "두번째시그널 시그널 이제훈 김혜수 조진웅 tvN 월화 월요일 화요일 22:00 편성",
+      "platform": [
+        "ott"
+      ],
+      "blogCta": "12월 총정리 보기 →",
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/second_signal.jpg",
+      "meta4Label": "유통·플랫폼",
+      "meta4Val": "tvN · 티빙",
+      "trailerUrl": "https://www.youtube.com/watch?v=4BoKOq43TD0"
+    },
+    {
       "cat": "anime",
       "catLabel": "🎬 애니",
       "era": "new",
@@ -1287,7 +1332,7 @@
       "eventDate": "2026-12-30",
       "eventEnd": "",
       "eventLabel": "국내 개봉",
-      "eventOpen": false,
+      "eventOpen": true,
       "keywords": "천사의알 오시이마모루 아마노 4K",
       "platform": [
         "theater"
@@ -1328,7 +1373,7 @@
       "meta3Label": "다음 회",
       "meta3Val": "7회 12/26(토) 21:10",
       "story": "공 하나에 인생이 걸린 아이들과, 사람의 재능이 숫자로 보이기 시작한 감독. 꼴찌를 1등으로 만드는 대신 자기 안의 규칙부터 무너지는 이야기.",
-      "desc": "사고 뒤 선수의 재능과 성장 가능성을 등급으로 읽는 능력을 얻은 전 프로야구 투수코치 정민용(김우빈)이 전국 최하위 덕천고 야구부 감독으로 부임해요. 카카오웹툰 원작 12부작이고 4회(12/13)는 전국 7.0%·최고 7.8%(닐슨, 보도 기준)로 자체 최고를 세웠어요. 5회는 12/19(토) 밤 9시 10분에 방영했고, 6회는 어제(12/20) 21:10에 나왔어요. 다음 7회는 12/26(토) 21:10이고, 결방이 없으면 2027-01-10에 종영해요.",
+      "desc": "사고 뒤 선수의 재능과 성장 가능성을 등급으로 읽는 능력을 얻은 전 프로야구 투수코치 정민용(김우빈)이 전국 최하위 덕천고 야구부 감독으로 부임해요. 카카오웹툰 원작 12부작이고 4회(12/13)는 전국 7.0%·최고 7.8%(닐슨, 보도 기준)로 자체 최고를 세웠어요. 5회는 12/19(토) 밤 9시 10분에 방영했고, 6회는 12/20 21:10에 나왔어요. 다음 7회는 12/26(토) 21:10이고, 결방이 없으면 2027-01-10에 종영해요.",
       "eventDate": "2026-12-26",
       "eventEnd": "",
       "eventLabel": "7회 방영",
@@ -1373,7 +1418,7 @@
       "meta3Label": "다음 회",
       "meta3Val": "7회 12/26(토) 22:40",
       "story": "30년 전쟁 끝의 고려, 나라를 살릴 성물을 옮기는 배에 오른 사람들. 서로 다른 조직의 두 사내와 황녀가 같은 방향을 보게 되는 밤이 시작돼요.",
-      "desc": "1258년 고려를 배경으로 관음보주 호송대와 그들을 구하려는 황녀의 여정을 그린 14부작 액션 멜로 사극이에요. 안보현(백결)·이성민(최구)·수현(경화궁주 왕희)·하윤경(걸승)·윤균상이 나와요. JTBC 토 22:40·일 22:30 방송이고, 쿠팡플레이에서 동시 공개와 독점 다시보기를 해요. 해외는 아마존 프라임 비디오예요. 6회는 어제(12/20) 방영했고, 7회는 12/26(토) 22:40에 이어져요.",
+      "desc": "1258년 고려를 배경으로 관음보주 호송대와 그들을 구하려는 황녀의 여정을 그린 14부작 액션 멜로 사극이에요. 안보현(백결)·이성민(최구)·수현(경화궁주 왕희)·하윤경(걸승)·윤균상이 나와요. JTBC 토 22:40·일 22:30 방송이고, 쿠팡플레이에서 동시 공개와 독점 다시보기를 해요. 해외는 아마존 프라임 비디오예요. 6회는 12/20 방영했고, 7회는 12/26(토) 22:40에 이어져요.",
       "eventDate": "2026-12-26",
       "eventEnd": "",
       "eventLabel": "7회 방영",
@@ -2455,51 +2500,6 @@
       "meta4Label": "개발·배급",
       "meta4Val": "엘리멘타(Elementa)",
       "trailerUrl": "https://www.youtube.com/watch?v=A_kHc4l5gwU"
-    },
-    {
-      "cat": "drama",
-      "catLabel": "📺 드라마",
-      "era": "new",
-      "rating": "4.9",
-      "tier": "👑 최고 기대작",
-      "badges": [
-        {
-          "text": "7회 12/22",
-          "cls": "hot"
-        },
-        {
-          "text": "8부작",
-          "cls": "cat"
-        }
-      ],
-      "scheduleTag": "12/7 첫방 · 월화 22:00 · 7회 12/22",
-      "blogUrl": "https://gamebebe.tistory.com/pages/hyeyeok-2026-12",
-      "id": "second_signal",
-      "svg": "second_signal",
-      "title": "두번째 시그널 — 무전기가 다시 울린다",
-      "hook": "이제훈·김혜수 귀환 · 월·화 22:00, 5회 6.0% 자체 최고",
-      "place": "tvN · 티빙",
-      "meta1Label": "편성/회차",
-      "meta1Val": "tvN 월·화 22:00 · 8부작",
-      "meta2Label": "출연",
-      "meta2Val": "이제훈 · 김혜수 · 조진웅 · 안재홍",
-      "meta3Label": "다음 회",
-      "meta3Val": "7회 12/22(화) · 마지막회 12/28(편성 계산)",
-      "story": "11시 23분, 낡은 무전기 너머에서 다시 걸려온 목소리. 과거의 형사와 현재의 프로파일러가 각자의 시간에서 같은 진범을 쫓아요.",
-      "desc": "2016년 '시그널' 이후 10년 만의 후속작이에요. 12/7 첫 방송에서 1·2회를 연달아 내보냈고, 8일 3회를 지나 이후로는 월·화 한 회씩 8부작으로 가요. 12/15 방송된 5회는 전국 6.0%(닐슨, 보도 기준)로 자체 최고를 세웠고, 6회는 12월 21일 밤 10시에 방영했으며 7회는 오늘(12/22) 밤 10시예요. 첫 주 3회 편성으로 계산하면 마지막회는 12/28(공식 발표 아님)이에요. 티빙에서 다시보기.",
-      "eventDate": "2026-12-22",
-      "eventEnd": "",
-      "eventLabel": "7회 방영",
-      "eventOpen": false,
-      "keywords": "두번째시그널 시그널 이제훈 김혜수 조진웅 tvN 월화 월요일 화요일 22:00 편성",
-      "platform": [
-        "ott"
-      ],
-      "blogCta": "12월 총정리 보기 →",
-      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/second_signal.jpg",
-      "meta4Label": "유통·플랫폼",
-      "meta4Val": "tvN · 티빙",
-      "trailerUrl": "https://www.youtube.com/watch?v=4BoKOq43TD0"
     },
     {
       "cat": "anime",
