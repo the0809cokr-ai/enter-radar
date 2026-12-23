@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>팝업 필터 400px 검증 하네스</title>
+<style>
+  body{margin:0;background:#e2e8f0;font-family:-apple-system,"Malgun Gothic",sans-serif}
+  .bar{padding:8px 12px;font-size:12px;font-weight:700;background:#0f172a;color:#fff;text-align:center}
+  .frame{width:400px;margin:0 auto;background:#fff;box-shadow:0 0 0 1px #94a3b8}
+  iframe{width:400px;height:860px;border:0;display:block}
+  #out{background:#fff;padding:8px 12px;font-size:12px;white-space:pre-wrap;width:400px;margin:0 auto;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="bar">400px 하네스 — 🎪 팝업 필터 자동 점검 (v29)</div>
+<div class="frame"><iframe id="fr" src="preview-popup-1223.html"></iframe></div>
+<div id="out">loading...</div>
+<script>
+const fr = document.getElementById('fr'), out = document.getElementById('out');
+const lines = [];
+function log(k, v) { lines.push(k + ': ' + v); out.textContent = lines.join('\n'); }
+function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+fr.addEventListener('load', async () => {
+  const w = fr.contentWindow, d = fr.contentDocument;
+  await wait(700);
+  const total = d.querySelectorAll('#cardGrid .card').length;
+  log('iframe innerWidth', w.innerWidth);
+  log('all cards', total);
+  const chip = d.querySelector('.quick-chip[data-quick="popup"]');
+  log('popup chip exists', !!chip);
+  chip.click();
+  await wait(500);
+  const cards = [...d.querySelectorAll('#cardGrid .card')];
+  log('popup cards', cards.length);
+  log('search note', d.getElementById('searchNoteText').textContent);
+  log('titles all [지역]', cards.every(c => c.querySelector('.card-title').textContent.trim().startsWith('[')));
+  log('first 6 titles', cards.slice(0, 6).map(c => c.querySelector('.card-title').textContent.trim()).join(' | '));
+  log('doc scrollWidth/clientWidth', d.documentElement.scrollWidth + '/' + d.documentElement.clientWidth);
+  log('chip active', chip.classList.contains('active'));
+  const overEls = [...d.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > d.documentElement.clientWidth + 0.5).map(el => el.className || el.tagName);
+  log('overflow elements', overEls.length + (overEls.length ? ' ' + overEls.slice(0, 6).join(',') : ''));
+  log('past sep', d.querySelectorAll('.grid-sep').length);
+  const imgs = [...d.querySelectorAll('#cardGrid img')];
+  imgs.forEach(img => { img.loading = 'eager'; });
+  await wait(2500);
+  let loaded = 0, broken = 0;
+  imgs.forEach(im => { if (im.complete) { if (im.naturalWidth > 0) loaded++; else broken++; } });
+  log('images (popup) loaded', loaded + '/' + imgs.length + ' broken ' + broken);
+  // 해제 테스트
+  chip.click();
+  await wait(300);
+  log('after toggle off cards', d.querySelectorAll('#cardGrid .card').length);
+  // 다시 켜 두기
+  chip.click();
+  await wait(400);
+  log('re-on popup cards', d.querySelectorAll('#cardGrid .card').length);
+  window.__ready = true;
+});
+</script>
+</body>
+</html>
