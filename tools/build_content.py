@@ -19,9 +19,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-23T22:50:00+09:00"
-VERSION = 32
+UPDATED_AT = "2026-12-24T01:05:00+09:00"
+VERSION = 33
 
+# v33 (2026-12-24 01:05): 에픽 7일차 무료 게임 포춘 셀러(Fortune Seller, 12/24 01:00~12/25 01:00 KST) — 항목 id epic_sandrock→epic_fortune_seller(새 썸네일 docs/images/epic_fortune_seller.jpg), 한국 스토어 정상 무료·한국어 지원(음성 없음), 스팀 85% 매우 긍정적(82개)·겨울세일 30% 5,460원. 오늘의 픽 12/24 기준, 에픽 항목을 items[0]으로 배치
 # v32 (2026-12-23 22:50): SLL 윈터 4강 2경기 결과 — 낙구리방범대 3:1 불밧따연타(3세트 스맵 22:42 대회 최단시간) → 결승 교톰사고 vs 낙구리방범대(12/27 18:00), 맨 위 고정
 # v31 (2026-12-23 20:45): 「핫작」 정식 출시 빌드 — 뮤직 탭 신설(인기곡 TOP10 10곡 · 최신곡·컴백 5 · 비 오는 날 4 · 눈 오는 날 3 · 드라이브·야간 5 = 21곡)
 #   + 오늘(12/23) 전 분야 최신: 트위스티드 원더랜드 1화 디즈니+ 17:00 공개, 이환 1.6 업데이트(니샤·일로이),
@@ -242,6 +243,14 @@ def art(kind, a):
             f'<path d="M0 -62 Q46 -50 40 -6 Q36 14 16 10" fill="none" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
             f'<path d="M0 8 L22 38 L0 66 L-22 38 Z" fill="{a}" opacity="0.85"/></g>'
         ),
+        "fortune": (
+            f'<g transform="translate(612,206)">'
+            f'<rect x="-118" y="-86" width="150" height="206" rx="14" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M-96 -40 h106 M-96 0 h106 M-96 40 h106" stroke="{a}" stroke-width="7" opacity="0.55"/>'
+            f'<path d="M-70 108 q20 -22 30 -44 q-24 -20 -8 -40 q12 -14 28 -12 q16 2 28 14 q16 20 -8 38 q10 22 30 44 z" fill="{a}" opacity="0.9"/>'
+            f'<circle cx="58" cy="-84" r="34" fill="none" stroke="{a}" stroke-width="9"/>'
+            f'<path d="M58 -104 l8 20 l20 2 l-16 14 l5 21 l-17 -12 l-17 12 l5 -21 l-16 -14 l20 -2 z" fill="{a}" opacity="0.85"/></g>'
+        ),
         "film": (
             f'<g transform="translate(612,206)">'
             f'<rect x="-130" y="-80" width="260" height="160" rx="16" fill="none" stroke="{a}" stroke-width="12"/>'
@@ -437,6 +446,17 @@ POSTERS = {
         '<path d="M0 -62 Q46 -50 40 -6 Q36 14 16 10" fill="none" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/>'
         '<path d="M0 8 L22 38 L0 66 L-22 38 Z" fill="#A5B4FC" opacity="0.85"/></g>'
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">던전 크롤러</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
+    ),
+    "fortune": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#14102E"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)"><rect x="-118" y="-86" width="150" height="206" rx="14" fill="none" stroke="#A5B4FC" stroke-width="12"/>'
+        '<path d="M-96 -40 h106 M-96 0 h106 M-96 40 h106" stroke="#A5B4FC" stroke-width="7" opacity="0.55"/>'
+        '<path d="M-70 108 q20 -22 30 -44 q-24 -20 -8 -40 q12 -14 28 -12 q16 2 28 14 q16 20 -8 38 q10 22 30 44 z" fill="#A5B4FC" opacity="0.9"/>'
+        '<circle cx="58" cy="-84" r="34" fill="none" stroke="#A5B4FC" stroke-width="9"/>'
+        '<path d="M58 -104 l8 20 l20 2 l-16 14 l5 21 l-17 -12 l-17 12 l5 -21 l-16 -14 l20 -2 z" fill="#A5B4FC" opacity="0.85"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">포춘 셀러</text>'
         '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
     ),
     "gift_drama": (
@@ -690,6 +710,21 @@ ITEMS = [
         desc="12월 23일 4강 2경기에서 낙구리방범대가 불밧따연타를 3대1로 꺾고 결승에 올랐어요. 1세트는 최기명이 이끌었고 2세트를 따혁에게 내주며 1대1이 됐지만, 3세트에서 스맵이 22분 42초 만에 대회 최단시간 승리를 만들었어요. 4세트는 미르가 마무리했어요. 결승은 12월 27일(일) 오후 6시 잠실 DN 콜로세움에서 교톰사고 vs 낙구리방범대가 5판 3선승으로 붙어요. 우승 상금은 2,000만 원, 4강과 결승은 하드 피어리스 밴픽이에요.",
         blogUrl=BLOG + "23",
     ),
+    item(
+        id="epic_fortune_seller", cat="game", catLabel="🎮 게임", era="new",
+        svg="fortune", rating="4.7", tier="🎁 24시간만 무료 · 한국어",
+        badges=[{"text": "12/24 01:00 공개", "cls": "hot"}, {"text": "한국어 지원", "cls": "free"}],
+        title="에픽 무료 — 포춘 셀러, 12월 25일 새벽 1시까지 (한국어)",
+        hook="고딕 골동품 상점을 굴리는 로그라이크 경영 게임 · 스팀 85% 매우 긍정적 · 한국 에픽 스토어에서 정상 무료, 한국어 지원",
+        place="에픽게임즈 스토어 (PC · 윈도우·맥)",
+        scheduleTag="12/24 01:00 ~ 12/25 01:00 · 24시간",
+        meta1Label="무료 기간", meta1Val="2026-12-24 01:00 ~ 12-25 01:00 (KST)",
+        meta2Label="다음 무료", meta2Val="12/25 01:00 '미스터리 게임 9'",
+        meta3Label="정가/평점", meta3Val="7,800원 · 스팀 85% 긍정적",
+        story="고딕풍 골동품 상점을 굴리는 로그라이크 경영 게임. 테트리스처럼 진열대를 채워 유물을 팔고, 타로 카드로 능력을 열며 오르는 임대료를 버텨요. 한국 에픽 스토어에서 한국어로 받을 수 있어요.",
+        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 24일 새벽 1시부터 24시간 동안은 'Fortune Seller'(포춘 셀러)예요. 고딕풍 골동품 상점을 경영하는 로그라이크 게임으로, 테트리스처럼 좁은 진열대를 빈틈없이 채워 기묘한 손님에게 원하는 유물을 팔고 타로 카드로 능력을 잠금 해제하며 매주 오르는 임대료와 빚에서 살아남아야 해요. 2026년 4월 6일에 정식 출시됐고 개발과 배급은 모두 Kiwick이 맡았어요. 스팀 이용자 평가는 82개 중 85%가 긍정적(매우 긍정적)이고, 스팀 정가는 7,800원이며 겨울세일로 30% 할인된 5,460원에 팔고 있어요. 한국 에픽 스토어에서 '받기' 버튼이 열려 있고 기존 가격 7,200원에 100% 할인, 지원 언어 '텍스트'에 한국어가 들어 있어요(음성 없음). 무료 기간은 12월 25일 새벽 1시까지 24시간이고, 다음 무료작은 12월 25일 새벽 1시에 '미스터리 게임 9'로 교체돼요.",
+        blogUrl=BLOG + "41",
+    ),
     # ══════════════ 게임 ══════════════
     item(
         id="kratea", cat="game", catLabel="🎮 게임", era="new",
@@ -763,21 +798,6 @@ ITEMS = [
         meta3Label="함께 열린 세일", meta3Val="에픽 연말 세일 ~2027-01-08 01:00 · 최대 75%",
         story="연말 지갑을 열기 전에 장바구니부터 정리하는 밤. 18일 동안 이어지는 세일이라 서두를 필요는 없지만, 어워드 투표는 1월 3일에 먼저 닫혀요.",
         desc="스팀 겨울세일이 12월 18일(금) 새벽 3시에 열려 2027년 1월 5일(화) 새벽 3시까지 18일간 이어져요. 같은 시각 2026 스팀 어워드 투표도 열렸는데, 부문별 결선 후보 5개 중 하나를 고르는 14개 부문이고 1월 3일 새벽 3시에 마감과 동시에 결과가 발표돼요. 올해 10회째를 맞아 '지난 10년 최고의 게임' 명예의 전당이 새로 생겼고 후보는 위쳐 3·발더스 게이트 3·레드 데드 리뎀션 2·엘든 링·GTA 5예요. 올해의 게임 후보에는 붉은사막이 포르자 호라이즌 6·바이오하자드 레퀴엠·007 퍼스트 라이트·팬텀 블레이드 제로와 함께 올랐어요. 투표는 미화 5달러 이상 결제한 제한 없는 계정만 가능해요. 에픽 연말 세일은 1월 8일 새벽 1시까지 최대 75%, 이미 가진 게임을 빼고 계산하는 번들도 함께 열렸어요.",
-        blogUrl=BLOG + "41",
-    ),
-    item(
-        id="epic_sandrock", cat="game", catLabel="🎮 게임", era="new",
-        svg="claw", rating="4.7", tier="🎁 24시간만 무료 · 한국어",
-        badges=[{"text": "12/23 01:00 공개", "cls": "hot"}, {"text": "한국어 지원", "cls": "free"}],
-        title="에픽 무료 — 던전 크롤러, 12월 24일 새벽 1시까지 (한국어)",
-        hook="인형 뽑기(크레인)로 던전 아이템을 집는 로그라이크 덱빌딩 · 스팀 88% 매우 긍정적 · 한국 에픽 스토어에서 정상 무료, 한국어 지원",
-        place="에픽게임즈 스토어 (PC · 윈도우·맥)",
-        scheduleTag="12/23 01:00 ~ 12/24 01:00 · 24시간",
-        meta1Label="무료 기간", meta1Val="2026-12-23 01:00 ~ 12-24 01:00 (KST)",
-        meta2Label="다음 무료", meta2Val="12/24 01:00 '미스터리 게임 8'",
-        meta3Label="정가/평점", meta3Val="15,000원 · 스팀 88% 긍정적",
-        story="인형 뽑기 기계(크레인)로 무기와 아이템을 집어 올려 던전을 헤치는 로그라이크 덱빌딩. 스팀에서 88%가 긍정적이고, 이번엔 한국 에픽 스토어에서 한국어로 받을 수 있어요.",
-        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 23일 새벽 1시부터 24시간 동안은 'Dungeon Clawler'(던전 크롤러)예요. 인형 뽑기 기계(크레인)에서 무기와 아이템을 집어 올려 적과 싸우는 로그라이크 덱빌딩 게임이에요. 2026년 4월 30일에 정식 출시됐고 개발은 Stray Fawn Studio, 배급은 Stray Fawn Publishing이 맡았어요. 스팀 이용자 평가는 4,052개 중 88%가 긍정적(매우 긍정적)이고 최근 30일은 276개 중 98%가 긍정적이며, 스팀 정가는 15,000원이고 겨울세일로 35% 할인된 9,750원에 팔고 있어요. 이번엔 한국 에픽 스토어에서 '받기' 버튼이 열려 있고 지원 언어 '텍스트'에 한국어가 들어 있어요(음성은 영어만). 무료 기간은 12월 24일 새벽 1시까지 24시간이고, 다음 무료작은 12월 24일 새벽 1시에 '미스터리 게임 8'로 교체돼요.",
         blogUrl=BLOG + "41",
     ),
     item(
@@ -1984,7 +2004,7 @@ ITEMS = [
 
 PICKS = [
     {"tag": "12/27 18시 결승", "tone": "gold", "title": "SOOP SLL 윈터 결승", "line": "교톰사고 vs 낙구리방범대 · 낙구리 3:1 결승행", "url": BLOG + "23"},
-    {"tag": "12/24 01시 마감", "tone": "gold", "title": "에픽 무료 던전 크롤러", "line": "인형 뽑기 로그라이크 · 스팀 15,000원 · 한국어", "url": BLOG + "41"},
+    {"tag": "12/25 01시 마감", "tone": "gold", "title": "에픽 무료 포춘 셀러", "line": "고딕 골동품 상점 로그라이크 · 스팀 7,800원 · 한국어", "url": BLOG + "41"},
     {"tag": "오늘 업데이트", "tone": "hot", "title": "로스트아크 '신들의 전쟁' 2부", "line": "세이크리아 개방 · 신규 클래스 트레이서", "url": BLOG + "43"},
     {"tag": "1/5까지", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표 ~1/3", "url": BLOG + "41"},
     {"tag": "오늘 재개봉", "tone": "hot", "title": "러브 액츄얼리", "line": "씨네큐 시리즈 티켓 · 130분 · 15세", "url": BLOG + "36"},
@@ -2003,7 +2023,7 @@ EVENTS = {
     "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
-    "epic_sandrock": ("2026-12-23", "2026-12-24", "에픽 무료", False),
+    "epic_fortune_seller": ("2026-12-24", "2026-12-25", "에픽 무료", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
     "wuwa_40": ("2026-12-22", "2027-02-02", "4.0 업데이트", False),
     "hsr_48": ("2026-12-23", "", "4.8 업데이트", False),
@@ -2072,7 +2092,7 @@ KEYWORDS = {
     "black_desert": "검은사막 각성 에이전트 쿠폰 사신",
     "maple_winter": "메이플 메이플스토리 350 울티마 챌린저스",
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
-    "epic_sandrock": "에픽 무료게임 던전 크롤러 Dungeon Clawler 인형뽑기 크레인 로그라이크 덱빌딩 미스터리게임 에픽게임즈 스팀 겨울세일", 
+    "epic_fortune_seller": "에픽 무료게임 포춘 셀러 Fortune Seller 골동품 상점 고딕 로그라이크 타로 카드 미스터리게임 에픽게임즈 스팀 겨울세일", 
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
     "hsr_48": "스타레일 붕괴 엘렌 아스트라야오 젠레스",
@@ -2174,7 +2194,7 @@ PLATFORMS = {
     "black_desert": ["pc", "mobile"],
     "maple_winter": ["pc"],
     "epic_free": ["pc"],
-    "epic_sandrock": ["pc"],
+    "epic_fortune_seller": ["pc"],
     "lostark_showcase": ["pc"],
     "wuwa_40": ["pc", "mobile"],
     "hsr_48": ["pc", "mobile"],
@@ -2247,7 +2267,7 @@ COMPANY = {
     "black_desert": ("개발·배급", "펄어비스"),
     "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
-    "epic_sandrock": ("개발·배급", "Stray Fawn Studio · Stray Fawn Publishing"),
+    "epic_fortune_seller": ("개발·배급", "Kiwick"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
     "wuwa_40": ("개발·배급", "쿠로게임즈(Kuro Games)"),
     "hsr_48": ("개발·배급", "호요버스(HoYoverse)"),
@@ -2332,7 +2352,7 @@ BLOG_LINK = {
     "maple_winter": (BLOG + "35", "메이플 점검 글 보기 →"),
     "love_actually": (BLOG + "36", "러브 액츄얼리 재개봉 글 보기 →"),
     "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
-    "epic_sandrock": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
+    "epic_fortune_seller": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "jump_festa": (BLOG + "44", "점프페스타 전체 시간표 보기 →"),
     # 게임 업데이트 소식 허브
     "lostark_showcase": (BLOG + "43", "로스트아크 쇼케이스 글 보기 →"),
@@ -2447,7 +2467,7 @@ TRAILERS = {
     # jump_festa(w2Wx4K0_vmM)는 12/20 생중계 종료 뒤 비공개로 바뀌어 12/21 제거 — 전체 다시보기는 12/26 10:00 공개 예정
     # v10: 공식 예고편 9편 추가 (docs/data.json 221673d)
     "epic_free": "0VV4ioVUtcU",
-    # epic_sandrock(던전 크롤러)은 공식 예고편 영상 미확인 — 12/23 6일차 교체 시점에도 trailerUrl 없음
+    # epic_fortune_seller(포춘 셀러)는 공식 예고편 영상 미확인 — 12/24 7일차 교체 시점에도 trailerUrl 없음
     "sll_winter": "X7gW4FUWH0Y",
     "gta6_tga": "qiQQC3mxq_E",
     "goblin_drama": "QKo8j4QQFfc",
