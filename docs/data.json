@@ -1,10 +1,17 @@
 {
-  "updated_at": "2026-12-24T05:40:00+09:00",
-  "version": 34,
+  "updated_at": "2026-12-24T10:40:00+09:00",
+  "version": 35,
   "latest_app_version_code": 21,
   "latest_app_version_name": "1.2.17",
   "latest_app_update_note": "화이트+일렉트릭 인디고 플랫 디자인 전면 개편 · 그라데이션 제거",
   "picks": [
+    {
+      "tag": "오늘 11시 시작",
+      "tone": "gold",
+      "title": "배그 크리스마스 디너",
+      "line": "룰렛 최대 5,000 G코인 · 25일 20시 핫타임",
+      "url": "https://gamebebe.tistory.com/58"
+    },
     {
       "tag": "12/27 18시 결승",
       "tone": "gold",
@@ -20,13 +27,6 @@
       "url": "https://gamebebe.tistory.com/41"
     },
     {
-      "tag": "오늘 업데이트",
-      "tone": "hot",
-      "title": "로스트아크 '신들의 전쟁' 2부",
-      "line": "세이크리아 개방 · 신규 클래스 트레이서",
-      "url": "https://gamebebe.tistory.com/43"
-    },
-    {
       "tag": "1/5까지",
       "tone": "hot",
       "title": "스팀 겨울세일",
@@ -34,11 +34,11 @@
       "url": "https://gamebebe.tistory.com/41"
     },
     {
-      "tag": "오늘 재개봉",
+      "tag": "12/25 공개",
       "tone": "hot",
-      "title": "러브 액츄얼리",
-      "line": "씨네큐 시리즈 티켓 · 130분 · 15세",
-      "url": "https://gamebebe.tistory.com/36"
+      "title": "크로스 2",
+      "line": "넷플릭스 · 113분 · 전편 공개",
+      "url": "https://gamebebe.tistory.com/53"
     },
     {
       "tag": "팝업 ~12/27",
@@ -49,6 +49,50 @@
     }
   ],
   "items": [
+    {
+      "cat": "game",
+      "catLabel": "🎮 게임",
+      "era": "new",
+      "rating": "4.6",
+      "tier": "🎄 12/24 11시 시작 · 룰렛 5,000 G코인",
+      "badges": [
+        {
+          "text": "12/24 11:00 시작",
+          "cls": "hot"
+        },
+        {
+          "text": "핫타임 300 G코인",
+          "cls": "free"
+        }
+      ],
+      "scheduleTag": "12/24 11:00 ~ 12/31 11:00 · 핫타임 PC 12/25 20:00~26일 02:00",
+      "blogUrl": "https://gamebebe.tistory.com/58",
+      "id": "pubg_christmas_dinner",
+      "svg": "pubgxmas",
+      "title": "배그 크리스마스 디너 — 12/24 11시 시작, 룰렛 5,000 G코인·핫타임",
+      "hook": "에란겔 일일 미션 5개 → 룰렛 최대 5,000 G-Coin(7일) · 12/31 11시까지 · 25일 20시 핫타임 300 G-Coin + 밀수품 쿠폰 100장",
+      "place": "PC · 콘솔 (배틀그라운드)",
+      "platform": [
+        "pc",
+        "mobile"
+      ],
+      "meta1Label": "이벤트 기간",
+      "meta1Val": "2026-12-24 11:00 ~ 12-31 11:00 (PC·콘솔 동일)",
+      "meta2Label": "룰렛 보상",
+      "meta2Val": "최대 5,000 G-Coin(7일) · 누적 10회 200 · 20회 300 G-Coin · 30회 가을 카모 코트",
+      "meta3Label": "핫타임",
+      "meta3Val": "PC 12/25 20:00~12/26 02:00 · 콘솔 12/26 08:00~14:00 · 300 G-Coin(7일) + 밀수품 쿠폰 100장",
+      "meta4Label": "개발·배급",
+      "meta4Val": "크래프톤(KRAFTON) · PUBG: 배틀그라운드",
+      "story": "에란겔에서 일일 미션 5개를 깨고 룰렛을 돌려요. 최대 5,000 G-Coin과 누적 30회 가을 카모 코트, 25일 핫타임에는 300 G-Coin과 밀수품 쿠폰 100장이에요.",
+      "desc": "배틀그라운드 '크리스마스 디너!' 이벤트가 12월 24일 오전 11시부터 12월 31일 11시까지 열려요. 에란겔 일반·경쟁전 1회 플레이(3분 이상 생존), 체력 100 회복, 킬·어시스트 2회, 칭찬 4회, 2명 이상 팀 매치 같은 일일 미션을 깨면 룰렛을 돌릴 수 있어요. 룰렛에서는 최대 5,000 G-Coin(7일)과 폴리머 10개가 나오고, 누적 10회 200·20회 300 G-Coin, 30회에는 가을 카모 코트를 확정으로 줘요. 핫타임은 PC 12월 25일 20시부터 26일 새벽 2시까지(콘솔 26일 08시~14시)로, 로비에서 누적 60분 생존하면 300 G-Coin(7일)과 밀수품 쿠폰 100장을 받아요. PC 기준 'Born to SurvIVE'는 같은 날 11시에 끝나니 그 전에 챙기세요.",
+      "keywords": "배틀그라운드 배그 크리스마스 디너 크리스마스디너 배그이벤트 배그핫타임 G코인 밀수품쿠폰 가을카모코트 PUBG 룰렛",
+      "eventDate": "2026-12-24",
+      "eventEnd": "2026-12-31",
+      "eventLabel": "배그 크리스마스 디너",
+      "eventOpen": false,
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/pubg_christmas_dinner.jpg"
+    },
     {
       "cat": "game",
       "catLabel": "🎮 게임",

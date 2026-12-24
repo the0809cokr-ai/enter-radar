@@ -19,9 +19,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-24T05:40:00+09:00"
-VERSION = 34
+UPDATED_AT = "2026-12-24T10:40:00+09:00"
+VERSION = 35
 
+# v35 (2026-12-24 10:40): 배그 '크리스마스 디너!' 이벤트(/58, 12/24 11:00~12/31 11:00) 추가 — items[0](최신순).
+#   에란겔 일일 미션 5개 → 룰렛 최대 5,000 G-Coin(7일)·누적 30회 가을 카모 코트, 핫타임 12/25 20:00~26일 02:00 300 G-Coin+밀수품 쿠폰 100장
+#   + 썸네일 docs/images/pubg_christmas_dinner.jpg(글자 0, 800×450) + 오늘의 픽 12/24 기준 갱신(배그 크리스마스 디너·크로스 2 추가, 지난 '오늘' 표시 정리)
 # v34 (2026-12-24 05:40): 목록 최신순 — 빌드 시 날짜 자동 정렬(order_items) 제거, ITEMS에 적은 순서 그대로(최신 발행·갱신 순) 노출.
 #   맨 위 epic_fortune_seller → sll_winter → 트위스티드 원더랜드 → 이환 1.6 → 포켓몬·애니 팝업(12/23 신규 25건) → 드라마·뮤직(v31) → 두번째 시그널 외(v30) → 크라테야 → 나머지
 #   + 글자·카드형 썸네일 20장 전수 교체(뮤직 17 · 혹하는 로맨스 · 이환 1.6 · 트위스티드 원더랜드 — 글자 0 풀블리드 800×450) + imageUrl ?v=2 캐시 갱신
@@ -261,6 +264,14 @@ def art(kind, a):
             f'<circle cx="58" cy="-84" r="34" fill="none" stroke="{a}" stroke-width="9"/>'
             f'<path d="M58 -104 l8 20 l20 2 l-16 14 l5 21 l-17 -12 l-17 12 l5 -21 l-16 -14 l20 -2 z" fill="{a}" opacity="0.85"/></g>'
         ),
+        "giftdrop": (
+            f'<g transform="translate(612,206)">'
+            f'<path d="M-110 -58 A110 110 0 0 1 110 -58 Z" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M-56 -114 Q0 -134 56 -114" fill="none" stroke="{a}" stroke-width="7" opacity="0.6"/>'
+            f'<path d="M0 -116 V-26 M-56 -104 L0 -26 M56 -104 L0 -26" stroke="{a}" stroke-width="5" opacity="0.5"/>'
+            f'<rect x="-46" y="-22" width="92" height="80" rx="10" fill="none" stroke="{a}" stroke-width="12"/>'
+            f'<path d="M-46 4 H46 M0 -22 V58" stroke="{a}" stroke-width="8" opacity="0.8"/></g>'
+        ),
         "film": (
             f'<g transform="translate(612,206)">'
             f'<rect x="-130" y="-80" width="260" height="160" rx="16" fill="none" stroke="{a}" stroke-width="12"/>'
@@ -468,6 +479,18 @@ POSTERS = {
         '<path d="M58 -104 l8 20 l20 2 l-16 14 l5 21 l-17 -12 l-17 12 l5 -21 l-16 -14 l20 -2 z" fill="#A5B4FC" opacity="0.85"/></g>'
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">포춘 셀러</text>'
         '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
+    ),
+    "pubgxmas": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#161236"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)">'
+        '<path d="M-110 -58 A110 110 0 0 1 110 -58 Z" fill="none" stroke="#A5B4FC" stroke-width="12"/>'
+        '<path d="M-56 -114 Q0 -134 56 -114" fill="none" stroke="#A5B4FC" stroke-width="7" opacity="0.6"/>'
+        '<path d="M0 -116 V-26 M-56 -104 L0 -26 M56 -104 L0 -26" stroke="#A5B4FC" stroke-width="5" opacity="0.5"/>'
+        '<rect x="-46" y="-22" width="92" height="80" rx="10" fill="none" stroke="#A5B4FC" stroke-width="12"/>'
+        '<path d="M-46 4 H46 M0 -22 V58" stroke="#A5B4FC" stroke-width="8" opacity="0.8"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">크리스마스 디너</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/24 11시~31일 · 룰렛 5,000 G코인</text></svg>'
     ),
     "gift_drama": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B132B"/>'
@@ -705,6 +728,24 @@ def item(**kw):
 
 
 ITEMS = [
+    item(
+        id="pubg_christmas_dinner", cat="game", catLabel="🎮 게임", era="new",
+        svg="pubgxmas", rating="4.6", tier="🎄 12/24 11시 시작 · 룰렛 5,000 G코인",
+        badges=[{"text": "12/24 11:00 시작", "cls": "hot"}, {"text": "핫타임 300 G코인", "cls": "free"}],
+        title="배그 크리스마스 디너 — 12/24 11시 시작, 룰렛 5,000 G코인·핫타임",
+        hook="에란겔 일일 미션 5개 → 룰렛 최대 5,000 G-Coin(7일) · 12/31 11시까지 · 25일 20시 핫타임 300 G-Coin + 밀수품 쿠폰 100장",
+        place="PC · 콘솔 (배틀그라운드)",
+        scheduleTag="12/24 11:00 ~ 12/31 11:00 · 핫타임 PC 12/25 20:00~26일 02:00",
+        platform=["pc", "mobile"],
+        meta1Label="이벤트 기간", meta1Val="2026-12-24 11:00 ~ 12-31 11:00 (PC·콘솔 동일)",
+        meta2Label="룰렛 보상", meta2Val="최대 5,000 G-Coin(7일) · 누적 10회 200 · 20회 300 G-Coin · 30회 가을 카모 코트",
+        meta3Label="핫타임", meta3Val="PC 12/25 20:00~12/26 02:00 · 콘솔 12/26 08:00~14:00 · 300 G-Coin(7일) + 밀수품 쿠폰 100장",
+        meta4Label="개발·배급", meta4Val="크래프톤(KRAFTON) · PUBG: 배틀그라운드",
+        story="에란겔에서 일일 미션 5개를 깨고 룰렛을 돌려요. 최대 5,000 G-Coin과 누적 30회 가을 카모 코트, 25일 핫타임에는 300 G-Coin과 밀수품 쿠폰 100장이에요.",
+        desc="배틀그라운드 '크리스마스 디너!' 이벤트가 12월 24일 오전 11시부터 12월 31일 11시까지 열려요. 에란겔 일반·경쟁전 1회 플레이(3분 이상 생존), 체력 100 회복, 킬·어시스트 2회, 칭찬 4회, 2명 이상 팀 매치 같은 일일 미션을 깨면 룰렛을 돌릴 수 있어요. 룰렛에서는 최대 5,000 G-Coin(7일)과 폴리머 10개가 나오고, 누적 10회 200·20회 300 G-Coin, 30회에는 가을 카모 코트를 확정으로 줘요. 핫타임은 PC 12월 25일 20시부터 26일 새벽 2시까지(콘솔 26일 08시~14시)로, 로비에서 누적 60분 생존하면 300 G-Coin(7일)과 밀수품 쿠폰 100장을 받아요. PC 기준 'Born to SurvIVE'는 같은 날 11시에 끝나니 그 전에 챙기세요.",
+        keywords="배틀그라운드 배그 크리스마스 디너 크리스마스디너 배그이벤트 배그핫타임 G코인 밀수품쿠폰 가을카모코트 PUBG 룰렛",
+        blogUrl=BLOG + "58",
+    ),
     item(
         id="epic_fortune_seller", cat="game", catLabel="🎮 게임", era="new",
         svg="fortune", rating="4.7", tier="🎁 24시간만 무료 · 한국어",
@@ -1998,11 +2039,11 @@ ITEMS = [
 ]
 
 PICKS = [
+    {"tag": "오늘 11시 시작", "tone": "gold", "title": "배그 크리스마스 디너", "line": "룰렛 최대 5,000 G코인 · 25일 20시 핫타임", "url": BLOG + "58"},
     {"tag": "12/27 18시 결승", "tone": "gold", "title": "SOOP SLL 윈터 결승", "line": "교톰사고 vs 낙구리방범대 · 낙구리 3:1 결승행", "url": BLOG + "23"},
     {"tag": "12/25 01시 마감", "tone": "gold", "title": "에픽 무료 포춘 셀러", "line": "고딕 골동품 상점 로그라이크 · 스팀 7,800원 · 한국어", "url": BLOG + "41"},
-    {"tag": "오늘 업데이트", "tone": "hot", "title": "로스트아크 '신들의 전쟁' 2부", "line": "세이크리아 개방 · 신규 클래스 트레이서", "url": BLOG + "43"},
     {"tag": "1/5까지", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표 ~1/3", "url": BLOG + "41"},
-    {"tag": "오늘 재개봉", "tone": "hot", "title": "러브 액츄얼리", "line": "씨네큐 시리즈 티켓 · 130분 · 15세", "url": BLOG + "36"},
+    {"tag": "12/25 공개", "tone": "hot", "title": "크로스 2", "line": "넷플릭스 · 113분 · 전편 공개", "url": BLOG + "53"},
     {"tag": "팝업 ~12/27", "tone": "hot", "title": "주술회전 전시회 홍대", "line": "성인 26,000원 · 엽서 12/21부터 회옥·옥절 5종", "url": BLOG + "46"},
 ]
 
@@ -2019,6 +2060,7 @@ EVENTS = {
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
     "epic_fortune_seller": ("2026-12-24", "2026-12-25", "에픽 무료", False),
+    "pubg_christmas_dinner": ("2026-12-24", "2026-12-31", "배그 크리스마스 디너", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
     "wuwa_40": ("2026-12-22", "2027-02-02", "4.0 업데이트", False),
     "hsr_48": ("2026-12-23", "", "4.8 업데이트", False),
@@ -2263,6 +2305,7 @@ COMPANY = {
     "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
     "epic_fortune_seller": ("개발·배급", "Kiwick"),
+    "pubg_christmas_dinner": ("개발·배급", "크래프톤(KRAFTON) · PUBG: 배틀그라운드"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
     "wuwa_40": ("개발·배급", "쿠로게임즈(Kuro Games)"),
     "hsr_48": ("개발·배급", "호요버스(HoYoverse)"),
