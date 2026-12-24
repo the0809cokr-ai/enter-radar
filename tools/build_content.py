@@ -19,9 +19,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-24T10:40:00+09:00"
-VERSION = 35
+UPDATED_AT = "2026-12-24T17:25:00+09:00"
+VERSION = 36
 
+# v36 (2026-12-24 17:25): 애니메이션 영화 '앵그리버드 3: 버드 아일랜드를 지켜라!'(/59, 12/24 개봉) 추가 — items[0](최신순).
+#   97분·전체관람가 · 롯데시네마 4구 키캡 상영회 12/26~27(10개 지점 1회차·성인 15,000원) · 레드·실버 코스튬 무대인사 12/26~1/3 수도권 15개 지점 · CGV 서프라이즈 쿠폰 12/24 기준 5,500명 소진
+#   + 썸네일 docs/images/angry_birds_3.jpg(글자 0, 800×450, 히어로 이미지 크롭) + 오늘의 픽 12/24 오후 기준 갱신(앵그리버드 3 개봉 추가)
 # v35 (2026-12-24 10:40): 배그 '크리스마스 디너!' 이벤트(/58, 12/24 11:00~12/31 11:00) 추가 — items[0](최신순).
 #   에란겔 일일 미션 5개 → 룰렛 최대 5,000 G-Coin(7일)·누적 30회 가을 카모 코트, 핫타임 12/25 20:00~26일 02:00 300 G-Coin+밀수품 쿠폰 100장
 #   + 썸네일 docs/images/pubg_christmas_dinner.jpg(글자 0, 800×450) + 오늘의 픽 12/24 기준 갱신(배그 크리스마스 디너·크로스 2 추가, 지난 '오늘' 표시 정리)
@@ -310,6 +313,19 @@ def poster(key, bg1, bg2, accent, kind, label, sub):
 
 
 POSTERS = {
+    "angrybirds": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#141138"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)">'
+        '<ellipse cx="0" cy="54" rx="112" ry="42" fill="none" stroke="#C7D2FE" stroke-width="10"/>'
+        '<ellipse cx="0" cy="34" rx="82" ry="32" fill="none" stroke="#C7D2FE" stroke-width="9"/>'
+        '<ellipse cx="-34" cy="18" rx="26" ry="32" fill="#C7D2FE" opacity="0.9"/><ellipse cx="16" cy="12" rx="26" ry="32" fill="#C7D2FE" opacity="0.75"/>'
+        '<path d="M-96 -88 q54 -34 106 -8 q-56 8 -106 8 z" fill="#A5B4FC" opacity="0.9"/>'
+        '<path d="M-96 -88 q52 10 106 -8" fill="none" stroke="#141138" stroke-width="5"/>'
+        '<path d="M86 -110 q30 -18 62 -8 q-30 16 -62 8 z" fill="#818CF8" opacity="0.85"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">앵그리버드 3</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/24 개봉 · 97분 전체관람가</text></svg>'
+    ),
     # v23: 구 주황/금색 그라데이션 → 플랫 인디고(#4F46E5·#6366F1·#C7D2FE·#EEF2FF·#0F172A) 계열.
     #      v1.2.17(21) 앱 index.html의 POSTER_SVG와 같은 색·같은 마크업(그라데이션 0).
     "ott_hot": (
@@ -728,6 +744,24 @@ def item(**kw):
 
 
 ITEMS = [
+    item(
+        id="angry_birds_3", cat="anime", catLabel="🎬 애니", era="new",
+        svg="angrybirds", rating="4.6", tier="🎬 12/24 개봉 · 97분 전체관람가",
+        badges=[{"text": "12/24 개봉", "cls": "hot"}, {"text": "4구 키캡 12/26~27", "cls": "free"}],
+        title="앵그리버드 3 — 12월 24일 개봉, 97분·전체관람가",
+        hook="레드가 삼남매 아빠로 돌아왔어요 · 소닉 까메오 · 롯데시네마 4구 키캡 상영회 12/26~27 · 레드·실버 코스튬 무대인사 12/26~1/3",
+        place="전국 극장 (롯데시네마·CGV·메가박스)",
+        scheduleTag="12/24(목) 개봉 · 키캡 상영회 12/26~27 · 무대인사 12/26~1/3",
+        platform=["theater"],
+        meta1Label="국내 개봉", meta1Val="2026-12-24(목) · 97분 · 전체관람가 (CGV는 1시간 38분 표기)",
+        meta2Label="4구 키캡 상영회", meta2Val="12/26~27 롯데시네마 10개 지점 1회차 · 성인 15,000원·청소년 12,000원(할인 불가)",
+        meta3Label="코스튬 무대인사", meta3Val="12/26~1/3 레드·실버 · 수도권 15개 지점 (동탄·수지·인천·소풍·부천 등)",
+        meta4Label="제작·배급", meta4Val="수입·배급 롯데엔터테인먼트 · 감독 존 라이스",
+        story="레드는 버드 아일랜드를 구한 영웅이지만 이번엔 삼남매 아빠예요. 실버가 취직하면서 육아는 레드 몫이 되고, 정체불명의 지진이 섬을 흔들자 온 가족이 다시 히어로로 나서요.",
+        desc="애니메이션 '앵그리버드 3: 버드 아일랜드를 지켜라!'가 12월 24일 국내 개봉했어요. 러닝타임 97분, 전체관람가이고 감독은 1·2편을 연출한 존 라이스예요. 영웅에서 삼남매 아빠가 된 레드가 육아와 섬 지키기를 함께 해내야 하고, 소닉도 까메오로 나와요. 롯데시네마는 12월 26~27일 스페셜 상영회에서 '앵그리버드 4구 키캡'을 줘요. 월드타워·김포공항·건대입구·노원·평촌·청량리·동래·수완·대전·대구광장 10개 지점에서 지점별 1회차만 열고, 성인 15,000원·청소년 12,000원(할인 불가)이에요. 레드·실버 코스튬 무대인사는 12월 26일부터 1월 3일까지 수도권 15개 지점에서 열려요. CGV 서프라이즈 쿠폰은 12월 21일 오픈한 선착순 5,500명 쿠폰으로, 12월 24일 기준 100% 소진으로 표시돼요.",
+        keywords="앵그리버드3 앵그리버드더무비3 버드아일랜드를지켜라 애니메이션 크리스마스영화 롯데시네마특전 4구키캡 소닉까메오 무대인사",
+        blogUrl=BLOG + "59",
+    ),
     item(
         id="pubg_christmas_dinner", cat="game", catLabel="🎮 게임", era="new",
         svg="pubgxmas", rating="4.6", tier="🎄 12/24 11시 시작 · 룰렛 5,000 G코인",
@@ -2039,12 +2073,12 @@ ITEMS = [
 ]
 
 PICKS = [
-    {"tag": "오늘 11시 시작", "tone": "gold", "title": "배그 크리스마스 디너", "line": "룰렛 최대 5,000 G코인 · 25일 20시 핫타임", "url": BLOG + "58"},
+    {"tag": "오늘 개봉", "tone": "gold", "title": "앵그리버드 3", "line": "97분·전체관람가 · 키캡 상영회 12/26~27 · 무대인사 12/26~1/3", "url": BLOG + "59"},
+    {"tag": "진행 중", "tone": "gold", "title": "배그 크리스마스 디너", "line": "룰렛 최대 5,000 G코인 · 25일 20시 핫타임", "url": BLOG + "58"},
     {"tag": "12/27 18시 결승", "tone": "gold", "title": "SOOP SLL 윈터 결승", "line": "교톰사고 vs 낙구리방범대 · 낙구리 3:1 결승행", "url": BLOG + "23"},
     {"tag": "12/25 01시 마감", "tone": "gold", "title": "에픽 무료 포춘 셀러", "line": "고딕 골동품 상점 로그라이크 · 스팀 7,800원 · 한국어", "url": BLOG + "41"},
     {"tag": "1/5까지", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표 ~1/3", "url": BLOG + "41"},
     {"tag": "12/25 공개", "tone": "hot", "title": "크로스 2", "line": "넷플릭스 · 113분 · 전편 공개", "url": BLOG + "53"},
-    {"tag": "팝업 ~12/27", "tone": "hot", "title": "주술회전 전시회 홍대", "line": "성인 26,000원 · 엽서 12/21부터 회옥·옥절 5종", "url": BLOG + "46"},
 ]
 
 
@@ -2085,6 +2119,7 @@ EVENTS = {
     "jujutsu_exhibition": ("2026-12-04", "2027-02-28", "전시", False),
     "demon_slayer_2026": ("2026-12-20", "", "점프페스타 무대", False),
     "angels_egg": ("2026-12-30", "", "국내 개봉", True),
+    "angry_birds_3": ("2026-12-24", "", "국내 개봉", True),
     "changu_movie": ("2026-12-03", "", "개봉", False),
     # v29 팝업·전시·콜라보 카페
     "lotteria_pokemon_train": ("2026-12-23", "", "키링 판매 시작", True),
@@ -2159,6 +2194,7 @@ KEYWORDS = {
     "jujutsu_exhibition": "주술회전 전시 홍대 덕스 사멸회유",
     "demon_slayer_2026": "귀멸의칼날 무한성 2부 유포테이블",
     "angels_egg": "천사의알 오시이마모루 아마노 4K",
+    "angry_birds_3": "앵그리버드3 앵그리버드 더 무비 3 버드 아일랜드를 지켜라 애니메이션 크리스마스영화 롯데시네마 특전 4구 키캡 무대인사 소닉",
     "kusuriya_movie": "약사의혼잣말 극장판 망비 요네즈켄시 Harugatomori 하루가토모리 1월20일 145만",
     "changu_movie": "짱구 극장판 요괴 가족",
     "cyberpunk_nc": "사이버펑크 나이트시티 엣지러너 키아누리브스",
@@ -2261,6 +2297,7 @@ PLATFORMS = {
     "jujutsu_exhibition": ["theater"],
     "demon_slayer_2026": ["ott"],
     "angels_egg": ["theater"],
+    "angry_birds_3": ["theater"],
     "kusuriya_movie": ["theater"],
     "changu_movie": ["theater"],
     "cyberpunk_nc": ["ott"],
@@ -2335,6 +2372,7 @@ COMPANY = {
     "jujutsu_exhibition": ("주최·주관", "애니메이션 주술회전展 홍대 (DUEX) · 예매 YES24·NOL"),
     "demon_slayer_2026": ("제작", "유포테이블(ufotable)"),
     "angels_egg": ("제작·배급", "Studio DEEN · 국내 수입·배급 판씨네마"),
+    "angry_birds_3": ("제작·배급", "수입·배급 롯데엔터테인먼트 · 감독 존 라이스"),
     "kusuriya_movie": ("제작·배급", "TOHO animation STUDIO · 국내 배급 NEW"),
     "changu_movie": ("제작·배급", "신에이 동화·ADK · 국내 배급 CJ ENM"),
     "cyberpunk_nc": ("유통·제작", "넷플릭스 · 7개 스튜디오(국내 레드독컬처하우스)"),
@@ -2398,6 +2436,7 @@ BLOG_LINK = {
     "hsr_48": (CAT_NEW, "신작·패치 소식 더 보기 →"),
     # 애니 소식 허브
     "angels_egg": (BLOG + "42", "천사의 알 개봉 글 보기 →"),
+    "angry_birds_3": (BLOG + "59", "앵그리버드 3 개봉 글 보기 →"),
     "changu_movie": (CAT_ANIME, "애니 소식 더 보기 →"),
     # 팝업·전시 달력 (2026-12-20 17:08 개별 글 /46 발행 → 개별 글로 연결)
     "jujutsu_exhibition": (BLOG + "46", "주술회전 전시회 글 보기 →"),

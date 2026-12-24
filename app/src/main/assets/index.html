@@ -1165,6 +1165,7 @@
 
 <script>
 const POSTER_SVG = {
+  angrybirds: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#141138"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><ellipse cx="0" cy="54" rx="112" ry="42" fill="none" stroke="#C7D2FE" stroke-width="10"/><ellipse cx="0" cy="34" rx="82" ry="32" fill="none" stroke="#C7D2FE" stroke-width="9"/><ellipse cx="-34" cy="18" rx="26" ry="32" fill="#C7D2FE" opacity="0.9"/><ellipse cx="16" cy="12" rx="26" ry="32" fill="#C7D2FE" opacity="0.75"/><path d="M-96 -88 q54 -34 106 -8 q-56 8 -106 8 z" fill="#A5B4FC" opacity="0.9"/><path d="M-96 -88 q52 10 106 -8" fill="none" stroke="#141138" stroke-width="5"/><path d="M86 -110 q30 -18 62 -8 q-30 16 -62 8 z" fill="#818CF8" opacity="0.85"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">앵그리버드 3</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/24 개봉 · 97분 전체관람가</text></svg>`,
   ott_hot: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/><circle cx="620" cy="140" r="140" fill="#6366F1" opacity="0.25"/><circle cx="200" cy="340" r="110" fill="#38BDF8" opacity="0.2"/><rect x="80" y="150" width="260" height="170" rx="18" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="4"/><polygon points="195,205 195,265 245,235" fill="#fff" opacity="0.9"/><text x="380" y="232" fill="#fff" font-size="52" font-weight="900" font-family="sans-serif">TOP 10</text><text x="382" y="272" fill="#FBCFE8" font-size="22" font-weight="600" font-family="sans-serif">WEEKLY OTT CHART</text></svg>`,
   goblin: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B132B"/><circle cx="600" cy="120" r="65" fill="#C7D2FE" opacity="0.85"/><circle cx="140" cy="90" r="3" fill="#fff" opacity="0.8"/><circle cx="260" cy="150" r="2.5" fill="#fff" opacity="0.7"/><circle cx="420" cy="80" r="3.5" fill="#fff" opacity="0.9"/><circle cx="710" cy="210" r="2.5" fill="#fff" opacity="0.7"/><circle cx="330" cy="250" r="2" fill="#fff" opacity="0.6"/><path d="M0 390 Q250 350 500 385 T800 375 L800 450 L0 450 Z" fill="#0F172A"/><path d="M370 175 L430 175 L410 385 L390 385 Z" fill="#6366F1" opacity="0.75"/><text x="64" y="336" fill="#F8FAFC" font-size="40" font-weight="800" font-family="sans-serif">찬란한 겨울 명작</text></svg>`,
   signal: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#090D16"/><circle cx="400" cy="225" r="160" fill="none" stroke="#6366F1" stroke-opacity="0.22" stroke-width="3"/><circle cx="400" cy="225" r="110" fill="none" stroke="#6366F1" stroke-opacity="0.4" stroke-width="3"/><circle cx="400" cy="225" r="60" fill="none" stroke="#6366F1" stroke-opacity="0.7" stroke-width="4"/><rect x="372" y="155" width="56" height="125" rx="10" fill="#6366F1" opacity="0.9"/><rect x="394" y="105" width="12" height="55" rx="4" fill="#6366F1"/><text x="64" y="404" fill="#818CF8" font-size="26" font-weight="800" font-family="monospace">11:23 PM · SIGNAL</text></svg>`,
@@ -1213,6 +1214,38 @@ const POSTER_SVG = {
 const DEFAULT_COVER = `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#4F46E5"/><circle cx="650" cy="110" r="150" fill="#6366F1"/><circle cx="170" cy="360" r="120" fill="#4338CA"/><rect x="70" y="120" width="250" height="165" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="4"/><polygon points="180,175 180,235 230,205" fill="#FFFFFF"/><text x="360" y="205" fill="#FFFFFF" font-size="42" font-weight="900" font-family="sans-serif">핫작</text><text x="330" y="245" fill="#C7D2FE" font-size="18" font-weight="600" font-family="sans-serif">GAME · DRAMA · ANIME · MOVIE · MUSIC</text></svg>`;
 
 let ITEMS = [
+  {
+    id: "angry_birds_3",
+    cat: "anime",
+    catLabel: "🎬 애니",
+    era: "new",
+    imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/angry_birds_3.jpg",
+    svg: "angrybirds",
+    rating: "4.6",
+    tier: "🎬 12/24 개봉 · 97분 전체관람가",
+    badges: [{ text: "12/24 개봉", cls: "badge-hot" }, { text: "4구 키캡 12/26~27", cls: "badge-free" }],
+    title: "앵그리버드 3 — 12월 24일 개봉, 97분·전체관람가",
+    hook: "레드가 삼남매 아빠로 돌아왔어요 · 소닉 까메오 · 롯데시네마 4구 키캡 상영회 12/26~27 · 레드·실버 코스튬 무대인사 12/26~1/3",
+    place: "전국 극장 (롯데시네마·CGV·메가박스)",
+    scheduleTag: "12/24(목) 개봉 · 키캡 상영회 12/26~27 · 무대인사 12/26~1/3",
+    meta1Label: "국내 개봉",
+    meta1Val: "2026-12-24(목) · 97분 · 전체관람가 (CGV는 1시간 38분 표기)",
+    meta2Label: "4구 키캡 상영회",
+    meta2Val: "12/26~27 롯데시네마 10개 지점 1회차 · 성인 15,000원·청소년 12,000원(할인 불가)",
+    meta3Label: "코스튬 무대인사",
+    meta3Val: "12/26~1/3 레드·실버 · 수도권 15개 지점 (동탄·수지·인천·소풍·부천 등)",
+    meta4Label: "제작·배급",
+    meta4Val: "수입·배급 롯데엔터테인먼트 · 감독 존 라이스",
+    story: "레드는 버드 아일랜드를 구한 영웅이지만 이번엔 삼남매 아빠예요. 실버가 취직하면서 육아는 레드 몫이 되고, 정체불명의 지진이 섬을 흔들자 온 가족이 다시 히어로로 나서요.",
+    desc: "애니메이션 '앵그리버드 3: 버드 아일랜드를 지켜라!'가 12월 24일 국내 개봉했어요. 러닝타임 97분, 전체관람가이고 감독은 1·2편을 연출한 존 라이스예요. 영웅에서 삼남매 아빠가 된 레드가 육아와 섬 지키기를 함께 해내야 하고, 소닉도 까메오로 나와요. 롯데시네마는 12월 26~27일 스페셜 상영회에서 '앵그리버드 4구 키캡'을 줘요. 월드타워·김포공항·건대입구·노원·평촌·청량리·동래·수완·대전·대구광장 10개 지점에서 지점별 1회차만 열고, 성인 15,000원·청소년 12,000원(할인 불가)이에요. 레드·실버 코스튬 무대인사는 12월 26일부터 1월 3일까지 수도권 15개 지점에서 열려요. CGV 서프라이즈 쿠폰은 12월 21일 오픈한 선착순 5,500명 쿠폰으로, 12월 24일 기준 100% 소진으로 표시돼요.",
+    keywords: "앵그리버드3 앵그리버드 더 무비 3 버드 아일랜드를 지켜라 애니메이션 크리스마스영화 롯데시네마 특전 4구 키캡 무대인사 소닉",
+    platform: ["theater"],
+    eventDate: "2026-12-24",
+    eventLabel: "국내 개봉",
+    eventOpen: true,
+    blogUrl: "https://gamebebe.tistory.com/59",
+    blogCta: "앵그리버드 3 개봉 글 보기 →",
+  },
   {
     id: "pubg_christmas_dinner",
     cat: "game",
@@ -4875,12 +4908,12 @@ const BADGE_CLASS = { hot: "badge-hot", classic: "badge-classic", free: "badge-f
    - 원격 data.picks 가 내려오면 같은 작품의 큐레이션 문구만 다듬어 쓰고, 지난 날짜 픽은 버린다.
    - 아래 PICKS 는 날짜가 있는 항목이 하나도 없을 때를 위한 예전 수동 픽 폴백. */
 const PICKS = [
-  { tag: "오늘 11시 시작", tone: "gold", title: "배그 크리스마스 디너", line: "룰렛 최대 5,000 G코인 · 25일 20시 핫타임", url: "https://gamebebe.tistory.com/58" },
+  { tag: "오늘 개봉", tone: "gold", title: "앵그리버드 3", line: "97분·전체관람가 · 키캡 상영회 12/26~27 · 무대인사 12/26~1/3", url: "https://gamebebe.tistory.com/59" },
+  { tag: "진행 중", tone: "gold", title: "배그 크리스마스 디너", line: "룰렛 최대 5,000 G코인 · 25일 20시 핫타임", url: "https://gamebebe.tistory.com/58" },
   { tag: "12/27 18시 결승", tone: "gold", title: "SOOP SLL 윈터 결승", line: "교톰사고 vs 낙구리방범대 · 낙구리 3:1 결승행", url: "https://gamebebe.tistory.com/23" },
   { tag: "12/25 01시 마감", tone: "gold", title: "에픽 무료 포춘 셀러", line: "고딕 골동품 상점 로그라이크 · 스팀 7,800원 · 한국어", url: "https://gamebebe.tistory.com/41" },
   { tag: "1/5까지", tone: "hot", title: "스팀 겨울세일", line: "18일간 · 어워드 투표 ~1/3", url: "https://gamebebe.tistory.com/41" },
-  { tag: "12/25 공개", tone: "hot", title: "크로스 2", line: "넷플릭스 · 113분 · 전편 공개", url: "https://gamebebe.tistory.com/53" },
-  { tag: "팝업 ~12/27", tone: "hot", title: "주술회전 전시회 홍대", line: "성인 26,000원 · 엽서 12/21부터 회옥·옥절 5종", url: "https://gamebebe.tistory.com/46" }
+  { tag: "12/25 공개", tone: "hot", title: "크로스 2", line: "넷플릭스 · 113분 · 전편 공개", url: "https://gamebebe.tistory.com/53" }
 ];
 const PICK_LIMIT = 6;
 const PICK_PER_GROUP = 2;
