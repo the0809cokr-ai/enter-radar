@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-24T17:25:00+09:00",
-  "version": 36,
+  "updated_at": "2026-12-25T01:20:00+09:00",
+  "version": 37,
   "latest_app_version_code": 21,
   "latest_app_version_name": "1.2.17",
   "latest_app_update_note": "화이트+일렉트릭 인디고 플랫 디자인 전면 개편 · 그라데이션 제거",
   "picks": [
     {
-      "tag": "오늘 개봉",
+      "tag": "12/26 01시 마감",
       "tone": "gold",
-      "title": "앵그리버드 3",
-      "line": "97분·전체관람가 · 키캡 상영회 12/26~27 · 무대인사 12/26~1/3",
-      "url": "https://gamebebe.tistory.com/59"
+      "title": "에픽 무료 씨 오브 스타즈",
+      "line": "선셋 에디션 · 스팀 37,500원 · DLC 8시간+ · 한국어",
+      "url": "https://gamebebe.tistory.com/41"
     },
     {
-      "tag": "진행 중",
-      "tone": "gold",
-      "title": "배그 크리스마스 디너",
-      "line": "룰렛 최대 5,000 G코인 · 25일 20시 핫타임",
-      "url": "https://gamebebe.tistory.com/58"
+      "tag": "오늘 공개",
+      "tone": "hot",
+      "title": "크로스 2",
+      "line": "넷플릭스 · 113분 · 전편 공개",
+      "url": "https://gamebebe.tistory.com/53"
     },
     {
       "tag": "12/27 18시 결승",
@@ -27,11 +27,18 @@
       "url": "https://gamebebe.tistory.com/23"
     },
     {
-      "tag": "12/25 01시 마감",
+      "tag": "오늘 17시",
+      "tone": "hot",
+      "title": "천천히 강렬하게 파트3",
+      "line": "넷플릭스 16~22화 완결 · 전 회차 청불",
+      "url": "https://gamebebe.tistory.com/48"
+    },
+    {
+      "tag": "진행 중",
       "tone": "gold",
-      "title": "에픽 무료 포춘 셀러",
-      "line": "고딕 골동품 상점 로그라이크 · 스팀 7,800원 · 한국어",
-      "url": "https://gamebebe.tistory.com/41"
+      "title": "배그 크리스마스 디너",
+      "line": "룰렛 최대 5,000 G코인 · 오늘 20시 핫타임",
+      "url": "https://gamebebe.tistory.com/58"
     },
     {
       "tag": "1/5까지",
@@ -39,16 +46,53 @@
       "title": "스팀 겨울세일",
       "line": "18일간 · 어워드 투표 ~1/3",
       "url": "https://gamebebe.tistory.com/41"
-    },
-    {
-      "tag": "12/25 공개",
-      "tone": "hot",
-      "title": "크로스 2",
-      "line": "넷플릭스 · 113분 · 전편 공개",
-      "url": "https://gamebebe.tistory.com/53"
     }
   ],
   "items": [
+    {
+      "cat": "game",
+      "catLabel": "🎮 게임",
+      "era": "new",
+      "rating": "4.8",
+      "tier": "🎁 24시간만 무료 · 한국어",
+      "badges": [
+        {
+          "text": "12/25 01:00 공개",
+          "cls": "hot"
+        },
+        {
+          "text": "한국어 지원",
+          "cls": "free"
+        }
+      ],
+      "scheduleTag": "12/25 01:00 ~ 12/26 01:00 · 24시간",
+      "blogUrl": "https://gamebebe.tistory.com/41",
+      "id": "epic_sea_of_stars",
+      "svg": "seastars",
+      "title": "에픽 무료 — 씨 오브 스타즈: 선셋 에디션, 12월 26일 새벽 1시까지 (한국어)",
+      "hook": "2D 픽셀 도트 턴제 RPG · 메타크리틱 87 · DLC 8시간+ 포함 · 한국 에픽 스토어에서 정상 무료, 한국어 지원",
+      "place": "에픽게임즈 스토어 (PC · 윈도우)",
+      "meta1Label": "무료 기간",
+      "meta1Val": "2026-12-25 01:00 ~ 12-26 01:00 (KST)",
+      "meta2Label": "다음 무료",
+      "meta2Val": "12/26 01:00 '미스터리 게임 10'",
+      "meta3Label": "정가/평점",
+      "meta3Val": "스팀 37,500원(50% → 18,750원) · 메타크리틱 87 · 12세이용가",
+      "story": "해와 달의 힘을 물려받은 두 아이가 일식 마법으로 연금술사의 괴물에 맞서는 2D 픽셀 도트 턴제 RPG. 타이밍 전투와 최대 3인 로컬 협동, 시계태엽 세계 DLC 8시간+를 담은 선셋 에디션이에요. 한국 에픽 스토어에서 한국어로 받을 수 있어요.",
+      "desc": "연말 하루씩 바뀌는 에픽 무료 게임, 12월 25일 새벽 1시부터 24시간 동안은 'Sea of Stars: Sunset Edition'(씨 오브 스타즈: 선셋 에디션)이에요. 해와 달의 힘을 물려받은 두 아이가 일식 마법으로 사악한 연금술사 플레시맨서의 괴물들에 맞서는 2D 픽셀 도트 턴제 RPG로, 전투 애니메이션에 맞춰 버튼을 누르는 타이밍 전투와 최대 3인 로컬 협동이 특징이에요. 2023년 8월 29일 Sabotage Studio가 출시했고 메타크리틱 87점, 스팀 전체 리뷰 12,400여 개 중 80%대 후반이 긍정적(매우 긍정적)이에요(한국어 리뷰 232개는 67% 복합적). 스팀 정가는 37,500원이고 겨울세일로 50% 할인된 18,750원에 팔고 있어요. 한국 에픽 스토어에서 '받기' 버튼이 열려 있고 기존 가격 35,800원에 100% 할인, 지원 언어 '텍스트'에 한국어가 들어 있어요(음성 없음, 12세이용가). 무료 기간은 12월 26일 새벽 1시까지 24시간이고, 다음 무료작은 12월 26일 새벽 1시에 '미스터리 게임 10'으로 교체돼요.",
+      "keywords": "에픽 무료게임 씨 오브 스타즈 Sea of Stars Sunset Edition 선셋 에디션 턴제 RPG 픽셀 도트 Sabotage Studio 미스터리게임 에픽게임즈 스팀 겨울세일",
+      "eventDate": "2026-12-25",
+      "eventEnd": "2026-12-26",
+      "eventLabel": "에픽 무료",
+      "eventOpen": false,
+      "platform": [
+        "pc"
+      ],
+      "blogCta": "에픽 무료 게임 글 보기 →",
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/epic_sea_of_stars.jpg",
+      "meta4Label": "개발·배급",
+      "meta4Val": "Sabotage Studio"
+    },
     {
       "cat": "anime",
       "catLabel": "🎬 애니",
@@ -136,50 +180,6 @@
       "eventLabel": "배그 크리스마스 디너",
       "eventOpen": false,
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/pubg_christmas_dinner.jpg"
-    },
-    {
-      "cat": "game",
-      "catLabel": "🎮 게임",
-      "era": "new",
-      "rating": "4.7",
-      "tier": "🎁 24시간만 무료 · 한국어",
-      "badges": [
-        {
-          "text": "12/24 01:00 공개",
-          "cls": "hot"
-        },
-        {
-          "text": "한국어 지원",
-          "cls": "free"
-        }
-      ],
-      "scheduleTag": "12/24 01:00 ~ 12/25 01:00 · 24시간",
-      "blogUrl": "https://gamebebe.tistory.com/41",
-      "id": "epic_fortune_seller",
-      "svg": "fortune",
-      "title": "에픽 무료 — 포춘 셀러, 12월 25일 새벽 1시까지 (한국어)",
-      "hook": "고딕 골동품 상점을 굴리는 로그라이크 경영 게임 · 스팀 85% 매우 긍정적 · 한국 에픽 스토어에서 정상 무료, 한국어 지원",
-      "place": "에픽게임즈 스토어 (PC · 윈도우·맥)",
-      "meta1Label": "무료 기간",
-      "meta1Val": "2026-12-24 01:00 ~ 12-25 01:00 (KST)",
-      "meta2Label": "다음 무료",
-      "meta2Val": "12/25 01:00 '미스터리 게임 9'",
-      "meta3Label": "정가/평점",
-      "meta3Val": "7,800원 · 스팀 85% 긍정적",
-      "story": "고딕풍 골동품 상점을 굴리는 로그라이크 경영 게임. 테트리스처럼 진열대를 채워 유물을 팔고, 타로 카드로 능력을 열며 오르는 임대료를 버텨요. 한국 에픽 스토어에서 한국어로 받을 수 있어요.",
-      "desc": "연말 하루씩 바뀌는 에픽 무료 게임, 12월 24일 새벽 1시부터 24시간 동안은 'Fortune Seller'(포춘 셀러)예요. 고딕풍 골동품 상점을 경영하는 로그라이크 게임으로, 테트리스처럼 좁은 진열대를 빈틈없이 채워 기묘한 손님에게 원하는 유물을 팔고 타로 카드로 능력을 잠금 해제하며 매주 오르는 임대료와 빚에서 살아남아야 해요. 2026년 4월 6일에 정식 출시됐고 개발과 배급은 모두 Kiwick이 맡았어요. 스팀 이용자 평가는 82개 중 85%가 긍정적(매우 긍정적)이고, 스팀 정가는 7,800원이며 겨울세일로 30% 할인된 5,460원에 팔고 있어요. 한국 에픽 스토어에서 '받기' 버튼이 열려 있고 기존 가격 7,200원에 100% 할인, 지원 언어 '텍스트'에 한국어가 들어 있어요(음성 없음). 무료 기간은 12월 25일 새벽 1시까지 24시간이고, 다음 무료작은 12월 25일 새벽 1시에 '미스터리 게임 9'로 교체돼요.",
-      "eventDate": "2026-12-24",
-      "eventEnd": "2026-12-25",
-      "eventLabel": "에픽 무료",
-      "eventOpen": false,
-      "keywords": "에픽 무료게임 포춘 셀러 Fortune Seller 골동품 상점 고딕 로그라이크 타로 카드 미스터리게임 에픽게임즈 스팀 겨울세일",
-      "platform": [
-        "pc"
-      ],
-      "blogCta": "에픽 무료 게임 글 보기 →",
-      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/epic_fortune_seller.jpg",
-      "meta4Label": "개발·배급",
-      "meta4Val": "Kiwick"
     },
     {
       "cat": "game",

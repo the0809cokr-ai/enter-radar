@@ -19,9 +19,11 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-24T17:25:00+09:00"
-VERSION = 36
+UPDATED_AT = "2026-12-25T01:20:00+09:00"
+VERSION = 37
 
+# v37 (2026-12-25 01:20): 에픽 8일차 무료 게임 씨 오브 스타즈: 선셋 에디션(Sea of Stars: Sunset Edition, 12/25 01:00~12/26 01:00 KST) — 항목 id epic_fortune_seller→epic_sea_of_stars(새 썸네일 docs/images/epic_sea_of_stars.jpg),
+#   한국 스토어 정상 무료·한국어 지원(음성 없음)·12세이용가, 메타크리틱 87·스팀 12,400여 개 80%대 후반 매우 긍정적(한국어 232개 67% 복합적), 스팀 정가 37,500원 → 겨울세일 50% 18,750원, DLC 8시간+ 포함. 오늘의 픽 12/25 기준, 에픽 항목을 items[0]으로 배치
 # v36 (2026-12-24 17:25): 애니메이션 영화 '앵그리버드 3: 버드 아일랜드를 지켜라!'(/59, 12/24 개봉) 추가 — items[0](최신순).
 #   97분·전체관람가 · 롯데시네마 4구 키캡 상영회 12/26~27(10개 지점 1회차·성인 15,000원) · 레드·실버 코스튬 무대인사 12/26~1/3 수도권 15개 지점 · CGV 서프라이즈 쿠폰 12/24 기준 5,500명 소진
 #   + 썸네일 docs/images/angry_birds_3.jpg(글자 0, 800×450, 히어로 이미지 크롭) + 오늘의 픽 12/24 오후 기준 갱신(앵그리버드 3 개봉 추가)
@@ -259,13 +261,12 @@ def art(kind, a):
             f'<path d="M0 -62 Q46 -50 40 -6 Q36 14 16 10" fill="none" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
             f'<path d="M0 8 L22 38 L0 66 L-22 38 Z" fill="{a}" opacity="0.85"/></g>'
         ),
-        "fortune": (
+        "seastars": (
             f'<g transform="translate(612,206)">'
-            f'<rect x="-118" y="-86" width="150" height="206" rx="14" fill="none" stroke="{a}" stroke-width="12"/>'
-            f'<path d="M-96 -40 h106 M-96 0 h106 M-96 40 h106" stroke="{a}" stroke-width="7" opacity="0.55"/>'
-            f'<path d="M-70 108 q20 -22 30 -44 q-24 -20 -8 -40 q12 -14 28 -12 q16 2 28 14 q16 20 -8 38 q10 22 30 44 z" fill="{a}" opacity="0.9"/>'
-            f'<circle cx="58" cy="-84" r="34" fill="none" stroke="{a}" stroke-width="9"/>'
-            f'<path d="M58 -104 l8 20 l20 2 l-16 14 l5 21 l-17 -12 l-17 12 l5 -21 l-16 -14 l20 -2 z" fill="{a}" opacity="0.85"/></g>'
+            f'<circle r="124" fill="none" stroke="{a}" stroke-width="10"/>'
+            f'<path d="M-122 4 a122 122 0 0 1 244 0 z" fill="{a}" opacity="0.24"/>'
+            f'<path d="M0 -46 L13 -13 L46 0 L13 13 L0 46 L-13 13 L-46 0 L-13 -13 Z" fill="{a}" opacity="0.95"/>'
+            f'<path d="M-154 -92 v40 M-174 -72 h40 M134 96 v36 M116 114 h36" stroke="{a}" stroke-width="6" stroke-linecap="round" opacity="0.6"/></g>'
         ),
         "giftdrop": (
             f'<g transform="translate(612,206)">'
@@ -485,15 +486,15 @@ POSTERS = {
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">던전 크롤러</text>'
         '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
     ),
-    "fortune": (
+    "seastars": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#14102E"/>'
         '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
-        '<g transform="translate(612,206)"><rect x="-118" y="-86" width="150" height="206" rx="14" fill="none" stroke="#A5B4FC" stroke-width="12"/>'
-        '<path d="M-96 -40 h106 M-96 0 h106 M-96 40 h106" stroke="#A5B4FC" stroke-width="7" opacity="0.55"/>'
-        '<path d="M-70 108 q20 -22 30 -44 q-24 -20 -8 -40 q12 -14 28 -12 q16 2 28 14 q16 20 -8 38 q10 22 30 44 z" fill="#A5B4FC" opacity="0.9"/>'
-        '<circle cx="58" cy="-84" r="34" fill="none" stroke="#A5B4FC" stroke-width="9"/>'
-        '<path d="M58 -104 l8 20 l20 2 l-16 14 l5 21 l-17 -12 l-17 12 l5 -21 l-16 -14 l20 -2 z" fill="#A5B4FC" opacity="0.85"/></g>'
-        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">포춘 셀러</text>'
+        '<g transform="translate(612,206)">'
+        '<circle r="124" fill="none" stroke="#A5B4FC" stroke-width="10"/>'
+        '<path d="M-122 4 a122 122 0 0 1 244 0 z" fill="#A5B4FC" opacity="0.24"/>'
+        '<path d="M0 -46 L13 -13 L46 0 L13 13 L0 46 L-13 13 L-46 0 L-13 -13 Z" fill="#A5B4FC" opacity="0.95"/>'
+        '<path d="M-154 -92 v40 M-174 -72 h40 M134 96 v36 M116 114 h36" stroke="#A5B4FC" stroke-width="6" stroke-linecap="round" opacity="0.6"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">씨 오브 스타즈</text>'
         '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
     ),
     "pubgxmas": (
@@ -745,6 +746,22 @@ def item(**kw):
 
 ITEMS = [
     item(
+        id="epic_sea_of_stars", cat="game", catLabel="🎮 게임", era="new",
+        svg="seastars", rating="4.8", tier="🎁 24시간만 무료 · 한국어",
+        badges=[{"text": "12/25 01:00 공개", "cls": "hot"}, {"text": "한국어 지원", "cls": "free"}],
+        title="에픽 무료 — 씨 오브 스타즈: 선셋 에디션, 12월 26일 새벽 1시까지 (한국어)",
+        hook="2D 픽셀 도트 턴제 RPG · 메타크리틱 87 · DLC 8시간+ 포함 · 한국 에픽 스토어에서 정상 무료, 한국어 지원",
+        place="에픽게임즈 스토어 (PC · 윈도우)",
+        scheduleTag="12/25 01:00 ~ 12/26 01:00 · 24시간",
+        meta1Label="무료 기간", meta1Val="2026-12-25 01:00 ~ 12-26 01:00 (KST)",
+        meta2Label="다음 무료", meta2Val="12/26 01:00 '미스터리 게임 10'",
+        meta3Label="정가/평점", meta3Val="스팀 37,500원(50% → 18,750원) · 메타크리틱 87 · 12세이용가",
+        story="해와 달의 힘을 물려받은 두 아이가 일식 마법으로 연금술사의 괴물에 맞서는 2D 픽셀 도트 턴제 RPG. 타이밍 전투와 최대 3인 로컬 협동, 시계태엽 세계 DLC 8시간+를 담은 선셋 에디션이에요. 한국 에픽 스토어에서 한국어로 받을 수 있어요.",
+        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 25일 새벽 1시부터 24시간 동안은 'Sea of Stars: Sunset Edition'(씨 오브 스타즈: 선셋 에디션)이에요. 해와 달의 힘을 물려받은 두 아이가 일식 마법으로 사악한 연금술사 플레시맨서의 괴물들에 맞서는 2D 픽셀 도트 턴제 RPG로, 전투 애니메이션에 맞춰 버튼을 누르는 타이밍 전투와 최대 3인 로컬 협동이 특징이에요. 2023년 8월 29일 Sabotage Studio가 출시했고 메타크리틱 87점, 스팀 전체 리뷰 12,400여 개 중 80%대 후반이 긍정적(매우 긍정적)이에요(한국어 리뷰 232개는 67% 복합적). 스팀 정가는 37,500원이고 겨울세일로 50% 할인된 18,750원에 팔고 있어요. 한국 에픽 스토어에서 '받기' 버튼이 열려 있고 기존 가격 35,800원에 100% 할인, 지원 언어 '텍스트'에 한국어가 들어 있어요(음성 없음, 12세이용가). 무료 기간은 12월 26일 새벽 1시까지 24시간이고, 다음 무료작은 12월 26일 새벽 1시에 '미스터리 게임 10'으로 교체돼요.",
+        keywords="에픽 무료게임 씨 오브 스타즈 Sea of Stars Sunset Edition 선셋 에디션 턴제 RPG 픽셀 도트 Sabotage Studio 미스터리게임 에픽게임즈 스팀 겨울세일",
+        blogUrl=BLOG + "41",
+    ),
+    item(
         id="angry_birds_3", cat="anime", catLabel="🎬 애니", era="new",
         svg="angrybirds", rating="4.6", tier="🎬 12/24 개봉 · 97분 전체관람가",
         badges=[{"text": "12/24 개봉", "cls": "hot"}, {"text": "4구 키캡 12/26~27", "cls": "free"}],
@@ -779,21 +796,6 @@ ITEMS = [
         desc="배틀그라운드 '크리스마스 디너!' 이벤트가 12월 24일 오전 11시부터 12월 31일 11시까지 열려요. 에란겔 일반·경쟁전 1회 플레이(3분 이상 생존), 체력 100 회복, 킬·어시스트 2회, 칭찬 4회, 2명 이상 팀 매치 같은 일일 미션을 깨면 룰렛을 돌릴 수 있어요. 룰렛에서는 최대 5,000 G-Coin(7일)과 폴리머 10개가 나오고, 누적 10회 200·20회 300 G-Coin, 30회에는 가을 카모 코트를 확정으로 줘요. 핫타임은 PC 12월 25일 20시부터 26일 새벽 2시까지(콘솔 26일 08시~14시)로, 로비에서 누적 60분 생존하면 300 G-Coin(7일)과 밀수품 쿠폰 100장을 받아요. PC 기준 'Born to SurvIVE'는 같은 날 11시에 끝나니 그 전에 챙기세요.",
         keywords="배틀그라운드 배그 크리스마스 디너 크리스마스디너 배그이벤트 배그핫타임 G코인 밀수품쿠폰 가을카모코트 PUBG 룰렛",
         blogUrl=BLOG + "58",
-    ),
-    item(
-        id="epic_fortune_seller", cat="game", catLabel="🎮 게임", era="new",
-        svg="fortune", rating="4.7", tier="🎁 24시간만 무료 · 한국어",
-        badges=[{"text": "12/24 01:00 공개", "cls": "hot"}, {"text": "한국어 지원", "cls": "free"}],
-        title="에픽 무료 — 포춘 셀러, 12월 25일 새벽 1시까지 (한국어)",
-        hook="고딕 골동품 상점을 굴리는 로그라이크 경영 게임 · 스팀 85% 매우 긍정적 · 한국 에픽 스토어에서 정상 무료, 한국어 지원",
-        place="에픽게임즈 스토어 (PC · 윈도우·맥)",
-        scheduleTag="12/24 01:00 ~ 12/25 01:00 · 24시간",
-        meta1Label="무료 기간", meta1Val="2026-12-24 01:00 ~ 12-25 01:00 (KST)",
-        meta2Label="다음 무료", meta2Val="12/25 01:00 '미스터리 게임 9'",
-        meta3Label="정가/평점", meta3Val="7,800원 · 스팀 85% 긍정적",
-        story="고딕풍 골동품 상점을 굴리는 로그라이크 경영 게임. 테트리스처럼 진열대를 채워 유물을 팔고, 타로 카드로 능력을 열며 오르는 임대료를 버텨요. 한국 에픽 스토어에서 한국어로 받을 수 있어요.",
-        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 24일 새벽 1시부터 24시간 동안은 'Fortune Seller'(포춘 셀러)예요. 고딕풍 골동품 상점을 경영하는 로그라이크 게임으로, 테트리스처럼 좁은 진열대를 빈틈없이 채워 기묘한 손님에게 원하는 유물을 팔고 타로 카드로 능력을 잠금 해제하며 매주 오르는 임대료와 빚에서 살아남아야 해요. 2026년 4월 6일에 정식 출시됐고 개발과 배급은 모두 Kiwick이 맡았어요. 스팀 이용자 평가는 82개 중 85%가 긍정적(매우 긍정적)이고, 스팀 정가는 7,800원이며 겨울세일로 30% 할인된 5,460원에 팔고 있어요. 한국 에픽 스토어에서 '받기' 버튼이 열려 있고 기존 가격 7,200원에 100% 할인, 지원 언어 '텍스트'에 한국어가 들어 있어요(음성 없음). 무료 기간은 12월 25일 새벽 1시까지 24시간이고, 다음 무료작은 12월 25일 새벽 1시에 '미스터리 게임 9'로 교체돼요.",
-        blogUrl=BLOG + "41",
     ),
     item(
         id="sll_winter", cat="game", catLabel="🎮 게임", era="new",
@@ -2073,12 +2075,12 @@ ITEMS = [
 ]
 
 PICKS = [
-    {"tag": "오늘 개봉", "tone": "gold", "title": "앵그리버드 3", "line": "97분·전체관람가 · 키캡 상영회 12/26~27 · 무대인사 12/26~1/3", "url": BLOG + "59"},
-    {"tag": "진행 중", "tone": "gold", "title": "배그 크리스마스 디너", "line": "룰렛 최대 5,000 G코인 · 25일 20시 핫타임", "url": BLOG + "58"},
+    {"tag": "12/26 01시 마감", "tone": "gold", "title": "에픽 무료 씨 오브 스타즈", "line": "선셋 에디션 · 스팀 37,500원 · DLC 8시간+ · 한국어", "url": BLOG + "41"},
+    {"tag": "오늘 공개", "tone": "hot", "title": "크로스 2", "line": "넷플릭스 · 113분 · 전편 공개", "url": BLOG + "53"},
     {"tag": "12/27 18시 결승", "tone": "gold", "title": "SOOP SLL 윈터 결승", "line": "교톰사고 vs 낙구리방범대 · 낙구리 3:1 결승행", "url": BLOG + "23"},
-    {"tag": "12/25 01시 마감", "tone": "gold", "title": "에픽 무료 포춘 셀러", "line": "고딕 골동품 상점 로그라이크 · 스팀 7,800원 · 한국어", "url": BLOG + "41"},
+    {"tag": "오늘 17시", "tone": "hot", "title": "천천히 강렬하게 파트3", "line": "넷플릭스 16~22화 완결 · 전 회차 청불", "url": BLOG + "48"},
+    {"tag": "진행 중", "tone": "gold", "title": "배그 크리스마스 디너", "line": "룰렛 최대 5,000 G코인 · 오늘 20시 핫타임", "url": BLOG + "58"},
     {"tag": "1/5까지", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표 ~1/3", "url": BLOG + "41"},
-    {"tag": "12/25 공개", "tone": "hot", "title": "크로스 2", "line": "넷플릭스 · 113분 · 전편 공개", "url": BLOG + "53"},
 ]
 
 
@@ -2093,7 +2095,7 @@ EVENTS = {
     "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
-    "epic_fortune_seller": ("2026-12-24", "2026-12-25", "에픽 무료", False),
+    "epic_sea_of_stars": ("2026-12-25", "2026-12-26", "에픽 무료", False),
     "pubg_christmas_dinner": ("2026-12-24", "2026-12-31", "배그 크리스마스 디너", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
     "wuwa_40": ("2026-12-22", "2027-02-02", "4.0 업데이트", False),
@@ -2164,7 +2166,7 @@ KEYWORDS = {
     "black_desert": "검은사막 각성 에이전트 쿠폰 사신",
     "maple_winter": "메이플 메이플스토리 350 울티마 챌린저스",
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
-    "epic_fortune_seller": "에픽 무료게임 포춘 셀러 Fortune Seller 골동품 상점 고딕 로그라이크 타로 카드 미스터리게임 에픽게임즈 스팀 겨울세일", 
+    "epic_sea_of_stars": "에픽 무료게임 씨 오브 스타즈 Sea of Stars Sunset Edition 선셋 에디션 턴제 RPG 픽셀 도트 Sabotage Studio 미스터리게임 에픽게임즈 스팀 겨울세일",
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
     "hsr_48": "스타레일 붕괴 엘렌 아스트라야오 젠레스",
@@ -2267,7 +2269,7 @@ PLATFORMS = {
     "black_desert": ["pc", "mobile"],
     "maple_winter": ["pc"],
     "epic_free": ["pc"],
-    "epic_fortune_seller": ["pc"],
+    "epic_sea_of_stars": ["pc"],
     "lostark_showcase": ["pc"],
     "wuwa_40": ["pc", "mobile"],
     "hsr_48": ["pc", "mobile"],
@@ -2341,7 +2343,7 @@ COMPANY = {
     "black_desert": ("개발·배급", "펄어비스"),
     "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
-    "epic_fortune_seller": ("개발·배급", "Kiwick"),
+    "epic_sea_of_stars": ("개발·배급", "Sabotage Studio"),
     "pubg_christmas_dinner": ("개발·배급", "크래프톤(KRAFTON) · PUBG: 배틀그라운드"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
     "wuwa_40": ("개발·배급", "쿠로게임즈(Kuro Games)"),
@@ -2428,7 +2430,7 @@ BLOG_LINK = {
     "maple_winter": (BLOG + "35", "메이플 점검 글 보기 →"),
     "love_actually": (BLOG + "36", "러브 액츄얼리 재개봉 글 보기 →"),
     "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
-    "epic_fortune_seller": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
+    "epic_sea_of_stars": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "jump_festa": (BLOG + "44", "점프페스타 전체 시간표 보기 →"),
     # 게임 업데이트 소식 허브
     "lostark_showcase": (BLOG + "43", "로스트아크 쇼케이스 글 보기 →"),
@@ -2544,7 +2546,7 @@ TRAILERS = {
     # jump_festa(w2Wx4K0_vmM)는 12/20 생중계 종료 뒤 비공개로 바뀌어 12/21 제거 — 전체 다시보기는 12/26 10:00 공개 예정
     # v10: 공식 예고편 9편 추가 (docs/data.json 221673d)
     "epic_free": "0VV4ioVUtcU",
-    # epic_fortune_seller(포춘 셀러)는 공식 예고편 영상 미확인 — 12/24 7일차 교체 시점에도 trailerUrl 없음
+    # epic_sea_of_stars(씨 오브 스타즈)는 공식 예고편 영상 미확인 — 12/25 8일차 교체 시점에도 trailerUrl 없음
     "sll_winter": "X7gW4FUWH0Y",
     "gta6_tga": "qiQQC3mxq_E",
     "goblin_drama": "QKo8j4QQFfc",

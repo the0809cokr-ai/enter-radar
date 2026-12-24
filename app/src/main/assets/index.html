@@ -1043,7 +1043,7 @@
   <div class="header-top">
     <div class="brand">
       <h1 class="brand-title">핫작<span class="brand-dot"></span></h1>
-      <span class="brand-date">2026.12.24 LIVE</span>
+      <span class="brand-date">2026.12.25 LIVE</span>
     </div>
     <button class="fav-toggle" id="favFilterBtn" type="button" aria-pressed="false">
       <span>🤍</span> <span id="favCountText">찜 0</span>
@@ -1081,7 +1081,7 @@
 <section class="pick-section" id="pickSection" aria-label="오늘의 픽">
   <div class="pick-head">
     <h2 class="pick-title">🔥 오늘의 픽<span class="pick-sub">매일 자동 선정</span></h2>
-    <span class="brand-date" id="pickDate">12.24 THU</span>
+    <span class="brand-date" id="pickDate">12.25 FRI</span>
   </div>
   <div class="pick-row" id="pickRow"></div>
   <div class="pick-dots" id="pickDots" role="tablist" aria-label="오늘의 픽 더 보기" hidden></div>
@@ -1183,7 +1183,7 @@ const POSTER_SVG = {
   resist: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#140A1F"/><circle cx="668" cy="112" r="158" fill="#F9A8D4" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#F9A8D4" opacity="0.09"/><g transform="translate(612,206)"><circle r="136" fill="#F9A8D4" opacity="0.10"/><circle cx="0" cy="-56" r="46" fill="none" stroke="#F9A8D4" stroke-width="10"/><circle cx="-56" cy="44" r="46" fill="none" stroke="#F9A8D4" stroke-width="10" opacity="0.85"/><circle cx="56" cy="44" r="46" fill="none" stroke="#F9A8D4" stroke-width="10" opacity="0.85"/><circle cx="0" cy="10" r="13" fill="#F9A8D4"/><path d="M0 -10 L0 -56 M-30 22 L-56 44 M30 22 L56 44" stroke="#F9A8D4" stroke-width="6" opacity="0.6"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">1000xRESIST</text><text x="66" y="336" fill="#F9A8D4" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국 잠김</text></svg>`,
   graveyard: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0E1A12"/><circle cx="668" cy="112" r="158" fill="#D8E8B0" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#D8E8B0" opacity="0.09"/><g transform="translate(612,206)"><path d="M-78 118 v-118 a78 78 0 0 1 156 0 v118 z" fill="none" stroke="#D8E8B0" stroke-width="12"/><path d="M0 -52 v92 M-34 -18 h68" stroke="#D8E8B0" stroke-width="12" stroke-linecap="round"/><path d="M-132 118 h264" stroke="#D8E8B0" stroke-width="10" stroke-linecap="round" opacity="0.7"/><circle cx="-102" cy="86" r="14" fill="#D8E8B0" opacity="0.5"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">그레이브야드 키퍼</text><text x="66" y="336" fill="#D8E8B0" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>`,
   claw: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#12102B"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><rect x="-112" y="-140" width="224" height="256" rx="18" fill="none" stroke="#A5B4FC" stroke-width="12"/><path d="M-88 -104 H88" stroke="#A5B4FC" stroke-width="8" opacity="0.7"/><path d="M0 -104 V-62" stroke="#A5B4FC" stroke-width="8"/><path d="M0 -62 Q-46 -50 -40 -6 Q-36 14 -16 10" fill="none" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/><path d="M0 -62 Q46 -50 40 -6 Q36 14 16 10" fill="none" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/><path d="M0 8 L22 38 L0 66 L-22 38 Z" fill="#A5B4FC" opacity="0.85"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">던전 크롤러</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>`,
-  fortune: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#14102E"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><rect x="-118" y="-86" width="150" height="206" rx="14" fill="none" stroke="#A5B4FC" stroke-width="12"/><path d="M-96 -40 h106 M-96 0 h106 M-96 40 h106" stroke="#A5B4FC" stroke-width="7" opacity="0.55"/><path d="M-70 108 q20 -22 30 -44 q-24 -20 -8 -40 q12 -14 28 -12 q16 2 28 14 q16 20 -8 38 q10 22 30 44 z" fill="#A5B4FC" opacity="0.9"/><circle cx="58" cy="-84" r="34" fill="none" stroke="#A5B4FC" stroke-width="9"/><path d="M58 -104 l8 20 l20 2 l-16 14 l5 21 l-17 -12 l-17 12 l5 -21 l-16 -14 l20 -2 z" fill="#A5B4FC" opacity="0.85"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">포춘 셀러</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>`,
+  seastars: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#14102E"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><circle r="124" fill="none" stroke="#A5B4FC" stroke-width="10"/><path d="M-122 4 a122 122 0 0 1 244 0 z" fill="#A5B4FC" opacity="0.24"/><path d="M0 -46 L13 -13 L46 0 L13 13 L0 46 L-13 13 L-46 0 L-13 -13 Z" fill="#A5B4FC" opacity="0.95"/><path d="M-154 -92 v40 M-174 -72 h40 M134 96 v36 M116 114 h36" stroke="#A5B4FC" stroke-width="6" stroke-linecap="round" opacity="0.6"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">씨 오브 스타즈</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>`,
   pubgxmas: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#161236"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><path d="M-110 -58 A110 110 0 0 1 110 -58 Z" fill="none" stroke="#A5B4FC" stroke-width="12"/><path d="M-56 -114 Q0 -134 56 -114" fill="none" stroke="#A5B4FC" stroke-width="7" opacity="0.6"/><path d="M0 -116 V-26 M-56 -104 L0 -26 M56 -104 L0 -26" stroke="#A5B4FC" stroke-width="5" opacity="0.5"/><rect x="-46" y="-22" width="92" height="80" rx="10" fill="none" stroke="#A5B4FC" stroke-width="12"/><path d="M-46 4 H46 M0 -22 V58" stroke="#A5B4FC" stroke-width="8" opacity="0.8"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">크리스마스 디너</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/24 11시~31일 · 룰렛 5,000 G코인</text></svg>`,
   gift_drama: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B132B"/><circle cx="668" cy="112" r="158" fill="#C7D2FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C7D2FE" opacity="0.09"/><g transform="translate(612,206)"><circle r="96" fill="none" stroke="#C7D2FE" stroke-width="12"/><path d="M-58 -76 q34 38 0 76 q-34 38 0 76" fill="none" stroke="#C7D2FE" stroke-width="8" opacity="0.75"/><path d="M58 -76 q-34 38 0 76 q34 38 0 76" fill="none" stroke="#C7D2FE" stroke-width="8" opacity="0.75"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">기프트</text><text x="66" y="336" fill="#C7D2FE" font-size="19" font-weight="700" font-family="sans-serif">tvN 토일 · 12부작</text></svg>`,
   sacred_jewel: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><path d="M0 -96 L92 -20 L0 118 L-92 -20 Z" fill="none" stroke="#A5B4FC" stroke-width="12"/><path d="M0 -96 L0 118 M-92 -20 L92 -20 M-46 -58 L46 -58" stroke="#A5B4FC" stroke-width="6" opacity="0.6"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">신의 구슬</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">JTBC · 14부작</text></svg>`,
@@ -1214,6 +1214,39 @@ const POSTER_SVG = {
 const DEFAULT_COVER = `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#4F46E5"/><circle cx="650" cy="110" r="150" fill="#6366F1"/><circle cx="170" cy="360" r="120" fill="#4338CA"/><rect x="70" y="120" width="250" height="165" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="4"/><polygon points="180,175 180,235 230,205" fill="#FFFFFF"/><text x="360" y="205" fill="#FFFFFF" font-size="42" font-weight="900" font-family="sans-serif">핫작</text><text x="330" y="245" fill="#C7D2FE" font-size="18" font-weight="600" font-family="sans-serif">GAME · DRAMA · ANIME · MOVIE · MUSIC</text></svg>`;
 
 let ITEMS = [
+  {
+    id: "epic_sea_of_stars",
+    cat: "game",
+    catLabel: "🎮 게임",
+    era: "new",
+    imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/epic_sea_of_stars.jpg",
+    svg: "seastars",
+    rating: "4.8",
+    tier: "🎁 24시간만 무료 · 한국어",
+    badges: [{ text: "12/25 01:00 공개", cls: "badge-hot" }, { text: "한국어 지원", cls: "badge-free" }],
+    title: "에픽 무료 — 씨 오브 스타즈: 선셋 에디션, 12월 26일 새벽 1시까지 (한국어)",
+    hook: "2D 픽셀 도트 턴제 RPG · 메타크리틱 87 · DLC 8시간+ 포함 · 한국 에픽 스토어에서 정상 무료, 한국어 지원",
+    place: "에픽게임즈 스토어 (PC · 윈도우)",
+    scheduleTag: "12/25 01:00 ~ 12/26 01:00 · 24시간",
+    meta1Label: "무료 기간",
+    meta1Val: "2026-12-25 01:00 ~ 12-26 01:00 (KST)",
+    meta2Label: "다음 무료",
+    meta2Val: "12/26 01:00 '미스터리 게임 10'",
+    meta3Label: "정가/평점",
+    meta3Val: "스팀 37,500원(50% → 18,750원) · 메타크리틱 87 · 12세이용가",
+    meta4Label: "개발·배급",
+    meta4Val: "Sabotage Studio",
+    story: "해와 달의 힘을 물려받은 두 아이가 일식 마법으로 연금술사의 괴물에 맞서는 2D 픽셀 도트 턴제 RPG. 타이밍 전투와 최대 3인 로컬 협동, 시계태엽 세계 DLC 8시간+를 담은 선셋 에디션이에요. 한국 에픽 스토어에서 한국어로 받을 수 있어요.",
+    desc: "연말 하루씩 바뀌는 에픽 무료 게임, 12월 25일 새벽 1시부터 24시간 동안은 'Sea of Stars: Sunset Edition'(씨 오브 스타즈: 선셋 에디션)이에요. 해와 달의 힘을 물려받은 두 아이가 일식 마법으로 사악한 연금술사 플레시맨서의 괴물들에 맞서는 2D 픽셀 도트 턴제 RPG로, 전투 애니메이션에 맞춰 버튼을 누르는 타이밍 전투와 최대 3인 로컬 협동이 특징이에요. 2023년 8월 29일 Sabotage Studio가 출시했고 메타크리틱 87점, 스팀 전체 리뷰 12,400여 개 중 80%대 후반이 긍정적(매우 긍정적)이에요(한국어 리뷰 232개는 67% 복합적). 스팀 정가는 37,500원이고 겨울세일로 50% 할인된 18,750원에 팔고 있어요. 한국 에픽 스토어에서 '받기' 버튼이 열려 있고 기존 가격 35,800원에 100% 할인, 지원 언어 '텍스트'에 한국어가 들어 있어요(음성 없음, 12세이용가). 무료 기간은 12월 26일 새벽 1시까지 24시간이고, 다음 무료작은 12월 26일 새벽 1시에 '미스터리 게임 10'으로 교체돼요.",
+    keywords: "에픽 무료게임 씨 오브 스타즈 Sea of Stars Sunset Edition 선셋 에디션 턴제 RPG 픽셀 도트 Sabotage Studio 미스터리게임 에픽게임즈 스팀 겨울세일",
+    platform: ["pc"],
+    eventDate: "2026-12-25",
+    eventEnd: "2026-12-26",
+    eventLabel: "에픽 무료",
+    eventOpen: false,
+    blogUrl: "https://gamebebe.tistory.com/41",
+    blogCta: "에픽 무료 게임 글 보기 →",
+  },
   {
     id: "angry_birds_3",
     cat: "anime",
@@ -1277,39 +1310,6 @@ let ITEMS = [
     eventLabel: "배그 크리스마스 디너",
     eventOpen: false,
     blogUrl: "https://gamebebe.tistory.com/58",
-  },
-  {
-    id: "epic_fortune_seller",
-    cat: "game",
-    catLabel: "🎮 게임",
-    era: "new",
-    imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/epic_fortune_seller.jpg",
-    svg: "fortune",
-    rating: "4.7",
-    tier: "🎁 24시간만 무료 · 한국어",
-    badges: [{ text: "12/24 01:00 공개", cls: "badge-hot" }, { text: "한국어 지원", cls: "badge-free" }],
-    title: "에픽 무료 — 포춘 셀러, 12월 25일 새벽 1시까지 (한국어)",
-    hook: "고딕 골동품 상점을 굴리는 로그라이크 경영 게임 · 스팀 85% 매우 긍정적 · 한국 에픽 스토어에서 정상 무료, 한국어 지원",
-    place: "에픽게임즈 스토어 (PC · 윈도우·맥)",
-    scheduleTag: "12/24 01:00 ~ 12/25 01:00 · 24시간",
-    meta1Label: "무료 기간",
-    meta1Val: "2026-12-24 01:00 ~ 12-25 01:00 (KST)",
-    meta2Label: "다음 무료",
-    meta2Val: "12/25 01:00 '미스터리 게임 9'",
-    meta3Label: "정가/평점",
-    meta3Val: "7,800원 · 스팀 85% 긍정적",
-    meta4Label: "개발·배급",
-    meta4Val: "Kiwick",
-    story: "고딕풍 골동품 상점을 굴리는 로그라이크 경영 게임. 테트리스처럼 진열대를 채워 유물을 팔고, 타로 카드로 능력을 열며 오르는 임대료를 버텨요. 한국 에픽 스토어에서 한국어로 받을 수 있어요.",
-    desc: "연말 하루씩 바뀌는 에픽 무료 게임, 12월 24일 새벽 1시부터 24시간 동안은 'Fortune Seller'(포춘 셀러)예요. 고딕풍 골동품 상점을 경영하는 로그라이크 게임으로, 테트리스처럼 좁은 진열대를 빈틈없이 채워 기묘한 손님에게 원하는 유물을 팔고 타로 카드로 능력을 잠금 해제하며 매주 오르는 임대료와 빚에서 살아남아야 해요. 2026년 4월 6일에 정식 출시됐고 개발과 배급은 모두 Kiwick이 맡았어요. 스팀 이용자 평가는 82개 중 85%가 긍정적(매우 긍정적)이고, 스팀 정가는 7,800원이며 겨울세일로 30% 할인된 5,460원에 팔고 있어요. 한국 에픽 스토어에서 '받기' 버튼이 열려 있고 기존 가격 7,200원에 100% 할인, 지원 언어 '텍스트'에 한국어가 들어 있어요(음성 없음). 무료 기간은 12월 25일 새벽 1시까지 24시간이고, 다음 무료작은 12월 25일 새벽 1시에 '미스터리 게임 9'로 교체돼요.",
-    keywords: "에픽 무료게임 포춘 셀러 Fortune Seller 골동품 상점 고딕 로그라이크 타로 카드 미스터리게임 에픽게임즈 스팀 겨울세일",
-    platform: ["pc"],
-    eventDate: "2026-12-24",
-    eventEnd: "2026-12-25",
-    eventLabel: "에픽 무료",
-    eventOpen: false,
-    blogUrl: "https://gamebebe.tistory.com/41",
-    blogCta: "에픽 무료 게임 글 보기 →",
   },
   {
     id: "sll_winter",
@@ -4908,12 +4908,12 @@ const BADGE_CLASS = { hot: "badge-hot", classic: "badge-classic", free: "badge-f
    - 원격 data.picks 가 내려오면 같은 작품의 큐레이션 문구만 다듬어 쓰고, 지난 날짜 픽은 버린다.
    - 아래 PICKS 는 날짜가 있는 항목이 하나도 없을 때를 위한 예전 수동 픽 폴백. */
 const PICKS = [
-  { tag: "오늘 개봉", tone: "gold", title: "앵그리버드 3", line: "97분·전체관람가 · 키캡 상영회 12/26~27 · 무대인사 12/26~1/3", url: "https://gamebebe.tistory.com/59" },
-  { tag: "진행 중", tone: "gold", title: "배그 크리스마스 디너", line: "룰렛 최대 5,000 G코인 · 25일 20시 핫타임", url: "https://gamebebe.tistory.com/58" },
+  { tag: "12/26 01시 마감", tone: "gold", title: "에픽 무료 씨 오브 스타즈", line: "선셋 에디션 · 스팀 37,500원 · DLC 8시간+ · 한국어", url: "https://gamebebe.tistory.com/41" },
+  { tag: "오늘 공개", tone: "hot", title: "크로스 2", line: "넷플릭스 · 113분 · 전편 공개", url: "https://gamebebe.tistory.com/53" },
   { tag: "12/27 18시 결승", tone: "gold", title: "SOOP SLL 윈터 결승", line: "교톰사고 vs 낙구리방범대 · 낙구리 3:1 결승행", url: "https://gamebebe.tistory.com/23" },
-  { tag: "12/25 01시 마감", tone: "gold", title: "에픽 무료 포춘 셀러", line: "고딕 골동품 상점 로그라이크 · 스팀 7,800원 · 한국어", url: "https://gamebebe.tistory.com/41" },
-  { tag: "1/5까지", tone: "hot", title: "스팀 겨울세일", line: "18일간 · 어워드 투표 ~1/3", url: "https://gamebebe.tistory.com/41" },
-  { tag: "12/25 공개", tone: "hot", title: "크로스 2", line: "넷플릭스 · 113분 · 전편 공개", url: "https://gamebebe.tistory.com/53" }
+  { tag: "오늘 17시", tone: "hot", title: "천천히 강렬하게 파트3", line: "넷플릭스 16~22화 완결 · 전 회차 청불", url: "https://gamebebe.tistory.com/48" },
+  { tag: "진행 중", tone: "gold", title: "배그 크리스마스 디너", line: "룰렛 최대 5,000 G코인 · 오늘 20시 핫타임", url: "https://gamebebe.tistory.com/58" },
+  { tag: "1/5까지", tone: "hot", title: "스팀 겨울세일", line: "18일간 · 어워드 투표 ~1/3", url: "https://gamebebe.tistory.com/41" }
 ];
 const PICK_LIMIT = 6;
 const PICK_PER_GROUP = 2;
