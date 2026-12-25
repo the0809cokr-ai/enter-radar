@@ -19,9 +19,13 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-25T22:50:00+09:00"
-VERSION = 41
+UPDATED_AT = "2026-12-26T01:20:00+09:00"
+VERSION = 42
 
+# v42 (2026-12-26 01:20): 에픽 홀리데이 세일 9일차 무료 게임 데스루프(DEATHLOOP, 12/26 01:00~12/27 01:00 KST) — 항목 id epic_sea_of_stars→epic_deathloop(새 썸네일 docs/images/epic_deathloop.jpg), ITEMS[0] 최상단,
+#   한국 스토어 정상 무료·한국어 자막(텍스트) 지원, 메타크리틱 88·오픈크리틱 88(91% 추천), 스팀 정가 67,000원·에픽 $59.99, 아르케인 리옹 개발·베데스다 유통,
+#   오늘의 픽 12/26 SAT 기준 6개(앵그리버드 3 키캡 상영회·무대인사 1번 → 에픽 데스루프 → 해리 포터 드라마 → SOOP SLL 윈터 결승 → 배그 크리스마스 디너 → 점프페스타 2027),
+#   배그 핫타임 문구 12/26(콘솔 08:00~14:00 · PC는 새벽 2시까지) 기준으로 정리
 # v41 (2026-12-25 22:50): 주말(12/26~27) 유입 최적화 — 해리 포터 드라마 `매주 월 10시 공개 · 한국어 더빙 · 12세` 반영,
 #   앵그리버드 3 카드 대표 배지·부제를 `12/26~27 키캡 상영회·무대인사`로 정돈(ITEMS 순서는 해리 포터 [0] 유지),
 #   SLL 결승 12/27 18시·점프페스타 전체 다시보기 12/26 10시·크로스 2·천천히 강렬하게 파트3·가족계획2·너의 그라운드·짱구(계속 상영) 이벤트 상태 최신화,
@@ -277,12 +281,13 @@ def art(kind, a):
             f'<path d="M0 -62 Q46 -50 40 -6 Q36 14 16 10" fill="none" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
             f'<path d="M0 8 L22 38 L0 66 L-22 38 Z" fill="{a}" opacity="0.85"/></g>'
         ),
-        "seastars": (
+        "deathloop": (
             f'<g transform="translate(612,206)">'
-            f'<circle r="124" fill="none" stroke="{a}" stroke-width="10"/>'
-            f'<path d="M-122 4 a122 122 0 0 1 244 0 z" fill="{a}" opacity="0.24"/>'
-            f'<path d="M0 -46 L13 -13 L46 0 L13 13 L0 46 L-13 13 L-46 0 L-13 -13 Z" fill="{a}" opacity="0.95"/>'
-            f'<path d="M-154 -92 v40 M-174 -72 h40 M134 96 v36 M116 114 h36" stroke="{a}" stroke-width="6" stroke-linecap="round" opacity="0.6"/></g>'
+            f'<circle r="124" fill="none" stroke="{a}" stroke-width="10" opacity="0.35"/>'
+            f'<path d="M-122 6 a122 122 0 0 1 244 0 z" fill="{a}" opacity="0.22"/>'
+            f'<path d="M-88 -58 a104 104 0 1 1 -30 96" fill="none" stroke="{a}" stroke-width="14" stroke-linecap="round"/>'
+            f'<path d="M-128 -30 l18 52 l46 -28 z" fill="{a}"/>'
+            f'<path d="M0 -22 v48 M0 26 l-20 -16 M0 26 l20 -16" stroke="{a}" stroke-width="9" stroke-linecap="round"/></g>'
         ),
         "outlanders": (
             f'<g transform="translate(612,206)">'
@@ -520,16 +525,17 @@ POSTERS = {
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">던전 크롤러</text>'
         '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
     ),
-    "seastars": (
-        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#14102E"/>'
-        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+    "deathloop": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1A1026"/>'
+        '<circle cx="668" cy="112" r="158" fill="#FDBA74" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#FDBA74" opacity="0.09"/>'
         '<g transform="translate(612,206)">'
-        '<circle r="124" fill="none" stroke="#A5B4FC" stroke-width="10"/>'
-        '<path d="M-122 4 a122 122 0 0 1 244 0 z" fill="#A5B4FC" opacity="0.24"/>'
-        '<path d="M0 -46 L13 -13 L46 0 L13 13 L0 46 L-13 13 L-46 0 L-13 -13 Z" fill="#A5B4FC" opacity="0.95"/>'
-        '<path d="M-154 -92 v40 M-174 -72 h40 M134 96 v36 M116 114 h36" stroke="#A5B4FC" stroke-width="6" stroke-linecap="round" opacity="0.6"/></g>'
-        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">씨 오브 스타즈</text>'
-        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
+        '<circle r="124" fill="none" stroke="#FDBA74" stroke-width="10" opacity="0.35"/>'
+        '<path d="M-122 6 a122 122 0 0 1 244 0 z" fill="#FDBA74" opacity="0.22"/>'
+        '<path d="M-88 -58 a104 104 0 1 1 -30 96" fill="none" stroke="#FDBA74" stroke-width="14" stroke-linecap="round"/>'
+        '<path d="M-128 -30 l18 52 l46 -28 z" fill="#FDBA74"/>'
+        '<path d="M0 -22 v48 M0 26 l-20 -16 M0 26 l20 -16" stroke="#FDBA74" stroke-width="9" stroke-linecap="round"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">데스루프</text>'
+        '<text x="66" y="336" fill="#FDBA74" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 자막</text></svg>'
     ),
     "mhoutlanders": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1B1436"/>'
@@ -792,6 +798,23 @@ def item(**kw):
 
 ITEMS = [
     item(
+        id="epic_deathloop", cat="game", catLabel="🎮 게임", era="new",
+        svg="deathloop", rating="4.8", tier="🎁 24시간만 무료 · 한국어 자막",
+        badges=[{"text": "12/26 01:00 공개", "cls": "hot"}, {"text": "한국어 자막 지원", "cls": "free"}],
+        title="에픽 무료 — 데스루프 DEATHLOOP, 12월 27일 새벽 1시까지 (한국어 자막)",
+        hook="아르케인 리옹 타임루프 1인칭 슈터 · 메타크리틱 88 · 오픈크리틱 91% 추천 · 한국 스토어 정상 무료, 한국어 자막",
+        place="에픽게임즈 스토어 (PC · 윈도우)",
+        scheduleTag="12/26 01:00 ~ 12/27 01:00 · 24시간",
+        meta1Label="무료 기간", meta1Val="2026-12-26 01:00 ~ 12-27 01:00 (KST)",
+        meta2Label="다음 무료", meta2Val="12/27 01:00 '미스터리 게임 11'",
+        meta3Label="정가/평점", meta3Val="스팀 67,000원 · 에픽 $59.99 · 메타크리틱 88 · 오픈크리틱 88(91% 추천)",
+        meta4Label="개발·배급", meta4Val="아르케인 리옹(Arkane Lyon) · 베데스다 소프트웍스",
+        story="블랙리프 섬에서 하루가 끝나기 전에 섬을 지배하는 비저너리 8명을 모두 제거해야 하는 1인칭 슈터. 죽으면 같은 아침으로 돌아오는 타임루프 속에서 목표의 동선과 비밀이 하나씩 풀리고, 다른 플레이어 줄리애나의 침입도 받아요.",
+        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 26일 새벽 1시부터 24시간 동안은 'DEATHLOOP'(데스루프)이에요. '디스아너드' 시리즈를 만든 아르케인 리옹이 개발하고 베데스다 소프트웍스가 유통한 2021년 9월 출시작으로, 비밀스러운 섬 블랙리프에 갇힌 콜트가 매일 같은 아침으로 되돌아가는 타임루프를 뚫고 비저너리 8명을 하루 안에 모두 없애야 해요. 루프를 돌 때마다 목표의 동선과 약점이 드러나고, 원하면 다른 플레이어가 줄리애나로 침입하는 온라인 대전도 받을 수 있어요. 메타크리틱 88점, 오픈크리틱 88점(91% 추천)이에요. 스팀 정가는 67,000원, 에픽게임즈 스토어 정가는 59.99달러이고, 한국 에픽 스토어에서 '받기' 버튼이 열려 있어요. 지원 언어 '텍스트'에 한국어 자막이 공식 지원돼요. 무료 기간은 12월 27일 새벽 1시까지 24시간이고, 받아 두면 영구 소장이에요. 다음 무료작은 12월 27일 새벽 1시에 열리는 '미스터리 게임 11'이에요.",
+        keywords="에픽 무료게임 데스루프 DEATHLOOP 아르케인 리옹 베데스다 타임루프 FPS 블랙리프 비저너리 줄리애나 미스터리게임 에픽게임즈",
+        blogUrl=BLOG + "41",
+    ),
+    item(
         id="harry_potter_drama", cat="drama", catLabel="📺 드라마", era="new",
         svg="harrypotter", rating="4.8", tier="📅 매주 월 10시 공개 · 한국어 더빙",
         badges=[{"text": "1·2화 공개 중", "cls": "hot"}, {"text": "매주 월 10시 · 더빙", "cls": "free"}],
@@ -826,22 +849,6 @@ ITEMS = [
         blogUrl=BLOG + "60",
     ),
     item(
-        id="epic_sea_of_stars", cat="game", catLabel="🎮 게임", era="new",
-        svg="seastars", rating="4.8", tier="🎁 24시간만 무료 · 한국어",
-        badges=[{"text": "12/25 01:00 공개", "cls": "hot"}, {"text": "한국어 지원", "cls": "free"}],
-        title="에픽 무료 — 씨 오브 스타즈: 선셋 에디션, 12월 26일 새벽 1시까지 (한국어)",
-        hook="2D 픽셀 도트 턴제 RPG · 메타크리틱 87 · DLC 8시간+ 포함 · 한국 에픽 스토어에서 정상 무료, 한국어 지원",
-        place="에픽게임즈 스토어 (PC · 윈도우)",
-        scheduleTag="12/25 01:00 ~ 12/26 01:00 · 24시간",
-        meta1Label="무료 기간", meta1Val="2026-12-25 01:00 ~ 12-26 01:00 (KST)",
-        meta2Label="다음 무료", meta2Val="12/26 01:00 '미스터리 게임 10'",
-        meta3Label="정가/평점", meta3Val="스팀 37,500원(50% → 18,750원) · 메타크리틱 87 · 12세이용가",
-        story="해와 달의 힘을 물려받은 두 아이가 일식 마법으로 연금술사의 괴물에 맞서는 2D 픽셀 도트 턴제 RPG. 타이밍 전투와 최대 3인 로컬 협동, 시계태엽 세계 DLC 8시간+를 담은 선셋 에디션이에요. 한국 에픽 스토어에서 한국어로 받을 수 있어요.",
-        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 25일 새벽 1시부터 24시간 동안은 'Sea of Stars: Sunset Edition'(씨 오브 스타즈: 선셋 에디션)이에요. 해와 달의 힘을 물려받은 두 아이가 일식 마법으로 사악한 연금술사 플레시맨서의 괴물들에 맞서는 2D 픽셀 도트 턴제 RPG로, 전투 애니메이션에 맞춰 버튼을 누르는 타이밍 전투와 최대 3인 로컬 협동이 특징이에요. 2023년 8월 29일 Sabotage Studio가 출시했고 메타크리틱 87점, 스팀 전체 리뷰 12,400여 개 중 80%대 후반이 긍정적(매우 긍정적)이에요(한국어 리뷰 232개는 67% 복합적). 스팀 정가는 37,500원이고 겨울세일로 50% 할인된 18,750원에 팔고 있어요. 한국 에픽 스토어에서 '받기' 버튼이 열려 있고 기존 가격 35,800원에 100% 할인, 지원 언어 '텍스트'에 한국어가 들어 있어요(음성 없음, 12세이용가). 무료 기간은 12월 26일 새벽 1시까지 24시간이고, 다음 무료작은 12월 26일 새벽 1시에 '미스터리 게임 10'으로 교체돼요.",
-        keywords="에픽 무료게임 씨 오브 스타즈 Sea of Stars Sunset Edition 선셋 에디션 턴제 RPG 픽셀 도트 Sabotage Studio 미스터리게임 에픽게임즈 스팀 겨울세일",
-        blogUrl=BLOG + "41",
-    ),
-    item(
         id="angry_birds_3", cat="anime", catLabel="🎬 애니", era="new",
         svg="angrybirds", rating="4.6", tier="🎟️ 12/26~27 4구 키캡 상영회 · 무대인사",
         badges=[{"text": "12/26~27 키캡 상영회", "cls": "hot"}, {"text": "무대인사 12/26~1/3", "cls": "free"}],
@@ -861,19 +868,19 @@ ITEMS = [
     ),
     item(
         id="pubg_christmas_dinner", cat="game", catLabel="🎮 게임", era="new",
-        svg="pubgxmas", rating="4.6", tier="🔥 오늘 20시 핫타임 · 300 G코인",
-        badges=[{"text": "오늘 20시 핫타임", "cls": "hot"}, {"text": "300 G코인 + 밀수품 쿠폰 100장", "cls": "free"}],
-        title="배그 크리스마스 디너 — 오늘 20시 핫타임, 300 G코인·밀수품 쿠폰 100장",
-        hook="오늘 20시 핫타임 6시간(새벽 2시까지) · 300 G-Coin(7일) + 밀수품 쿠폰 100장 · 룰렛 최대 5,000 G-Coin · 12/31 11시까지",
+        svg="pubgxmas", rating="4.6", tier="🔥 12/26 08시 콘솔 핫타임 · 300 G코인",
+        badges=[{"text": "12/26 08시 콘솔 핫타임", "cls": "hot"}, {"text": "300 G코인 + 밀수품 쿠폰 100장", "cls": "free"}],
+        title="배그 크리스마스 디너 — 12/26 08시 콘솔 핫타임, 300 G코인·밀수품 쿠폰 100장",
+        hook="12/26 08시~14시 콘솔 핫타임 · PC는 12/26 새벽 2시까지 · 300 G-Coin(7일) + 밀수품 쿠폰 100장 · 룰렛 최대 5,000 G-Coin · 12/31 11시까지",
         place="PC · 콘솔 (배틀그라운드)",
-        scheduleTag="12/24 11:00 ~ 12/31 11:00 · 핫타임 PC 오늘 20:00~26일 02:00 · 콘솔 26일 08:00~14:00",
+        scheduleTag="12/24 11:00 ~ 12/31 11:00 · 콘솔 핫타임 12/26 08:00~14:00 · PC 12/25 20:00~26일 02:00", 
         platform=["pc", "mobile"],
         meta1Label="이벤트 기간", meta1Val="2026-12-24 11:00 ~ 12-31 11:00 (PC·콘솔 동일 · 일일 미션 매일 11:00 초기화)",
         meta2Label="룰렛 보상", meta2Val="최대 5,000 G-Coin(7일) · 누적 10회 200 · 20회 300 G-Coin · 30회 가을 카모 코트",
-        meta3Label="오늘 20시 핫타임", meta3Val="PC 12/25 20:00~12/26 02:00 · 콘솔 12/26 08:00~14:00 · 로비 입장 + 누적 60분 생존(동료 관전 포함) → 300 G-Coin(7일) + 밀수품 쿠폰 100장",
+        meta3Label="12/26 콘솔 핫타임", meta3Val="콘솔 12/26 08:00~14:00 · PC 12/25 20:00~12/26 02:00 · 로비 입장 + 누적 60분 생존(동료 관전 포함) → 300 G-Coin(7일) + 밀수품 쿠폰 100장",
         meta4Label="개발·배급", meta4Val="크래프톤(KRAFTON) · PUBG: 배틀그라운드",
-        story="에란겔에서 일일 미션 5개를 깨고 룰렛을 돌려요. 최대 5,000 G-Coin과 누적 30회 가을 카모 코트, 오늘 저녁 8시 핫타임에는 300 G-Coin과 밀수품 쿠폰 100장이에요.",
-        desc="배틀그라운드 '크리스마스 디너!' 이벤트가 12월 24일 오전 11시부터 12월 31일 11시까지 열려요. 에란겔 일반·경쟁전 1회 플레이(3분 이상 생존), 체력 100 회복, 킬·어시스트 2회, 칭찬 4회, 2명 이상 팀 매치 같은 일일 미션(매일 11시 초기화)을 깨면 룰렛을 돌릴 수 있어요. 룰렛에서는 최대 5,000 G-Coin(7일)과 폴리머 10개가 나오고, 누적 10회 200·20회 300 G-Coin, 30회에는 가을 카모 코트를 확정으로 줘요. 핫타임은 오늘(12월 25일) 저녁 8시부터 26일 새벽 2시까지 6시간 동안 PC에서 열려요(콘솔은 26일 08시~14시). 로비에 입장하고 누적 60분 동안 생존하면(듀오·스쿼드는 동료를 관전하는 시간 포함) 300 G-Coin(7일)과 밀수품 쿠폰 100장을 받아요. G-Coin 보상은 받은 뒤 7일 동안만 쓸 수 있어요.",
+        story="에란겔에서 일일 미션 5개를 깨고 룰렛을 돌려요. 최대 5,000 G-Coin과 누적 30회 가을 카모 코트, 핫타임(콘솔 12/26 08~14시 · PC는 12/25 20시~26일 새벽 2시)에는 300 G-Coin과 밀수품 쿠폰 100장이에요.",
+        desc="배틀그라운드 '크리스마스 디너!' 이벤트가 12월 24일 오전 11시부터 12월 31일 11시까지 열려요. 에란겔 일반·경쟁전 1회 플레이(3분 이상 생존), 체력 100 회복, 킬·어시스트 2회, 칭찬 4회, 2명 이상 팀 매치 같은 일일 미션(매일 11시 초기화)을 깨면 룰렛을 돌릴 수 있어요. 룰렛에서는 최대 5,000 G-Coin(7일)과 폴리머 10개가 나오고, 누적 10회 200·20회 300 G-Coin, 30회에는 가을 카모 코트를 확정으로 줘요. 핫타임은 PC가 12월 25일 저녁 8시부터 26일 새벽 2시까지, 콘솔이 12월 26일 오전 8시부터 오후 2시까지 열려요. 로비에 입장하고 누적 60분 동안 생존하면(듀오·스쿼드는 동료를 관전하는 시간 포함) 300 G-Coin(7일)과 밀수품 쿠폰 100장을 받아요. G-Coin 보상은 받은 뒤 7일 동안만 쓸 수 있어요.",
         keywords="배틀그라운드 배그 크리스마스 디너 크리스마스디너 배그이벤트 배그핫타임 G코인 밀수품쿠폰 가을카모코트 PUBG 룰렛",
         blogUrl=BLOG + "58",
     ),
@@ -2155,12 +2162,12 @@ ITEMS = [
 ]
 
 PICKS = [
-    {"tag": "12/26~12/27 키캡 상영회", "tone": "hot", "title": "앵그리버드 3", "line": "롯데시네마 10개 지점 1회차 · 성인 15,000원 · 무대인사 12/26 동탄·수지", "url": BLOG + "59"},
-    {"tag": "매주 월 10시 공개", "tone": "hot", "title": "해리 포터 드라마", "line": "1·2화 공개 중 · 3화 1/4(월) 10시 · 한국어 더빙 · 12세", "url": BLOG + "61"},
+    {"tag": "오늘·내일 12/26~27 키캡 상영회", "tone": "hot", "title": "앵그리버드 3", "line": "롯데시네마 10개 지점 1회차 · 성인 15,000원 · 무대인사 12/26 동탄·수지", "url": BLOG + "59"},
+    {"tag": "12/27 01시 마감", "tone": "hot", "title": "에픽 무료 데스루프", "line": "메타크리틱 88 · 스팀 67,000원 · 한국어 자막 · 24시간", "url": BLOG + "41"},
+    {"tag": "매주 월 10시 공개", "tone": "gold", "title": "해리 포터 드라마", "line": "1·2화 공개 중 · 3화 1/4(월) 10시 · 한국어 더빙 · 12세", "url": BLOG + "61"},
     {"tag": "12/27 18시 결승", "tone": "hot", "title": "SOOP SLL 윈터 결승", "line": "교톰사고 vs 낙구리방범대 · 5판 3선승 · 잠실 DN 콜로세움", "url": BLOG + "23"},
-    {"tag": "12/26 01시 마감", "tone": "gold", "title": "에픽 무료 씨 오브 스타즈", "line": "선셋 에디션 · 스팀 37,500원 · DLC 8시간+ · 한국어", "url": BLOG + "41"},
-    {"tag": "12/26 08시 콘솔 핫타임", "tone": "gold", "title": "배그 크리스마스 디너", "line": "300 G코인 + 밀수품 쿠폰 100장 · 콘솔 08~14시 · PC는 26일 02시까지", "url": BLOG + "58"},
-    {"tag": "12/26 10시 다시보기", "tone": "gold", "title": "점프페스타 2027", "line": "원피스·귀멸·하이큐 슈퍼스테이지 전체 · 점프 공식 유튜브", "url": BLOG + "44"},
+    {"tag": "오늘 08시 콘솔 핫타임", "tone": "gold", "title": "배그 크리스마스 디너", "line": "콘솔 08~14시 300 G코인 + 밀수품 쿠폰 100장 · PC는 새벽 2시까지", "url": BLOG + "58"},
+    {"tag": "오늘 10시 다시보기", "tone": "gold", "title": "점프페스타 2027", "line": "원피스·귀멸·하이큐 슈퍼스테이지 전체 · 점프 공식 유튜브", "url": BLOG + "44"},
 ]
 
 
@@ -2177,7 +2184,7 @@ EVENTS = {
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
     "mh_outlanders_s1": ("2026-12-25", "2027-02-18", "시즌 1 개막", False),
-    "epic_sea_of_stars": ("2026-12-25", "2026-12-26", "에픽 무료", False),
+    "epic_deathloop": ("2026-12-26", "2026-12-27", "에픽 무료", False),
     "pubg_christmas_dinner": ("2026-12-24", "2026-12-31", "배그 크리스마스 디너", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
     "wuwa_40": ("2026-12-22", "2027-02-02", "4.0 업데이트", False),
@@ -2250,7 +2257,7 @@ KEYWORDS = {
     "maple_winter": "메이플 메이플스토리 350 울티마 챌린저스",
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
     "mh_outlanders_s1": "몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
-    "epic_sea_of_stars": "에픽 무료게임 씨 오브 스타즈 Sea of Stars Sunset Edition 선셋 에디션 턴제 RPG 픽셀 도트 Sabotage Studio 미스터리게임 에픽게임즈 스팀 겨울세일",
+    "epic_deathloop": "에픽 무료게임 데스루프 DEATHLOOP 아르케인 리옹 베데스다 타임루프 FPS 블랙리프 비저너리 줄리애나 미스터리게임 에픽게임즈", 
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
     "hsr_48": "스타레일 붕괴 엘렌 아스트라야오 젠레스",
@@ -2355,7 +2362,7 @@ PLATFORMS = {
     "maple_winter": ["pc"],
     "epic_free": ["pc"],
     "mh_outlanders_s1": ["mobile"],
-    "epic_sea_of_stars": ["pc"],
+    "epic_deathloop": ["pc"],
     "lostark_showcase": ["pc"],
     "wuwa_40": ["pc", "mobile"],
     "hsr_48": ["pc", "mobile"],
@@ -2431,7 +2438,7 @@ COMPANY = {
     "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
     "mh_outlanders_s1": ("개발·서비스", "티미 스튜디오 그룹(TiMi Studio Group) · 가레나(Garena) · CAPCOM 라이선스"),
-    "epic_sea_of_stars": ("개발·배급", "Sabotage Studio"),
+    "epic_deathloop": ("개발·배급", "아르케인 리옹(Arkane Lyon) · 베데스다 소프트웍스"),
     "pubg_christmas_dinner": ("개발·배급", "크래프톤(KRAFTON) · PUBG: 배틀그라운드"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
     "wuwa_40": ("개발·배급", "쿠로게임즈(Kuro Games)"),
@@ -2521,7 +2528,7 @@ BLOG_LINK = {
     "love_actually": (BLOG + "36", "러브 액츄얼리 재개봉 글 보기 →"),
     "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
     "mh_outlanders_s1": (BLOG + "60", "몬스터헌터 아웃랜더스 시즌 1 글 보기 →"),
-    "epic_sea_of_stars": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
+    "epic_deathloop": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "jump_festa": (BLOG + "44", "점프페스타 전체 시간표 보기 →"),
     # 게임 업데이트 소식 허브
     "lostark_showcase": (BLOG + "43", "로스트아크 쇼케이스 글 보기 →"),
@@ -2640,7 +2647,7 @@ TRAILERS = {
     "epic_free": "0VV4ioVUtcU",
     # v38 (2026-12-25): 공식 채널 '몬스터헌터 아웃랜더스'(@MHO_KR) 모험가 소개 | 유미아 (oEmbed·200 확인)
     "mh_outlanders_s1": "eKHz42rbJBg",
-    # epic_sea_of_stars(씨 오브 스타즈)는 공식 예고편 영상 미확인 — 12/25 8일차 교체 시점에도 trailerUrl 없음
+    # epic_deathloop(데스루프)는 공식 예고편 영상 미확인 — 12/26 9일차 교체 시점에도 trailerUrl 없음
     "sll_winter": "X7gW4FUWH0Y",
     "gta6_tga": "qiQQC3mxq_E",
     "goblin_drama": "QKo8j4QQFfc",
