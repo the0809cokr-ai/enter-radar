@@ -19,8 +19,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-25T10:45:00+09:00"
-VERSION = 39
+UPDATED_AT = "2026-12-25T17:40:00+09:00"
+VERSION = 40
+
+# v40 (2026-12-25 17:40): HBO 오리지널 '해리 포터와 마법사의 돌' 1·2화 쿠팡플레이 공개(/61, 12/25 17:00) 추가 — items[0](최신순).
+#   8부작 · 1화 The Boy Who Lived 62분 · 2화 The Sorting Hat 66분 · 한국어 자막 · 와우 회원 전용 안내 · 해외 3화 1/4 10:00 / 국내 3화 이후 미공지
+#   + 썸네일 docs/images/harry_potter_drama.jpg(글자 0, 800×450, 히어로 이미지에서 변환) + 오늘의 픽 12/25 저녁 기준(해리 포터 → 배그 핫타임 → 몬스터헌터 → 크로스 2 → 천천히 강렬하게 파트3 → 에픽 씨 오브 스타즈)
 
 # v39 (2026-12-25 10:45): 배그 20시 핫타임 유입 강조 — pubg_christmas_dinner tier `🔥 오늘 20시 핫타임 · 300 G코인` · badges `오늘 20시 핫타임`(hot)/`300 G코인 + 밀수품 쿠폰 100장`(free),
 #   제목·훅·핫타임 안내를 오늘(12/25) 저녁 8시 기준으로 갱신(PC 20:00~26일 02:00 · 로비 입장 + 누적 60분 생존 · 콘솔 26일 08:00~14:00)
@@ -330,6 +334,16 @@ def poster(key, bg1, bg2, accent, kind, label, sub):
 
 
 POSTERS = {
+    "harrypotter": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1B1436"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)">'
+        '<circle cx="-72" cy="6" r="58" fill="none" stroke="#A5B4FC" stroke-width="10"/><circle cx="72" cy="6" r="58" fill="none" stroke="#A5B4FC" stroke-width="10"/>'
+        '<path d="M-14 6 q14 -18 28 0" fill="none" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/>'
+        '<path d="M8 -150 L-30 -78 L6 -74 L-18 -12 L42 -96 L4 -92 L34 -150 Z" fill="#A5B4FC" opacity="0.9"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">해리 포터와 마법사의 돌</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/25 17:00 · 쿠팡플레이 1·2화</text></svg>'
+    ),
     "angrybirds": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#141138"/>'
         '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
@@ -773,6 +787,23 @@ def item(**kw):
 
 
 ITEMS = [
+    item(
+        id="harry_potter_drama", cat="drama", catLabel="📺 드라마", era="new",
+        svg="harrypotter", rating="4.8", tier="⚡ 오늘 17시 공개 · 쿠팡플레이",
+        badges=[{"text": "오늘 17시 1·2화", "cls": "hot"}, {"text": "8부작 · 와우 전용", "cls": "free"}],
+        title="해리 포터와 마법사의 돌 — 12월 25일 오후 5시, 쿠팡플레이 1·2화",
+        hook="HBO 오리지널 8부작 · 1화 62분·2화 66분 · 다음 화 해외 1월 4일 · 쿠팡플레이 국내 독점",
+        place="쿠팡플레이 (국내 독점 · HBO Max 한국 미서비스)",
+        scheduleTag="12/25(금) 17:00 1·2화 동시 공개 · 이후 매주 1편 (국내 요일 미공지)",
+        platform=["ott"],
+        meta1Label="공개", meta1Val="12/25(금) 17:00 · 1·2화 동시 · 국내 독점 (이후 매주 1편)",
+        meta2Label="출연", meta2Val="도미닉 맥러플린 · 아라벨라 스탠턴 · 알래스테어 스타우트 · 존 리스고",
+        meta3Label="제작", meta3Val="프란체스카 가디너 각본 · 마크 밀로드 연출 · 한스 짐머 음악",
+        story="2001년 영화 개봉 25주년에 맞춰 원작 1권 '해리 포터와 마법사의 돌'을 8부작으로 다시 옮긴 HBO 오리지널 시리즈예요. 1·2화가 12월 25일 오후 5시 쿠팡플레이에서 동시에 공개됐어요.",
+        desc="HBO 오리지널 '해리 포터와 마법사의 돌'이 2026년 12월 25일 오후 5시 쿠팡플레이에서 1·2화를 동시에 공개했어요. 시즌 1은 원작 1권을 다루는 8부작이고, 1화 'The Boy Who Lived'는 62분·2화 'The Sorting Hat'은 66분으로 두 편을 합치면 2시간 8분이에요. 해리는 도미닉 맥러플린, 헤르미온느는 아라벨라 스탠턴, 론은 알래스테어 스타우트가 맡았고 덤블도어 존 리스고·스네이프 파파 에시에두·해그리드 닉 프로스트가 합류했어요. 각본과 총괄 제작은 프란체스카 가디너, 연출은 마크 밀로드, 음악은 한스 짐머와 블리딩 핑거스 뮤직이에요. 국내에서는 쿠팡플레이 독점이고 HBO 오리지널은 와우 회원 전용으로 안내돼요. 한글 자막은 준비됐지만 국내 등급과 한국어 더빙은 아직 공식 안내가 없어요. 해외 후속 회차는 2027년 1월 3일부터 매주 일요일(한국 시간 1월 4일 오전 10시)이고, 쿠팡플레이는 매주 1편씩 순차 공개한다고만 알렸어요.",
+        keywords="해리포터 해리포터드라마 해리포터와마법사의돌 해리포터쿠팡플레이 쿠팡플레이 HBO해리포터 해리포터출연진 해리포터드라마공개일 도미닉맥러플린 해리포터자막 해리포터더빙",
+        blogUrl=BLOG + "61",
+    ),
     item(
         id="mh_outlanders_s1", cat="game", catLabel="🎮 게임", era="new",
         svg="outlanders", rating="4.7", tier="🌋 시즌 1 개막 · 12/25 05:00",
@@ -2120,12 +2151,12 @@ ITEMS = [
 ]
 
 PICKS = [
-    {"tag": "오늘 05시 개막", "tone": "hot", "title": "몬스터헌터 아웃랜더스 시즌 1", "line": "용암 호수·유미아 · 진오우거 사냥 오늘 12시 · 2/18까지", "url": BLOG + "60"},
+    {"tag": "오늘 17시 공개", "tone": "hot", "title": "해리 포터 드라마", "line": "쿠팡플레이 1·2화 독점 · 1화 62분·2화 66분 · 8부작", "url": BLOG + "61"},
     {"tag": "오늘 20시 핫타임", "tone": "hot", "title": "배그 크리스마스 디너", "line": "300 G코인 + 밀수품 쿠폰 100장 · 저녁 8시~새벽 2시 6시간", "url": BLOG + "58"},
+    {"tag": "오늘 05시 개막", "tone": "hot", "title": "몬스터헌터 아웃랜더스 시즌 1", "line": "용암 호수·유미아 · 진오우거 사냥 · 2/18까지", "url": BLOG + "60"},
     {"tag": "오늘 17시", "tone": "hot", "title": "크로스 2", "line": "넷플릭스 · 113분 · 전편 공개", "url": BLOG + "53"},
-    {"tag": "12/26 01시 마감", "tone": "gold", "title": "에픽 무료 씨 오브 스타즈", "line": "선셋 에디션 · 스팀 37,500원 · DLC 8시간+ · 한국어", "url": BLOG + "41"},
     {"tag": "오늘 17시", "tone": "hot", "title": "천천히 강렬하게 파트3", "line": "넷플릭스 16~22화 완결 · 전 회차 청불", "url": BLOG + "48"},
-    {"tag": "절찬 상영 중", "tone": "gold", "title": "앵그리버드 3", "line": "97분 전체관람가 · 4구 키캡 상영회 12/26~27 · 무대인사 12/26~1/3", "url": BLOG + "59"},
+    {"tag": "12/26 01시 마감", "tone": "gold", "title": "에픽 무료 씨 오브 스타즈", "line": "선셋 에디션 · 스팀 37,500원 · DLC 8시간+ · 한국어", "url": BLOG + "41"},
 ]
 
 
@@ -2135,6 +2166,7 @@ PICKS = [
 # eventLabel: 그 일정을 부르는 짧은 이름
 # eventOpen : 날짜가 지나도 계속되는 항목(상영 중·공개 중)은 True → '지난 일정'으로 밀지 않는다
 EVENTS = {
+    "harry_potter_drama": ("2026-12-25", "", "1·2화 공개", False),
     "kratea": ("2026-12-21", "", "크라테야 개방", True),
     "genshin_73": ("2026-12-16", "2027-01-05", "전반 기원", False),
     "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
@@ -2207,6 +2239,7 @@ EVENTS = {
 
 # 검색에 걸리게 할 별칭·배우·플랫폼 (제목·줄거리에 없는 말만 적는다)
 KEYWORDS = {
+    "harry_potter_drama": "해리포터 해리포터드라마 해리포터와마법사의돌 해리포터쿠팡플레이 쿠팡플레이 HBO해리포터 해리포터출연진 해리포터드라마공개일 도미닉맥러플린 해리포터자막 해리포터더빙",
     "kratea": "마비노기모바일 크라테야 적염의군주 적색아티팩트 룬다어비스 아에라칸 어스름불 전투력 마도저항",
     "genshin_73": "원신 겐신 아나스타샤 다니카 기원 가챠",
     "black_desert": "검은사막 각성 에이전트 쿠폰 사신",
@@ -2311,6 +2344,7 @@ for _it in ITEMS:
 # ott: 넷플릭스·티빙·쿠팡플레이 등 스트리밍 / pc: 스팀·PC
 # mobile: 모바일·콘솔 / theater: 극장·팝업·매장
 PLATFORMS = {
+    "harry_potter_drama": ["ott"],
     "kratea": ["pc", "mobile"],
     "genshin_73": ["pc", "mobile"],
     "black_desert": ["pc", "mobile"],
@@ -2386,6 +2420,7 @@ for _it in ITEMS:
 # 썸네일은 docs/images/<id>.jpg 로 전부 넣어 두었다(37편 전부).
 # company = 상세 창의 추가 정보 행 (라벨, 값).
 COMPANY = {
+    "harry_potter_drama": ("배급·플랫폼", "HBO 오리지널 · 쿠팡플레이 국내 독점 (와우 회원 전용 안내)"),
     "kratea": ("개발·배급", "넥슨 · 데브캣"),
     "genshin_73": ("개발·배급", "호요버스(HoYoverse)"),
     "black_desert": ("개발·배급", "펄어비스"),
@@ -2454,6 +2489,7 @@ COMPANY = {
 
 # 방영·공개 요일/편성 검색어 (카드 한 줄·메타·상세 표와 같은 값)
 SLOT_KW = {
+    "harry_potter_drama": "쿠팡플레이 금요일 금 17:00 공개 1·2화 8부작",
     "tantara": "넷플릭스 금요일 금 17:00 공개 파트 공개",
     "family_plan2": "쿠팡플레이 금요일 금 20:00 공개",
     "gift_drama": "tvN 토일 토요일 일요일 21:10 편성",
@@ -2475,6 +2511,7 @@ POPUP_CAL = BLOG + "pages/collab-popup-calendar"
 MUSIC_CAL = BLOG + "pages/music-calendar-2027"
 BLOG_LINK = {
     # 개별 글 (실제 발행됨)
+    "harry_potter_drama": (BLOG + "61", "해리 포터 드라마 1·2화 공개 글 보기 →"),
     "kratea": (BLOG + "47", "크라테야 공략 글 보기 →"),
     "maple_winter": (BLOG + "35", "메이플 점검 글 보기 →"),
     "love_actually": (BLOG + "36", "러브 액츄얼리 재개봉 글 보기 →"),
@@ -2568,6 +2605,7 @@ for _it in ITEMS:
 # 공식 채널(tvN DRAMA·쿠팡플레이·MBCdrama·Netflix Korea 등)에서 확인한 예고편만.
 # 유튜브 oEmbed로 채널명을 대조하고 watch?v= 주소가 200 OK인 영상만 적는다.
 TRAILERS = {
+    "harry_potter_drama": "9lu3luUnlIg",
     "kratea": "m7oR0tqm06k",
     "genshin_73": "QmlpZjYQAak",
     "black_desert": "FDFNOsLqVbI",

@@ -1165,6 +1165,7 @@
 
 <script>
 const POSTER_SVG = {
+  harrypotter: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1B1436"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><circle cx="-72" cy="6" r="58" fill="none" stroke="#A5B4FC" stroke-width="10"/><circle cx="72" cy="6" r="58" fill="none" stroke="#A5B4FC" stroke-width="10"/><path d="M-14 6 q14 -18 28 0" fill="none" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/><path d="M8 -150 L-30 -78 L6 -74 L-18 -12 L42 -96 L4 -92 L34 -150 Z" fill="#A5B4FC" opacity="0.9"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">해리 포터와 마법사의 돌</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/25 17:00 · 쿠팡플레이 1·2화</text></svg>`,
   angrybirds: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#141138"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><ellipse cx="0" cy="54" rx="112" ry="42" fill="none" stroke="#C7D2FE" stroke-width="10"/><ellipse cx="0" cy="34" rx="82" ry="32" fill="none" stroke="#C7D2FE" stroke-width="9"/><ellipse cx="-34" cy="18" rx="26" ry="32" fill="#C7D2FE" opacity="0.9"/><ellipse cx="16" cy="12" rx="26" ry="32" fill="#C7D2FE" opacity="0.75"/><path d="M-96 -88 q54 -34 106 -8 q-56 8 -106 8 z" fill="#A5B4FC" opacity="0.9"/><path d="M-96 -88 q52 10 106 -8" fill="none" stroke="#141138" stroke-width="5"/><path d="M86 -110 q30 -18 62 -8 q-30 16 -62 8 z" fill="#818CF8" opacity="0.85"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">앵그리버드 3</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/24 개봉 · 97분 전체관람가</text></svg>`,
   ott_hot: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1E1B4B"/><circle cx="620" cy="140" r="140" fill="#6366F1" opacity="0.25"/><circle cx="200" cy="340" r="110" fill="#38BDF8" opacity="0.2"/><rect x="80" y="150" width="260" height="170" rx="18" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="4"/><polygon points="195,205 195,265 245,235" fill="#fff" opacity="0.9"/><text x="380" y="232" fill="#fff" font-size="52" font-weight="900" font-family="sans-serif">TOP 10</text><text x="382" y="272" fill="#FBCFE8" font-size="22" font-weight="600" font-family="sans-serif">WEEKLY OTT CHART</text></svg>`,
   goblin: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B132B"/><circle cx="600" cy="120" r="65" fill="#C7D2FE" opacity="0.85"/><circle cx="140" cy="90" r="3" fill="#fff" opacity="0.8"/><circle cx="260" cy="150" r="2.5" fill="#fff" opacity="0.7"/><circle cx="420" cy="80" r="3.5" fill="#fff" opacity="0.9"/><circle cx="710" cy="210" r="2.5" fill="#fff" opacity="0.7"/><circle cx="330" cy="250" r="2" fill="#fff" opacity="0.6"/><path d="M0 390 Q250 350 500 385 T800 375 L800 450 L0 450 Z" fill="#0F172A"/><path d="M370 175 L430 175 L410 385 L390 385 Z" fill="#6366F1" opacity="0.75"/><text x="64" y="336" fill="#F8FAFC" font-size="40" font-weight="800" font-family="sans-serif">찬란한 겨울 명작</text></svg>`,
@@ -1215,6 +1216,39 @@ const POSTER_SVG = {
 const DEFAULT_COVER = `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#4F46E5"/><circle cx="650" cy="110" r="150" fill="#6366F1"/><circle cx="170" cy="360" r="120" fill="#4338CA"/><rect x="70" y="120" width="250" height="165" rx="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="4"/><polygon points="180,175 180,235 230,205" fill="#FFFFFF"/><text x="360" y="205" fill="#FFFFFF" font-size="42" font-weight="900" font-family="sans-serif">핫작</text><text x="330" y="245" fill="#C7D2FE" font-size="18" font-weight="600" font-family="sans-serif">GAME · DRAMA · ANIME · MOVIE · MUSIC</text></svg>`;
 
 let ITEMS = [
+  {
+    id: "harry_potter_drama",
+    cat: "drama",
+    catLabel: "📺 드라마",
+    era: "new",
+    imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/harry_potter_drama.jpg",
+    svg: "harrypotter",
+    rating: "4.8",
+    tier: "⚡ 오늘 17시 공개 · 쿠팡플레이",
+    badges: [{ text: "오늘 17시 1·2화", cls: "badge-hot" }, { text: "8부작 · 와우 전용", cls: "badge-free" }],
+    title: "해리 포터와 마법사의 돌 — 12월 25일 오후 5시, 쿠팡플레이 1·2화",
+    hook: "HBO 오리지널 8부작 · 1화 62분·2화 66분 · 다음 화 해외 1월 4일 · 쿠팡플레이 국내 독점",
+    place: "쿠팡플레이 (국내 독점 · HBO Max 한국 미서비스)",
+    scheduleTag: "12/25(금) 17:00 1·2화 동시 공개 · 이후 매주 1편 (국내 요일 미공지)",
+    meta1Label: "공개",
+    meta1Val: "12/25(금) 17:00 · 1·2화 동시 · 국내 독점 (이후 매주 1편)",
+    meta2Label: "출연",
+    meta2Val: "도미닉 맥러플린 · 아라벨라 스탠턴 · 알래스테어 스타우트 · 존 리스고",
+    meta3Label: "제작",
+    meta3Val: "프란체스카 가디너 각본 · 마크 밀로드 연출 · 한스 짐머 음악",
+    meta4Label: "배급·플랫폼",
+    meta4Val: "HBO 오리지널 · 쿠팡플레이 국내 독점 (와우 회원 전용 안내)",
+    story: "2001년 영화 개봉 25주년에 맞춰 원작 1권 '해리 포터와 마법사의 돌'을 8부작으로 다시 옮긴 HBO 오리지널 시리즈예요. 1·2화가 12월 25일 오후 5시 쿠팡플레이에서 동시에 공개됐어요.",
+    desc: "HBO 오리지널 '해리 포터와 마법사의 돌'이 2026년 12월 25일 오후 5시 쿠팡플레이에서 1·2화를 동시에 공개했어요. 시즌 1은 원작 1권을 다루는 8부작이고, 1화 'The Boy Who Lived'는 62분·2화 'The Sorting Hat'은 66분으로 두 편을 합치면 2시간 8분이에요. 해리는 도미닉 맥러플린, 헤르미온느는 아라벨라 스탠턴, 론은 알래스테어 스타우트가 맡았고 덤블도어 존 리스고·스네이프 파파 에시에두·해그리드 닉 프로스트가 합류했어요. 각본과 총괄 제작은 프란체스카 가디너, 연출은 마크 밀로드, 음악은 한스 짐머와 블리딩 핑거스 뮤직이에요. 국내에서는 쿠팡플레이 독점이고 HBO 오리지널은 와우 회원 전용으로 안내돼요. 한글 자막은 준비됐지만 국내 등급과 한국어 더빙은 아직 공식 안내가 없어요. 해외 후속 회차는 2027년 1월 3일부터 매주 일요일(한국 시간 1월 4일 오전 10시)이고, 쿠팡플레이는 매주 1편씩 순차 공개한다고만 알렸어요.",
+    keywords: "해리포터 해리포터드라마 해리포터와마법사의돌 해리포터쿠팡플레이 쿠팡플레이 HBO해리포터 해리포터출연진 해리포터드라마공개일 도미닉맥러플린 해리포터자막 해리포터더빙 쿠팡플레이 금요일 금 17:00 공개 1·2화 8부작",
+    platform: ["ott"],
+    eventDate: "2026-12-25",
+    eventLabel: "1·2화 공개",
+    eventOpen: false,
+    blogUrl: "https://gamebebe.tistory.com/61",
+    trailerUrl: "https://www.youtube.com/watch?v=9lu3luUnlIg",
+    blogCta: "해리 포터 드라마 1·2화 공개 글 보기 →",
+  },
   {
     id: "mh_outlanders_s1",
     cat: "game",
@@ -4943,12 +4977,12 @@ const BADGE_CLASS = { hot: "badge-hot", classic: "badge-classic", free: "badge-f
    - 원격 data.picks 가 내려오면 같은 작품의 큐레이션 문구만 다듬어 쓰고, 지난 날짜 픽은 버린다.
    - 아래 PICKS 는 날짜가 있는 항목이 하나도 없을 때를 위한 예전 수동 픽 폴백. */
 const PICKS = [
-  { tag: "오늘 05시 개막", tone: "hot", title: "몬스터헌터 아웃랜더스 시즌 1", line: "용암 호수·유미아 · 진오우거 사냥 오늘 12시 · 2/18까지", url: "https://gamebebe.tistory.com/60" },
+  { tag: "오늘 17시 공개", tone: "hot", title: "해리 포터 드라마", line: "쿠팡플레이 1·2화 독점 · 1화 62분·2화 66분 · 8부작", url: "https://gamebebe.tistory.com/61" },
   { tag: "오늘 20시 핫타임", tone: "hot", title: "배그 크리스마스 디너", line: "300 G코인 + 밀수품 쿠폰 100장 · 저녁 8시~새벽 2시 6시간", url: "https://gamebebe.tistory.com/58" },
+  { tag: "오늘 05시 개막", tone: "hot", title: "몬스터헌터 아웃랜더스 시즌 1", line: "용암 호수·유미아 · 진오우거 사냥 · 2/18까지", url: "https://gamebebe.tistory.com/60" },
   { tag: "오늘 17시", tone: "hot", title: "크로스 2", line: "넷플릭스 · 113분 · 전편 공개", url: "https://gamebebe.tistory.com/53" },
-  { tag: "12/26 01시 마감", tone: "gold", title: "에픽 무료 씨 오브 스타즈", line: "선셋 에디션 · 스팀 37,500원 · DLC 8시간+ · 한국어", url: "https://gamebebe.tistory.com/41" },
   { tag: "오늘 17시", tone: "hot", title: "천천히 강렬하게 파트3", line: "넷플릭스 16~22화 완결 · 전 회차 청불", url: "https://gamebebe.tistory.com/48" },
-  { tag: "절찬 상영 중", tone: "gold", title: "앵그리버드 3", line: "97분 전체관람가 · 4구 키캡 상영회 12/26~27 · 무대인사 12/26~1/3", url: "https://gamebebe.tistory.com/59" }
+  { tag: "12/26 01시 마감", tone: "gold", title: "에픽 무료 씨 오브 스타즈", line: "선셋 에디션 · 스팀 37,500원 · DLC 8시간+ · 한국어", url: "https://gamebebe.tistory.com/41" }
 ];
 const PICK_LIMIT = 6;
 const PICK_PER_GROUP = 2;
