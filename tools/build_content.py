@@ -19,9 +19,13 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-25T01:20:00+09:00"
-VERSION = 37
+UPDATED_AT = "2026-12-25T10:45:00+09:00"
+VERSION = 38
 
+# v38 (2026-12-25 10:45): 몬스터헌터 아웃랜더스 시즌 1 '작일의 하늘, 창광의 밤'(/60, 12/25 05:00 개막~2/18) 추가 — items[0](최신순).
+#   용암 호수(다섯 번째 지역)·메인 스토리 7·8장·융정화 · 유미아(차지액스·용, 12/25~1/22)·비트라나(랜스·얼음, 1/22~2/18)
+#   · 진오우거 특별 사냥 12/25 12:00~1/7 · 빛을 굴복시킨 루가 에알다 1/1~2/18 · 테오 테스카토르 1/29~2/14 · 베로다 무료 영입 12/25~1/22
+#   + 썸네일 docs/images/mh_outlanders_s1.jpg(글자 0, 800×450, 히어로 이미지에서 변환) + 오늘의 픽 12/25 오전 기준 갱신(시즌 1 개막 추가)
 # v37 (2026-12-25 01:20): 에픽 8일차 무료 게임 씨 오브 스타즈: 선셋 에디션(Sea of Stars: Sunset Edition, 12/25 01:00~12/26 01:00 KST) — 항목 id epic_fortune_seller→epic_sea_of_stars(새 썸네일 docs/images/epic_sea_of_stars.jpg),
 #   한국 스토어 정상 무료·한국어 지원(음성 없음)·12세이용가, 메타크리틱 87·스팀 12,400여 개 80%대 후반 매우 긍정적(한국어 232개 67% 복합적), 스팀 정가 37,500원 → 겨울세일 50% 18,750원, DLC 8시간+ 포함. 오늘의 픽 12/25 기준, 에픽 항목을 items[0]으로 배치
 # v36 (2026-12-24 17:25): 애니메이션 영화 '앵그리버드 3: 버드 아일랜드를 지켜라!'(/59, 12/24 개봉) 추가 — items[0](최신순).
@@ -268,6 +272,14 @@ def art(kind, a):
             f'<path d="M0 -46 L13 -13 L46 0 L13 13 L0 46 L-13 13 L-46 0 L-13 -13 Z" fill="{a}" opacity="0.95"/>'
             f'<path d="M-154 -92 v40 M-174 -72 h40 M134 96 v36 M116 114 h36" stroke="{a}" stroke-width="6" stroke-linecap="round" opacity="0.6"/></g>'
         ),
+        "outlanders": (
+            f'<g transform="translate(612,206)">'
+            f'<circle r="132" fill="{a}" opacity="0.10"/>'
+            f'<path d="M-130 92 L-40 -22 L-4 30 L40 -52 L132 92 Z" fill="none" stroke="{a}" stroke-width="11" stroke-linejoin="round"/>'
+            f'<path d="M-40 -22 L-26 4 L-14 -10 L-2 18 L9 -2 L20 24" fill="none" stroke="{a}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<ellipse cx="0" cy="104" rx="112" ry="14" fill="{a}" opacity="0.35"/>'
+            f'<circle cx="80" cy="-86" r="17" fill="{a}" opacity="0.9"/></g>'
+        ),
         "giftdrop": (
             f'<g transform="translate(612,206)">'
             f'<path d="M-110 -58 A110 110 0 0 1 110 -58 Z" fill="none" stroke="{a}" stroke-width="12"/>'
@@ -496,6 +508,18 @@ POSTERS = {
         '<path d="M-154 -92 v40 M-174 -72 h40 M134 96 v36 M116 114 h36" stroke="#A5B4FC" stroke-width="6" stroke-linecap="round" opacity="0.6"/></g>'
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">씨 오브 스타즈</text>'
         '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
+    ),
+    "mhoutlanders": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1B1436"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)">'
+        '<circle r="132" fill="#A5B4FC" opacity="0.10"/>'
+        '<path d="M-130 92 L-40 -22 L-4 30 L40 -52 L132 92 Z" fill="none" stroke="#A5B4FC" stroke-width="11" stroke-linejoin="round"/>'
+        '<path d="M-40 -22 L-26 4 L-14 -10 L-2 18 L9 -2 L20 24" fill="none" stroke="#A5B4FC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<ellipse cx="0" cy="104" rx="112" ry="14" fill="#A5B4FC" opacity="0.35"/>'
+        '<circle cx="80" cy="-86" r="17" fill="#A5B4FC" opacity="0.9"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">몬스터헌터 아웃랜더스</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">시즌 1 개막 · 12/25 05:00</text></svg>'
     ),
     "pubgxmas": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#161236"/>'
@@ -745,6 +769,23 @@ def item(**kw):
 
 
 ITEMS = [
+    item(
+        id="mh_outlanders_s1", cat="game", catLabel="🎮 게임", era="new",
+        svg="outlanders", rating="4.7", tier="🌋 시즌 1 개막 · 12/25 05:00",
+        badges=[{"text": "12/25 05:00 개막", "cls": "hot"}, {"text": "유미아 1/22까지", "cls": "free"}],
+        title="몬스터헌터 아웃랜더스 시즌 1 — 12/25 오전 5시 개막, 유미아·용암 호수",
+        hook="다섯 번째 지역 용암 호수 · 메인 스토리 7·8장 · 유미아(차지액스·용)·비트라나(랜스·얼음) · 진오우거 특별 사냥 12/25 12시~1/7",
+        place="iOS · Android (몬스터헌터 아웃랜더스)",
+        scheduleTag="12/25 05:00 개막 ~ 2027-02-18 · 진오우거 12/25 12:00 ~ 1/7",
+        platform=["mobile"],
+        meta1Label="시즌 1 기간", meta1Val="2026-12-25 05:00 ~ 2027-02-18 (전반 ~1/22 · 후반 ~2/18)",
+        meta2Label="신규 지역", meta2Val="용암 호수 (다섯 번째 지역) · 메인 스토리 7·8장 · 융정화",
+        meta3Label="신규 모험가", meta3Val="유미아 12/25~1/22 (차지액스·용) · 비트라나 1/22~2/18 (랜스·얼음)",
+        story="아이솔레시아 섬의 다섯 번째 지역 '용암 호수'와 메인 스토리 7·8장이 열린 시즌 1. 융정화 기믹, 신규 모험가 유미아(차지액스·용)·비트라나(랜스·얼음), 진오우거·루가 에알다·테오 테스카토르 사냥이 이어져요.",
+        desc="몬스터헌터 아웃랜더스 시즌 1 '작일의 하늘, 창광의 밤'이 2026년 12월 25일 오전 5시에 개막했어요. 다섯 번째 지역 '용암 호수'와 메인 스토리 7장·8장이 열리고, 융광종을 포함해 몬스터 10종 이상이 새로 들어와요. 시즌 한정 기믹 '융정화'는 부위를 파괴하면 그 부위가 결정으로 덮여 들어가는 피해가 줄어드는 현상이고, 유효한 공격을 맞히면 잠시 육질이 연해지는 '융정 억제'가 걸려요. 신규 모험가 유미아는 용속성 돌격형 차지액스(네르기간테 모티브)로 12월 25일 오전 5시부터 2027년 1월 22일 오전 11시 59분까지 특별 모집 '무언의 문'에 나와요. 비트라나는 설산 출신 얼음속성 돌격형 랜스(크샬다오라 모티브)로 1월 22일부터 2월 18일까지 모집해요. 연말연시 특별 사냥 '뇌광이 솟구치는 순간'(진오우거)은 12월 25일 낮 12시부터 2027년 1월 7일 23시 59분까지, '빛을 굴복시킨 루가 에알다' 토벌은 1월 1일부터 2월 18일까지, 테오 테스카토르 사냥은 1월 29일부터 2월 14일까지 열려요. 12월 25일부터 1월 22일까지는 활활 화로 레벨업으로 신규 동반자 베로다를 무료로 영입할 수 있어요.",
+        keywords="몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
+        blogUrl=BLOG + "60",
+    ),
     item(
         id="epic_sea_of_stars", cat="game", catLabel="🎮 게임", era="new",
         svg="seastars", rating="4.8", tier="🎁 24시간만 무료 · 한국어",
@@ -2075,12 +2116,12 @@ ITEMS = [
 ]
 
 PICKS = [
+    {"tag": "오늘 05시 개막", "tone": "hot", "title": "몬스터헌터 아웃랜더스 시즌 1", "line": "용암 호수·유미아 · 진오우거 사냥 오늘 12시 · 2/18까지", "url": BLOG + "60"},
     {"tag": "12/26 01시 마감", "tone": "gold", "title": "에픽 무료 씨 오브 스타즈", "line": "선셋 에디션 · 스팀 37,500원 · DLC 8시간+ · 한국어", "url": BLOG + "41"},
-    {"tag": "오늘 공개", "tone": "hot", "title": "크로스 2", "line": "넷플릭스 · 113분 · 전편 공개", "url": BLOG + "53"},
+    {"tag": "오늘 17시", "tone": "hot", "title": "크로스 2", "line": "넷플릭스 · 113분 · 전편 공개", "url": BLOG + "53"},
     {"tag": "12/27 18시 결승", "tone": "gold", "title": "SOOP SLL 윈터 결승", "line": "교톰사고 vs 낙구리방범대 · 낙구리 3:1 결승행", "url": BLOG + "23"},
     {"tag": "오늘 17시", "tone": "hot", "title": "천천히 강렬하게 파트3", "line": "넷플릭스 16~22화 완결 · 전 회차 청불", "url": BLOG + "48"},
     {"tag": "진행 중", "tone": "gold", "title": "배그 크리스마스 디너", "line": "룰렛 최대 5,000 G코인 · 오늘 20시 핫타임", "url": BLOG + "58"},
-    {"tag": "1/5까지", "tone": "hot", "title": "스팀 겨울세일", "line": "18일간 · 어워드 투표 ~1/3", "url": BLOG + "41"},
 ]
 
 
@@ -2095,6 +2136,7 @@ EVENTS = {
     "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
+    "mh_outlanders_s1": ("2026-12-25", "2027-02-18", "시즌 1 개막", False),
     "epic_sea_of_stars": ("2026-12-25", "2026-12-26", "에픽 무료", False),
     "pubg_christmas_dinner": ("2026-12-24", "2026-12-31", "배그 크리스마스 디너", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
@@ -2166,6 +2208,7 @@ KEYWORDS = {
     "black_desert": "검은사막 각성 에이전트 쿠폰 사신",
     "maple_winter": "메이플 메이플스토리 350 울티마 챌린저스",
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
+    "mh_outlanders_s1": "몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
     "epic_sea_of_stars": "에픽 무료게임 씨 오브 스타즈 Sea of Stars Sunset Edition 선셋 에디션 턴제 RPG 픽셀 도트 Sabotage Studio 미스터리게임 에픽게임즈 스팀 겨울세일",
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
@@ -2269,6 +2312,7 @@ PLATFORMS = {
     "black_desert": ["pc", "mobile"],
     "maple_winter": ["pc"],
     "epic_free": ["pc"],
+    "mh_outlanders_s1": ["mobile"],
     "epic_sea_of_stars": ["pc"],
     "lostark_showcase": ["pc"],
     "wuwa_40": ["pc", "mobile"],
@@ -2343,6 +2387,7 @@ COMPANY = {
     "black_desert": ("개발·배급", "펄어비스"),
     "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
+    "mh_outlanders_s1": ("개발·서비스", "티미 스튜디오 그룹(TiMi Studio Group) · 가레나(Garena) · CAPCOM 라이선스"),
     "epic_sea_of_stars": ("개발·배급", "Sabotage Studio"),
     "pubg_christmas_dinner": ("개발·배급", "크래프톤(KRAFTON) · PUBG: 배틀그라운드"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
@@ -2430,6 +2475,7 @@ BLOG_LINK = {
     "maple_winter": (BLOG + "35", "메이플 점검 글 보기 →"),
     "love_actually": (BLOG + "36", "러브 액츄얼리 재개봉 글 보기 →"),
     "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
+    "mh_outlanders_s1": (BLOG + "60", "몬스터헌터 아웃랜더스 시즌 1 글 보기 →"),
     "epic_sea_of_stars": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "jump_festa": (BLOG + "44", "점프페스타 전체 시간표 보기 →"),
     # 게임 업데이트 소식 허브
@@ -2546,6 +2592,8 @@ TRAILERS = {
     # jump_festa(w2Wx4K0_vmM)는 12/20 생중계 종료 뒤 비공개로 바뀌어 12/21 제거 — 전체 다시보기는 12/26 10:00 공개 예정
     # v10: 공식 예고편 9편 추가 (docs/data.json 221673d)
     "epic_free": "0VV4ioVUtcU",
+    # v38 (2026-12-25): 공식 채널 '몬스터헌터 아웃랜더스'(@MHO_KR) 모험가 소개 | 유미아 (oEmbed·200 확인)
+    "mh_outlanders_s1": "eKHz42rbJBg",
     # epic_sea_of_stars(씨 오브 스타즈)는 공식 예고편 영상 미확인 — 12/25 8일차 교체 시점에도 trailerUrl 없음
     "sll_winter": "X7gW4FUWH0Y",
     "gta6_tga": "qiQQC3mxq_E",
