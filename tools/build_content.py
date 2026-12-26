@@ -19,9 +19,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-26T01:20:00+09:00"
-VERSION = 42
+UPDATED_AT = "2026-12-26T10:52:00+09:00"
+VERSION = 43
 
+# v43 (2026-12-26 10:52): 승리의 여신: 니케 새해 특별 방송 「방주에서 전하는 새해 소식」(12/27 18:30 카운트다운 · 19:00 본방송, 공식 유튜브) — 항목 id nikke_new_year items[0] 추가(새 썸네일 docs/images/nikke_new_year.jpg, /62 글), FULL BURST 3차 12/26 05:00~28일 04:59·겨울 이벤트 12/31 04:59 마감·레이드 러시 12/31~1/27, 오늘의 픽 점프페스타(오늘 10시 다시보기) → 니케 새해 특별 방송 교체
 # v42 (2026-12-26 01:20): 에픽 홀리데이 세일 9일차 무료 게임 데스루프(DEATHLOOP, 12/26 01:00~12/27 01:00 KST) — 항목 id epic_sea_of_stars→epic_deathloop(새 썸네일 docs/images/epic_deathloop.jpg), ITEMS[0] 최상단,
 #   한국 스토어 정상 무료·한국어 자막(텍스트) 지원, 메타크리틱 88·오픈크리틱 88(91% 추천), 스팀 정가 67,000원·에픽 $59.99, 아르케인 리옹 개발·베데스다 유통,
 #   오늘의 픽 12/26 SAT 기준 6개(앵그리버드 3 키캡 상영회·무대인사 1번 → 에픽 데스루프 → 해리 포터 드라마 → SOOP SLL 윈터 결승 → 배그 크리스마스 디너 → 점프페스타 2027),
@@ -281,6 +282,13 @@ def art(kind, a):
             f'<path d="M0 -62 Q46 -50 40 -6 Q36 14 16 10" fill="none" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
             f'<path d="M0 8 L22 38 L0 66 L-22 38 Z" fill="{a}" opacity="0.85"/></g>'
         ),
+        "nikke2027": (
+            f'<g transform="translate(612,206)">'
+            f'<circle r="124" fill="none" stroke="{a}" stroke-width="10" opacity="0.35"/>'
+            f'<path d="M0 -116 L24 -24 L116 0 L24 24 L0 116 L-24 24 L-116 0 L-24 -24 Z" fill="{a}" opacity="0.9"/>'
+            f'<circle r="26" fill="#0F172A" opacity="0.55"/>'
+            f'<path d="M-150 -70 v36 M-168 -52 h36 M132 78 v30 M117 93 h30" stroke="{a}" stroke-width="6" stroke-linecap="round" opacity="0.6"/></g>'
+        ),
         "deathloop": (
             f'<g transform="translate(612,206)">'
             f'<circle r="124" fill="none" stroke="{a}" stroke-width="10" opacity="0.35"/>'
@@ -524,6 +532,17 @@ POSTERS = {
         '<path d="M0 8 L22 38 L0 66 L-22 38 Z" fill="#A5B4FC" opacity="0.85"/></g>'
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">던전 크롤러</text>'
         '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어</text></svg>'
+    ),
+    "nikke2027": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#171338"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)">'
+        '<circle r="124" fill="none" stroke="#A5B4FC" stroke-width="10" opacity="0.35"/>'
+        '<path d="M0 -116 L24 -24 L116 0 L24 24 L0 116 L-24 24 L-116 0 L-24 -24 Z" fill="#A5B4FC" opacity="0.9"/>'
+        '<circle r="26" fill="#0F172A" opacity="0.55"/>'
+        '<path d="M-150 -70 v36 M-168 -52 h36 M132 78 v30 M117 93 h30" stroke="#A5B4FC" stroke-width="6" stroke-linecap="round" opacity="0.6"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">니케 새해 특별 방송</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/27 18:30 카운트다운 · 19:00 본방송</text></svg>'
     ),
     "deathloop": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1A1026"/>'
@@ -797,6 +816,24 @@ def item(**kw):
 
 
 ITEMS = [
+    item(
+        id="nikke_new_year", cat="game", catLabel="🎮 게임", era="new",
+        svg="nikke2027", rating="4.7", tier="📺 12/27 19시 새해 특별 방송 · 공식 유튜브",
+        badges=[{"text": "12/27 18:30 카운트다운", "cls": "hot"}, {"text": "19:00 본방송 · 공식 유튜브", "cls": "free"}],
+        title="승리의 여신: 니케 새해 특별 방송 — 12월 27일 18:30 카운트다운, 19시 본방송",
+        hook="「방주에서 전하는 새해 소식」 공식 유튜브 생방송 · FULL BURST 3차 12/26 05시~28일 04:59 · 겨울 이벤트 12/31 04:59 마감",
+        place="승리의 여신: 니케 공식 유튜브 (지금 방송 예약 가능)",
+        scheduleTag="12/27 18:30 카운트다운 · 19:00 본방송 · 12/31 04:59 겨울 이벤트 마감 · 레이드 러시 12/31~1/27",
+        platform=["pc", "mobile"],
+        meta1Label="방송", meta1Val="2026-12-27(일) 18:30~19:00 카운트다운 · 19:00 본방송 (공식 유튜브)",
+        meta2Label="풀버스트 3차", meta2Val="12/26 05:00 ~ 12/28 04:59 · 요격전·시뮬레이션 룸 보상 한 번 더",
+        meta3Label="겨울 이벤트 마감", meta3Val="12/31 04:59 · 이벤트 상점 SR 네베·로산나 코스튬 · 키리 모집 12/31 23:59",
+        meta4Label="개발·서비스", meta4Val="시프트업(SHIFT UP) · 레벨인피니트",
+        story="12월 27일(일) 오후 6시 30분 카운트다운, 오후 7시 본방송 「방주에서 전하는 새해 소식」. 신년 픽업과 신년 스토리 소식이 여기서 풀리고, 12월 31일부터는 보스 레이드 '레이드 러시'가 한 달간 열려요.",
+        desc="승리의 여신: 니케 새해 기념 특별 방송 「방주에서 전하는 새해 소식」이 2026년 12월 27일(일) 공식 유튜브에서 열려요. 오후 6시 30분부터 30분간 카운트다운을 하고 오후 7시에 본방송이 시작돼요. 신년 이벤트와 신년 픽업, 신년 스토리 소식이 이 방송에서 소개돼요. 주말 FULL BURST DAY 3차는 12월 26일 오전 5시부터 28일 오전 4시 59분까지 요격전과 시뮬레이션 룸 보상을 한 번 더 받아요. 겨울 이벤트 'A.C.P.U.! HO HO HOLD IT!'와 이벤트 상점(SR 니케 네베 교환), 로산나 코스튬 판매는 12월 31일 오전 4시 59분에 닫혀요. 21일 출석 이벤트는 2027년 1월 5일 04:59까지, 키리 모집은 12월 31일 23:59까지예요. 같은 날부터 2027년 1월 27일까지 레이드 러시가 열리고, 기간 중 솔로·유니온 레이드는 운영되지 않아요.",
+        keywords="승리의여신 니케 신년방송 새해특별방송 방주에서전하는새해소식 풀버스트데이 풀버스트 레이드러시 니케겨울이벤트 네베 로산나 코스튬 시프트업 레벨인피니트",
+        blogUrl=BLOG + "62",
+    ),
     item(
         id="epic_deathloop", cat="game", catLabel="🎮 게임", era="new",
         svg="deathloop", rating="4.8", tier="🎁 24시간만 무료 · 한국어 자막",
@@ -2167,7 +2204,7 @@ PICKS = [
     {"tag": "매주 월 10시 공개", "tone": "gold", "title": "해리 포터 드라마", "line": "1·2화 공개 중 · 3화 1/4(월) 10시 · 한국어 더빙 · 12세", "url": BLOG + "61"},
     {"tag": "12/27 18시 결승", "tone": "hot", "title": "SOOP SLL 윈터 결승", "line": "교톰사고 vs 낙구리방범대 · 5판 3선승 · 잠실 DN 콜로세움", "url": BLOG + "23"},
     {"tag": "오늘 08시 콘솔 핫타임", "tone": "gold", "title": "배그 크리스마스 디너", "line": "콘솔 08~14시 300 G코인 + 밀수품 쿠폰 100장 · PC는 새벽 2시까지", "url": BLOG + "58"},
-    {"tag": "오늘 10시 다시보기", "tone": "gold", "title": "점프페스타 2027", "line": "원피스·귀멸·하이큐 슈퍼스테이지 전체 · 점프 공식 유튜브", "url": BLOG + "44"},
+    {"tag": "12/27 19시 새해 특별 방송", "tone": "hot", "title": "승리의 여신: 니케", "line": "18:30 카운트다운 · 풀버스트 3차 12/26 05시 · 겨울 이벤트 12/31 04:59 마감", "url": BLOG + "62"},
 ]
 
 
@@ -2177,6 +2214,7 @@ PICKS = [
 # eventLabel: 그 일정을 부르는 짧은 이름
 # eventOpen : 날짜가 지나도 계속되는 항목(상영 중·공개 중)은 True → '지난 일정'으로 밀지 않는다
 EVENTS = {
+    "nikke_new_year": ("2026-12-27", "", "새해 특별 방송", False),
     "harry_potter_drama": ("2026-12-25", "", "1·2화 공개 · 매주 월 10시", True),
     "kratea": ("2026-12-21", "", "크라테야 개방", True),
     "genshin_73": ("2026-12-16", "2027-01-05", "전반 기원", False),
@@ -2257,6 +2295,7 @@ KEYWORDS = {
     "maple_winter": "메이플 메이플스토리 350 울티마 챌린저스",
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
     "mh_outlanders_s1": "몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
+    "nikke_new_year": "승리의여신 니케 신년방송 새해특별방송 방주에서전하는새해소식 풀버스트데이 레이드러시 니케겨울이벤트 시프트업 레벨인피니트",
     "epic_deathloop": "에픽 무료게임 데스루프 DEATHLOOP 아르케인 리옹 베데스다 타임루프 FPS 블랙리프 비저너리 줄리애나 미스터리게임 에픽게임즈", 
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
@@ -2362,6 +2401,7 @@ PLATFORMS = {
     "maple_winter": ["pc"],
     "epic_free": ["pc"],
     "mh_outlanders_s1": ["mobile"],
+    "nikke_new_year": ["pc", "mobile"],
     "epic_deathloop": ["pc"],
     "lostark_showcase": ["pc"],
     "wuwa_40": ["pc", "mobile"],
@@ -2438,6 +2478,7 @@ COMPANY = {
     "maple_winter": ("개발·배급", "넥슨(넥슨코리아)"),
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
     "mh_outlanders_s1": ("개발·서비스", "티미 스튜디오 그룹(TiMi Studio Group) · 가레나(Garena) · CAPCOM 라이선스"),
+    "nikke_new_year": ("개발·서비스", "시프트업(SHIFT UP) · 레벨인피니트"),
     "epic_deathloop": ("개발·배급", "아르케인 리옹(Arkane Lyon) · 베데스다 소프트웍스"),
     "pubg_christmas_dinner": ("개발·배급", "크래프톤(KRAFTON) · PUBG: 배틀그라운드"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
@@ -2528,6 +2569,7 @@ BLOG_LINK = {
     "love_actually": (BLOG + "36", "러브 액츄얼리 재개봉 글 보기 →"),
     "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
     "mh_outlanders_s1": (BLOG + "60", "몬스터헌터 아웃랜더스 시즌 1 글 보기 →"),
+    "nikke_new_year": (BLOG + "62", "니케 새해 특별 방송 글 보기 →"),
     "epic_deathloop": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "jump_festa": (BLOG + "44", "점프페스타 전체 시간표 보기 →"),
     # 게임 업데이트 소식 허브
