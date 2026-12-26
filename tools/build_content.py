@@ -19,9 +19,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-26T17:36:00+09:00"
-VERSION = 45
+UPDATED_AT = "2026-12-27T01:20:00+09:00"
+VERSION = 46
 
+# v46 (2026-12-27 01:20): 에픽 홀리데이 세일 10일차 무료 게임 UNBEATABLE(12/27 01:00~12/28 01:00 KST) — 항목 id epic_deathloop→epic_unbeatable(새 썸네일 docs/images/epic_unbeatable.jpg), ITEMS[0] 최상단,
+#   한국 스토어 정상 무료·한국어 미지원(영어·일본어·중국어 간체), 스팀 정가 29,800원(겨울세일 40% 17,880원)·에픽 100% 0원, 스팀 전체 93% 매우 긍정적(8,070개)·최근 30일 98%(624개), D-CELL GAMES 개발·Playstack 배급, 2025-12-09 출시,
+#   음악이 불법인 세상의 2버튼(위·아래) 리듬 어드벤처(스토리 6~8시간 + 아케이드 무제한), 오늘의 픽 12.27 SUN 기준 6개(산리오 물음표 상점 → 에픽 무료 UNBEATABLE → SOOP SLL 윈터 결승 → 승리의 여신: 니케 → 앵그리버드 3 → 해리 포터 드라마)
 # v45 (2026-12-26 17:36): 주말 나들이·마감 유입용 오늘의 픽 순서 조정 — 산리오 물음표 상점(/63)을 2번 자리(앵그리버드 3 /59 바로 옆)로 이동, 배지 `🎀 내일 12/27 20:30 마감`으로 마감 임박 강조. 1 앵그리버드 3 → 2 산리오 물음표 상점 → 3 에픽 무료 데스루프 → 4 해리 포터 드라마 → 5 SOOP SLL 윈터 결승 → 6 승리의 여신: 니케. (항목·이미지 변경 없음)
 # v44 (2026-12-26 17:35): 용산 산리오 물음표 상점 팝업(/63 공개 발행 17:19) 추가 — 항목 id sanrio_question_shop items[0](새 썸네일 docs/images/sanrio_question_shop.jpg, popup=True), 12/27 20:30 마감·머리띠 선착순 1,000명·금·토·일 사전예약+현장 대기·3만 원 메시지 카드·5만 원 캔뱃지, 오늘의 픽 배그 콘솔 핫타임(종료) → 산리오 물음표 상점 교체
 # v43 (2026-12-26 10:52): 승리의 여신: 니케 새해 특별 방송 「방주에서 전하는 새해 소식」(12/27 18:30 카운트다운 · 19:00 본방송, 공식 유튜브) — 항목 id nikke_new_year items[0] 추가(새 썸네일 docs/images/nikke_new_year.jpg, /62 글), FULL BURST 3차 12/26 05:00~28일 04:59·겨울 이벤트 12/31 04:59 마감·레이드 러시 12/31~1/27, 오늘의 픽 점프페스타(오늘 10시 다시보기) → 니케 새해 특별 방송 교체
@@ -299,6 +302,15 @@ def art(kind, a):
             f'<path d="M-128 -30 l18 52 l46 -28 z" fill="{a}"/>'
             f'<path d="M0 -22 v48 M0 26 l-20 -16 M0 26 l20 -16" stroke="{a}" stroke-width="9" stroke-linecap="round"/></g>'
         ),
+        "unbeatable": (
+            f'<g transform="translate(612,206)">'
+            f'<circle r="124" fill="none" stroke="{a}" stroke-width="10" opacity="0.35"/>'
+            f'<path d="M-112 8 H-74 L-52 -46 L-24 52 L4 -34 L28 22 L48 8 H112" fill="none" stroke="{a}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M26 -70 L52 -100 L78 -70" fill="none" stroke="{a}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M26 74 L52 104 L78 74" fill="none" stroke="{a}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="-70" cy="-82" r="15" fill="{a}"/><path d="M-55 -82 V-124 L-20 -112 V-64" fill="none" stroke="{a}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="-34" cy="-64" r="15" fill="{a}"/></g>'
+        ),
         "outlanders": (
             f'<g transform="translate(612,206)">'
             f'<circle r="132" fill="{a}" opacity="0.10"/>'
@@ -557,6 +569,19 @@ POSTERS = {
         '<path d="M0 -22 v48 M0 26 l-20 -16 M0 26 l20 -16" stroke="#FDBA74" stroke-width="9" stroke-linecap="round"/></g>'
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">데스루프</text>'
         '<text x="66" y="336" fill="#FDBA74" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 자막</text></svg>'
+    ),
+    "unbeatable": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#151235"/>'
+        '<circle cx="668" cy="112" r="158" fill="#C4B5FD" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C4B5FD" opacity="0.09"/>'
+        '<g transform="translate(612,206)">'
+        '<circle r="124" fill="none" stroke="#C4B5FD" stroke-width="10" opacity="0.35"/>'
+        '<path d="M-112 8 H-74 L-52 -46 L-24 52 L4 -34 L28 22 L48 8 H112" fill="none" stroke="#C4B5FD" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M26 -70 L52 -100 L78 -70" fill="none" stroke="#C4B5FD" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M26 74 L52 104 L78 74" fill="none" stroke="#C4B5FD" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="-70" cy="-82" r="15" fill="#C4B5FD"/><path d="M-55 -82 V-124 L-20 -112 V-64" fill="none" stroke="#C4B5FD" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle cx="-34" cy="-64" r="15" fill="#C4B5FD"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">언비터블</text>'
+        '<text x="66" y="336" fill="#C4B5FD" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 미지원</text></svg>'
     ),
     "mhoutlanders": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1B1436"/>'
@@ -819,6 +844,23 @@ def item(**kw):
 
 ITEMS = [
     item(
+        id="epic_unbeatable", cat="game", catLabel="🎮 게임", era="new",
+        svg="unbeatable", rating="4.6", tier="🎁 24시간만 무료 · 한국어 미지원",
+        badges=[{"text": "12/27 01:00 공개", "cls": "hot"}, {"text": "스팀 93% 매우 긍정적", "cls": "free"}],
+        title="에픽 무료 — 언비터블 UNBEATABLE, 12월 28일 새벽 1시까지 (한국어 미지원)",
+        hook="음악이 불법인 세상의 2버튼(위·아래) 리듬 어드벤처 · 스팀 93% 매우 긍정적 · 29,800원 → 0원 · 한국어 미지원",
+        place="에픽게임즈 스토어 (PC · 윈도우)",
+        scheduleTag="12/27 01:00 ~ 12/28 01:00 · 24시간",
+        meta1Label="무료 기간", meta1Val="2026-12-27 01:00 ~ 12-28 01:00 (KST)",
+        meta2Label="다음 무료", meta2Val="12/28 01:00 '미스터리 게임 12'",
+        meta3Label="정가/평점", meta3Val="스팀 29,800원(현재 40% 17,880원) → 0원 · 스팀 93% 매우 긍정적(8,070개) · 최근 30일 98%",
+        meta4Label="개발·배급", meta4Val="D-CELL GAMES · Playstack",
+        story="음악이 불법이 된 세상에서 도망자 비트(Beat)와 밴드가 펼치는 아케이드 2버튼(위·아래) 리듬 어드벤처. 스토리 모드 6~8시간 분량에 아케이드 모드는 무제한으로 즐길 수 있어요.",
+        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 27일 새벽 1시부터 24시간 동안은 'UNBEATABLE'(언비터블)이에요. 음악이 불법이자 범죄가 된 세상에서 도망자 비트(Beat)와 그녀의 밴드가 펼치는 아케이드 2버튼(위·아래) 리듬 어드벤처예요. 2025년 12월 9일 출시했고 D-CELL GAMES가 개발, Playstack이 배급했어요. 스토리 모드는 6~8시간 분량이고 아케이드 모드는 무제한으로 즐길 수 있어요. 스팀 정가는 29,800원이고 지금 겨울세일로 40% 할인된 17,880원에 팔고 있어요. 에픽게임즈 스토어에서는 12월 28일 새벽 1시까지 100% 할인 0원으로 받을 수 있고, 한국 스토어에서도 정상적으로 받아져요. 스팀 평가는 전체 8,070개 중 93%가 긍정적(매우 긍정적), 최근 30일 624개 중 98%가 긍정적(압도적으로 긍정적)이에요. 다만 한국어는 지원하지 않고 영어·일본어·중국어 간체만 지원해요. 받아 두면 영구 소장이에요. 다음 무료작은 12월 28일 새벽 1시에 열리는 '미스터리 게임 12'예요.",
+        keywords="에픽 무료게임 언비터블 UNBEATABLE 리듬게임 리듬어드벤처 D-CELL GAMES Playstack 비트 2버튼 아케이드 미스터리게임 에픽게임즈 한국어미지원",
+        blogUrl=BLOG + "41",
+    ),
+    item(
         id="sanrio_question_shop", cat="anime", catLabel="🎬 애니", era="new",
         rating="4.8", tier="🎀 12/27 20:30 마감 · 무료", popup=True,
         badges=[{"text": "~12/27 20:30 마감", "cls": "hot"}, {"text": "머리띠 선착순 1,000명", "cls": "free"}],
@@ -851,23 +893,6 @@ ITEMS = [
         desc="승리의 여신: 니케 새해 기념 특별 방송 「방주에서 전하는 새해 소식」이 2026년 12월 27일(일) 공식 유튜브에서 열려요. 오후 6시 30분부터 30분간 카운트다운을 하고 오후 7시에 본방송이 시작돼요. 신년 이벤트와 신년 픽업, 신년 스토리 소식이 이 방송에서 소개돼요. 주말 FULL BURST DAY 3차는 12월 26일 오전 5시부터 28일 오전 4시 59분까지 요격전과 시뮬레이션 룸 보상을 한 번 더 받아요. 겨울 이벤트 'A.C.P.U.! HO HO HOLD IT!'와 이벤트 상점(SR 니케 네베 교환), 로산나 코스튬 판매는 12월 31일 오전 4시 59분에 닫혀요. 21일 출석 이벤트는 2027년 1월 5일 04:59까지, 키리 모집은 12월 31일 23:59까지예요. 같은 날부터 2027년 1월 27일까지 레이드 러시가 열리고, 기간 중 솔로·유니온 레이드는 운영되지 않아요.",
         keywords="승리의여신 니케 신년방송 새해특별방송 방주에서전하는새해소식 풀버스트데이 풀버스트 레이드러시 니케겨울이벤트 네베 로산나 코스튬 시프트업 레벨인피니트",
         blogUrl=BLOG + "62",
-    ),
-    item(
-        id="epic_deathloop", cat="game", catLabel="🎮 게임", era="new",
-        svg="deathloop", rating="4.8", tier="🎁 24시간만 무료 · 한국어 자막",
-        badges=[{"text": "12/26 01:00 공개", "cls": "hot"}, {"text": "한국어 자막 지원", "cls": "free"}],
-        title="에픽 무료 — 데스루프 DEATHLOOP, 12월 27일 새벽 1시까지 (한국어 자막)",
-        hook="아르케인 리옹 타임루프 1인칭 슈터 · 메타크리틱 88 · 오픈크리틱 91% 추천 · 한국 스토어 정상 무료, 한국어 자막",
-        place="에픽게임즈 스토어 (PC · 윈도우)",
-        scheduleTag="12/26 01:00 ~ 12/27 01:00 · 24시간",
-        meta1Label="무료 기간", meta1Val="2026-12-26 01:00 ~ 12-27 01:00 (KST)",
-        meta2Label="다음 무료", meta2Val="12/27 01:00 '미스터리 게임 11'",
-        meta3Label="정가/평점", meta3Val="스팀 67,000원 · 에픽 $59.99 · 메타크리틱 88 · 오픈크리틱 88(91% 추천)",
-        meta4Label="개발·배급", meta4Val="아르케인 리옹(Arkane Lyon) · 베데스다 소프트웍스",
-        story="블랙리프 섬에서 하루가 끝나기 전에 섬을 지배하는 비저너리 8명을 모두 제거해야 하는 1인칭 슈터. 죽으면 같은 아침으로 돌아오는 타임루프 속에서 목표의 동선과 비밀이 하나씩 풀리고, 다른 플레이어 줄리애나의 침입도 받아요.",
-        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 26일 새벽 1시부터 24시간 동안은 'DEATHLOOP'(데스루프)이에요. '디스아너드' 시리즈를 만든 아르케인 리옹이 개발하고 베데스다 소프트웍스가 유통한 2021년 9월 출시작으로, 비밀스러운 섬 블랙리프에 갇힌 콜트가 매일 같은 아침으로 되돌아가는 타임루프를 뚫고 비저너리 8명을 하루 안에 모두 없애야 해요. 루프를 돌 때마다 목표의 동선과 약점이 드러나고, 원하면 다른 플레이어가 줄리애나로 침입하는 온라인 대전도 받을 수 있어요. 메타크리틱 88점, 오픈크리틱 88점(91% 추천)이에요. 스팀 정가는 67,000원, 에픽게임즈 스토어 정가는 59.99달러이고, 한국 에픽 스토어에서 '받기' 버튼이 열려 있어요. 지원 언어 '텍스트'에 한국어 자막이 공식 지원돼요. 무료 기간은 12월 27일 새벽 1시까지 24시간이고, 받아 두면 영구 소장이에요. 다음 무료작은 12월 27일 새벽 1시에 열리는 '미스터리 게임 11'이에요.",
-        keywords="에픽 무료게임 데스루프 DEATHLOOP 아르케인 리옹 베데스다 타임루프 FPS 블랙리프 비저너리 줄리애나 미스터리게임 에픽게임즈",
-        blogUrl=BLOG + "41",
     ),
     item(
         id="harry_potter_drama", cat="drama", catLabel="📺 드라마", era="new",
@@ -2217,12 +2242,12 @@ ITEMS = [
 ]
 
 PICKS = [
-    {"tag": "오늘·내일 12/26~27 키캡 상영회", "tone": "hot", "title": "앵그리버드 3", "line": "롯데시네마 10개 지점 1회차 · 성인 15,000원 · 무대인사 12/26 동탄·수지", "url": BLOG + "59"},
-    {"tag": "🎀 내일 12/27 20:30 마감", "tone": "hot", "title": "산리오 물음표 상점", "line": "용산 아이파크몰 6층 · 무료 · 머리띠 선착순 1,000명 · 금·토·일 예약+현장", "url": BLOG + "63"},
-    {"tag": "12/27 01시 마감", "tone": "hot", "title": "에픽 무료 데스루프", "line": "메타크리틱 88 · 스팀 67,000원 · 한국어 자막 · 24시간", "url": BLOG + "41"},
+    {"tag": "🎀 오늘 12/27 20:30 마감", "tone": "hot", "title": "산리오 물음표 상점", "line": "용산 아이파크몰 6층 · 무료 · 머리띠 선착순 1,000명 · 금·토·일 예약+현장", "url": BLOG + "63"},
+    {"tag": "12/28 01시 마감", "tone": "hot", "title": "에픽 무료 UNBEATABLE", "line": "스팀 93% 매우 긍정적 · 29,800원 → 0원 · 한국어 미지원 · 24시간", "url": BLOG + "41"},
+    {"tag": "오늘 12/27 18시 결승", "tone": "hot", "title": "SOOP SLL 윈터 결승", "line": "교톰사고 vs 낙구리방범대 · 5판 3선승 · 잠실 DN 콜로세움", "url": BLOG + "23"},
+    {"tag": "오늘 12/27 19시 새해 특별 방송", "tone": "hot", "title": "승리의 여신: 니케", "line": "18:30 카운트다운 · 19:00 본방송(공식 유튜브) · 겨울 이벤트 12/31 04:59 마감", "url": BLOG + "62"},
+    {"tag": "오늘 12/27 키캡 상영회", "tone": "gold", "title": "앵그리버드 3", "line": "롯데시네마 10개 지점 1회차 · 성인 15,000원 · 오늘 무대인사 인천·소풍·부천", "url": BLOG + "59"},
     {"tag": "매주 월 10시 공개", "tone": "gold", "title": "해리 포터 드라마", "line": "1·2화 공개 중 · 3화 1/4(월) 10시 · 한국어 더빙 · 12세", "url": BLOG + "61"},
-    {"tag": "12/27 18시 결승", "tone": "hot", "title": "SOOP SLL 윈터 결승", "line": "교톰사고 vs 낙구리방범대 · 5판 3선승 · 잠실 DN 콜로세움", "url": BLOG + "23"},
-    {"tag": "12/27 19시 새해 특별 방송", "tone": "hot", "title": "승리의 여신: 니케", "line": "18:30 카운트다운 · 풀버스트 3차 12/26 05시 · 겨울 이벤트 12/31 04:59 마감", "url": BLOG + "62"},
 ]
 
 
@@ -2241,7 +2266,7 @@ EVENTS = {
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
     "mh_outlanders_s1": ("2026-12-25", "2027-02-18", "시즌 1 개막", False),
-    "epic_deathloop": ("2026-12-26", "2026-12-27", "에픽 무료", False),
+    "epic_unbeatable": ("2026-12-27", "2026-12-28", "에픽 무료", False),
     "pubg_christmas_dinner": ("2026-12-24", "2026-12-31", "배그 크리스마스 디너", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
     "wuwa_40": ("2026-12-22", "2027-02-02", "4.0 업데이트", False),
@@ -2316,7 +2341,7 @@ KEYWORDS = {
     "mh_outlanders_s1": "몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
     "nikke_new_year": "승리의여신 니케 신년방송 새해특별방송 방주에서전하는새해소식 풀버스트데이 레이드러시 니케겨울이벤트 시프트업 레벨인피니트",
     "sanrio_question_shop": "산리오 산리오캐릭터즈 물음표상점 산리오팝업 용산산리오팝업 아이파크몰팝업 산리오크리스마스 산리오굿즈 용산데이트 팝업스토어 헬로키티 마이멜로디 시나모롤 머리띠",
-    "epic_deathloop": "에픽 무료게임 데스루프 DEATHLOOP 아르케인 리옹 베데스다 타임루프 FPS 블랙리프 비저너리 줄리애나 미스터리게임 에픽게임즈", 
+    "epic_unbeatable": "에픽 무료게임 언비터블 UNBEATABLE 리듬게임 리듬어드벤처 D-CELL GAMES Playstack 비트 2버튼 아케이드 미스터리게임 에픽게임즈 한국어미지원",
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
     "hsr_48": "스타레일 붕괴 엘렌 아스트라야오 젠레스",
@@ -2422,7 +2447,7 @@ PLATFORMS = {
     "epic_free": ["pc"],
     "mh_outlanders_s1": ["mobile"],
     "nikke_new_year": ["pc", "mobile"],
-    "epic_deathloop": ["pc"],
+    "epic_unbeatable": ["pc"],
     "lostark_showcase": ["pc"],
     "wuwa_40": ["pc", "mobile"],
     "hsr_48": ["pc", "mobile"],
@@ -2500,7 +2525,7 @@ COMPANY = {
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
     "mh_outlanders_s1": ("개발·서비스", "티미 스튜디오 그룹(TiMi Studio Group) · 가레나(Garena) · CAPCOM 라이선스"),
     "nikke_new_year": ("개발·서비스", "시프트업(SHIFT UP) · 레벨인피니트"),
-    "epic_deathloop": ("개발·배급", "아르케인 리옹(Arkane Lyon) · 베데스다 소프트웍스"),
+    "epic_unbeatable": ("개발·배급", "D-CELL GAMES · Playstack"),
     "pubg_christmas_dinner": ("개발·배급", "크래프톤(KRAFTON) · PUBG: 배틀그라운드"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
     "wuwa_40": ("개발·배급", "쿠로게임즈(Kuro Games)"),
@@ -2593,7 +2618,7 @@ BLOG_LINK = {
     "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
     "mh_outlanders_s1": (BLOG + "60", "몬스터헌터 아웃랜더스 시즌 1 글 보기 →"),
     "nikke_new_year": (BLOG + "62", "니케 새해 특별 방송 글 보기 →"),
-    "epic_deathloop": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
+    "epic_unbeatable": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "jump_festa": (BLOG + "44", "점프페스타 전체 시간표 보기 →"),
     # 게임 업데이트 소식 허브
     "lostark_showcase": (BLOG + "43", "로스트아크 쇼케이스 글 보기 →"),
@@ -2712,7 +2737,7 @@ TRAILERS = {
     "epic_free": "0VV4ioVUtcU",
     # v38 (2026-12-25): 공식 채널 '몬스터헌터 아웃랜더스'(@MHO_KR) 모험가 소개 | 유미아 (oEmbed·200 확인)
     "mh_outlanders_s1": "eKHz42rbJBg",
-    # epic_deathloop(데스루프)는 공식 예고편 영상 미확인 — 12/26 9일차 교체 시점에도 trailerUrl 없음
+    # epic_unbeatable(UNBEATABLE)은 공식 예고편 영상 미확인 — 12/27 10일차 교체 시점 trailerUrl 없음
     "sll_winter": "X7gW4FUWH0Y",
     "gta6_tga": "qiQQC3mxq_E",
     "goblin_drama": "QKo8j4QQFfc",
