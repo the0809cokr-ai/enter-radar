@@ -28,7 +28,17 @@
   var m = location.hash.match(/t=(\d+)/);
   if (m) setT(Number(m[1]));
   // 캐시된 옛 미리보기를 받지 않도록 매번 새 쿼리로 불러온다.
-  document.getElementById("appFrame").src = "./app-preview-store-v130.html?v=" + Date.now();
+  var frame = document.getElementById("appFrame");
+  // 스크린샷에 스크롤바가 찍히지 않게 안쪽(같은 출처)에 숨김 스타일을 넣는다.
+  frame.addEventListener("load", function () {
+    try {
+      var d = frame.contentDocument;
+      var st = d.createElement("style");
+      st.textContent = "html, body { scrollbar-width: none !important; -ms-overflow-style: none !important; } ::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }";
+      d.head.appendChild(st);
+    } catch (e) { /* 무시 */ }
+  });
+  frame.src = "./app-preview-store-v130.html?v=" + Date.now();
 </script>
 </body>
 </html>
