@@ -18,6 +18,10 @@
   <button id="t0" type="button" onclick="setT(0)">타일 0 (y 0)</button>
   <button id="t1" type="button" onclick="setT(945)">타일 1 (y 945)</button>
   <button id="t2" type="button" onclick="setT(1890)">타일 2 (y 1890)</button>
+  <hr>
+  <button id="sc1" type="button" onclick="scrollChips()">① 칩 줄부터 스크롤</button>
+  <button id="sc2" type="button" onclick="scrollNote()">② 개수 줄부터 스크롤</button>
+  <button id="sc0" type="button" onclick="scrollTop()">③ 맨 위로</button>
   <div id="cur">t=0</div>
 </div>
 <script>
@@ -46,6 +50,28 @@
     } catch (e) { /* 무시 */ }
   });
   frame.src = "./app-preview-store-v130.html?v=" + Date.now();
+
+  function scrollToAnchor(el, pad) {
+    var w = frame.contentWindow, d = w.document;
+    var hdr = d.querySelector("header.header");
+    var hh = hdr ? hdr.getBoundingClientRect().height : 0;
+    var y = el.getBoundingClientRect().top + w.pageYOffset - hh - (pad || 0);
+    w.scrollTo(0, Math.max(0, Math.round(y)));
+  }
+  function scrollChips() {
+    var d = frame.contentWindow.document;
+    var qf = d.getElementById("quickFilters");
+    var mc = d.getElementById("musicChips");
+    var el = (mc && !mc.hidden) ? mc : qf;
+    if (el) scrollToAnchor(el, 6);
+  }
+  function scrollNote() {
+    var d = frame.contentWindow.document;
+    var note = d.getElementById("searchNote");
+    if (note && !note.hidden) scrollToAnchor(note, 8);
+    else scrollChips();
+  }
+  function scrollTop() { frame.contentWindow.scrollTo(0, 0); }
 </script>
 </body>
 </html>
