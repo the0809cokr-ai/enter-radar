@@ -19,9 +19,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-28T14:55:00+09:00"
-VERSION = 51
+UPDATED_AT = "2026-12-28T15:00:00+09:00"
+VERSION = 52
 
+# v52 (2026-12-28 15:00): lol_season3_end 썸네일 저작권 안전 교체 — 라이엇 26.24 패치 노트 공식 '승리의 리븐' 일러스트를 제거하고,
+#   캐릭터·로고·글자·UI·모방 화풍이 전혀 없는 순수 오리지널 16:9 일러스트(인디고·골드 톤의 추상 e스포츠 우승 크리스탈 트로피·크리스탈 검·문양 없는 깃발이 놓인 고대 아레나)로 교체.
+#   docs/images/lol_season3_end.jpg 800×450 JPEG 덮어씀, imageUrl ?v=2 캐시 갱신. 콘텐츠·오늘의 픽·앱 버전(21·1.2.17) 그대로 — APK/AAB 빌드 없음.
 # v51 (2026-12-28 14:55): 오늘 오전 10:38 발행한 블로그 /66 「롤 시즌 종료일 2027년 1월 6일 — 승리의 리븐 15승·D-9」을 앱 게임탭에 즉시 반영 —
 #   항목 id lol_season3_end items[0](최신순 1번), 새 썸네일 docs/images/lol_season3_end.jpg(800×450, 라이엇 26.24 패치 노트 공식 '승리의 리븐' 일러스트 1920×1080에서 변환 — mon2-am-hero.png는 sll_winter.jpg와 같은 그림이라 중복 검사에 걸려 교체),
 #   2026 시즌 3 종료 2027-01-06 23:59 KST(D-9)·승리의 리븐 랭크 15승(솔로·2인+자유 랭크 합산·티어 무관)+명예 3레벨 이상·최종 티어 크로마·영원석 2 캡슐,
@@ -128,7 +131,7 @@ IMAGE_QUERY = {k: "?v=2" for k in (
     "music_top02_bestie", "music_top03_illit", "music_top04_a2o", "music_top05_rescene_with",
     "music_top06_rescene_loveattack", "music_top07_choiyuree", "music_top08_soyeon",
     "music_top09_loveisblind", "music_top10_rescene_insideout", "music_yonezu_harugatomori",
-    "neverness_1_6", "twisted_wonderland_anime",
+    "neverness_1_6", "twisted_wonderland_anime", "lol_season3_end",
 )}
 
 
