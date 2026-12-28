@@ -19,9 +19,15 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-28T17:15:00+09:00"
-VERSION = 53
+UPDATED_AT = "2026-12-29T01:10:00+09:00"
+VERSION = 54
 
+# v54 (2026-12-29 01:10): 에픽 홀리데이 세일 12일차 무료 게임 Alien: Isolation(에이리언: 아이솔레이션, 12/29 01:00~12/30 01:00 KST) —
+#   항목 id epic_alien_isolation을 ITEMS[0] 맨 앞에 추가(새 썸네일 docs/images/epic_alien_isolation.jpg · 글자·로고·정면 얼굴 없는 오리지널 일러스트), 기존 epic_monument3는 아래에 유지.
+#   한국 스토어 정상 무료·한국어 공식 미지원(영어 등 9개 언어·유저 한글패치), 에픽 정가 43,000원(해외 $39.99) → 0원, 스팀 93% 매우 긍정적·메타크리틱 81점,
+#   Creative Assembly / SEGA, 2014, 우주 정거장 잠입 서바이벌 호러. 다음 무료 '미스터리 게임 14'(12/30 01:00).
+#   오늘의 픽 12.29 TUE 기준 1 니케 신년 방송 쿠폰 5종 → 2 SOOP SLL 윈터 결승 결과 → 3 에픽 무료 에이리언: 아이솔레이션 → 4 광주 포켓몬 화석 박물관 → 5 앵그리버드 3 → 6 해리 포터 드라마.
+#   앱 버전(latest_app_version_code 21·1.2.17) 유지 — APK/AAB 빌드·업로드 없음.
 # v53 (2026-12-28 17:15): 오늘 오후 발행 블로그 /67 「넷플릭스 1월 신작 — 5일 흑백요리사3, 14일 삼체2·19일 애니」를 항목 id netflix_jan_2027로 ITEMS[0] 맨 앞(애니 탭)에 즉시 반영,
 #   어제 누락된 /65 「광주 포켓몬 화석 박물관 예매」를 항목 id gwangju_pokemon_fossil(items[2], 애니 탭·popup)로 정식 추가(국립광주과학관 2026-12-19~2027-08-31 · 매일 10시 3주 뒤 오픈 · 12/28 휴관 · 성인 15,000원 · 90분 회차).
 #   캐릭터 연상 소지가 있던 썸네일 4장(pokemon_metamong_myeongdong·shinchan_bakery_jamsil·rilakkuma_haikyuu_hongdae·chiikawa_clinic_yeouido)을 캐릭터·얼굴·로고·글자·생물체가 전혀 없는 순수 오리지널 일러스트로 교체(+ imageUrl ?v=2),
@@ -349,6 +355,16 @@ def art(kind, a):
             f'<path d="M28 -68 a34 34 0 1 0 34 34 a26 26 0 1 1 -34 -34 z" fill="{a}" opacity="0.9"/>'
             f'<path d="M-110 100 Q0 120 110 100" fill="none" stroke="{a}" stroke-width="8" opacity="0.5"/></g>'
         ),
+        "alienisolation": (
+            f'<g transform="translate(612,206)">'
+            f'<circle r="124" fill="none" stroke="{a}" stroke-width="10" opacity="0.35"/>'
+            f'<rect x="-130" y="-84" width="260" height="168" rx="20" fill="none" stroke="{a}" stroke-width="10"/>'
+            f'<path d="M-130 -24 H130 M-130 44 H130" stroke="{a}" stroke-width="6" opacity="0.45"/>'
+            f'<path d="M-64 84 q-54 -22 -46 -92 q4 -34 34 -28" fill="none" stroke="{a}" stroke-width="9" stroke-linecap="round"/>'
+            f'<path d="M52 -84 v100 q0 26 -22 34" fill="none" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
+            f'<circle cx="52" cy="-92" r="14" fill="{a}"/>'
+            f'<path d="M74 -56 L132 4 L74 44 Z" fill="{a}" opacity="0.22"/></g>'
+        ),
         "outlanders": (
             f'<g transform="translate(612,206)">'
             f'<circle r="132" fill="{a}" opacity="0.10"/>'
@@ -632,6 +648,20 @@ POSTERS = {
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">모뉴먼트 밸리 3</text>'
         '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 자막</text></svg>'
     ),
+    "alienisolation": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#161338"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)">'
+        '<circle r="124" fill="none" stroke="#A5B4FC" stroke-width="10" opacity="0.35"/>'
+        '<rect x="-130" y="-84" width="260" height="168" rx="20" fill="none" stroke="#A5B4FC" stroke-width="10"/>'
+        '<path d="M-130 -24 H130 M-130 44 H130" stroke="#A5B4FC" stroke-width="6" opacity="0.45"/>'
+        '<path d="M-64 84 q-54 -22 -46 -92 q4 -34 34 -28" fill="none" stroke="#A5B4FC" stroke-width="9" stroke-linecap="round"/>'
+        '<path d="M52 -84 v100 q0 26 -22 34" fill="none" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/>'
+        '<circle cx="52" cy="-92" r="14" fill="#A5B4FC"/>'
+        '<path d="M74 -56 L132 4 L74 44 Z" fill="#A5B4FC" opacity="0.22"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">에이리언: 아이솔레이션</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 미지원</text></svg>'
+    ),
     "mhoutlanders": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1B1436"/>'
         '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
@@ -892,6 +922,24 @@ def item(**kw):
 
 
 ITEMS = [
+    item(
+        id="epic_alien_isolation", cat="game", catLabel="🎮 게임", era="new",
+        svg="alienisolation", rating="4.8", tier="🎁 24시간만 무료 · 한국어 미지원",
+        badges=[{"text": "12/29 01:00 공개", "cls": "hot"}, {"text": "스팀 93% 매우 긍정적", "cls": "free"}],
+        title="에픽 무료 — 에이리언: 아이솔레이션, 12월 30일 새벽 1시까지 (43,000원→0원)",
+        hook="우주 정거장 잠입 서바이벌 호러 · 스팀 93% 매우 긍정적 · 메타크리틱 81점 · 43,000원 → 0원 · 한국어 공식 미지원(유저 한글패치)",
+        place="에픽게임즈 스토어 (PC · 윈도우 · 스팀)",
+        scheduleTag="12/29 01:00 ~ 12/30 01:00 · 24시간",
+        platform=["pc"],
+        meta1Label="무료 기간", meta1Val="2026-12-29 01:00 ~ 12-30 01:00 (KST)",
+        meta2Label="다음 무료", meta2Val="12/30 01:00 '미스터리 게임 14'",
+        meta3Label="정가/평점", meta3Val="에픽 43,000원(해외 $39.99) → 0원 · 스팀 93% 매우 긍정적 · 메타크리틱 81점",
+        meta4Label="개발·배급", meta4Val="Creative Assembly · SEGA",
+        story="2014년 나온 SF 서바이벌 호러. 외딴 우주 정거장 '세바스토폴'에 남은 기록을 찾으러 간 주인공이 숨을 곳도 마음대로 없는 외계 생명체에게 쫓겨요. 한국어는 공식 지원되지 않아요(영어 등 9개 언어, 유저 한글패치 존재).",
+        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 29일 새벽 1시부터 24시간 동안은 'Alien: Isolation'(에이리언: 아이솔레이션)이에요. Creative Assembly가 개발하고 SEGA가 배급한 2014년작 SF 서바이벌 호러로, 외딴 우주 정거장 '세바스토폴'을 무대로 해요. 무기보다 숨고 도망치는 1인칭 잠입 공포 게임이고, 움직임을 읽는 적에게 쫓기는 긴장감이 핵심이에요. 한국 에픽 스토어에서 정상적으로 받을 수 있지만 한국어는 공식 지원하지 않아요(영어·프랑스어·독일어 등 9개 언어 지원, 유저 한글패치 존재). 에픽 정가는 43,000원(해외 $39.99)인데, 에픽게임즈 스토어에서 12월 30일 새벽 1시까지 100% 할인 0원이에요. 스팀 사용자 평가는 93% 매우 긍정적이고 메타크리틱은 81점이에요. 받아 두면 영구 소장이에요. 다음 무료작은 12월 30일 새벽 1시에 열리는 '미스터리 게임 14'예요.",
+        keywords="에픽 무료게임 에이리언 아이솔레이션 AlienIsolation 에일리언 에이리언아이솔레이션 공포게임 서바이벌호러 우주정거장 세바스토폴 크리에이티브어셈블리 세가 SEGA 한국어미지원 미스터리게임 에픽게임즈",
+        blogUrl=BLOG + "41",
+    ),
     item(
         id="netflix_jan_2027", cat="anime", catLabel="🎬 애니", era="new",
         rating="4.9", tier="🔥 1/5 흑백요리사3 · 1/14 삼체2 · 1/19 애니 2편",
@@ -2271,7 +2319,7 @@ ITEMS = [
 PICKS = [
     {"tag": "교환 코드 5종 · 1/27까지", "tone": "hot", "title": "니케 신년 방송 쿠폰 5종", "line": "DOROTHY2027GIFT 등 5종 · 도로시 : 갓데스 픽업 1/1~1/22 · 총 115회 모집", "url": BLOG + "62"},
     {"tag": "낙구리방범대 3:1 우승", "tone": "hot", "title": "SOOP SLL 윈터 결승 결과", "line": "교톰사고와 결승 3:1 역전 우승 · 상금 2,000만 원 · 1세트 교톰사고 → 2·3·4세트 낙구리", "url": BLOG + "23"},
-    {"tag": "12/29 01시 마감", "tone": "hot", "title": "에픽 무료 모뉴먼트 밸리 3", "line": "착시 건축 퍼즐 · 스팀 93% 매우 긍정적 · 15,300원 → 0원 · 한국어 자막 · 24시간", "url": BLOG + "41"},
+    {"tag": "12/30 01시 마감", "tone": "hot", "title": "에픽 무료 에이리언: 아이솔레이션", "line": "우주 정거장 잠입 공포 · 스팀 93% 매우 긍정적 · 43,000원 → 0원 · 한국어 미지원 · 24시간", "url": BLOG + "41"},
     {"tag": "매일 10시 · 1/17분 오픈", "tone": "gold", "title": "광주 포켓몬 화석 박물관", "line": "국립광주과학관 · 성인 15,000원 · 2027년 8월 31일까지 · 사전예약", "url": BLOG + "65"},
     {"tag": "상영 중 · 무대인사 1/3까지", "tone": "gold", "title": "앵그리버드 3", "line": "97분 전체관람가 · 4구 키캡 상영회 12/26~27 · 무대인사 12/26~1/3", "url": BLOG + "59"},
     {"tag": "매주 월 10시 공개", "tone": "gold", "title": "해리 포터 드라마", "line": "1·2화 공개 중 · 3화 1/4(월) 10시 · 한국어 더빙 · 12세", "url": BLOG + "61"},
@@ -2295,6 +2343,7 @@ EVENTS = {
     "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
     "mh_outlanders_s1": ("2026-12-25", "2027-02-18", "시즌 1 개막", False),
+    "epic_alien_isolation": ("2026-12-29", "2026-12-30", "에픽 무료", False),
     "epic_monument3": ("2026-12-28", "2026-12-29", "에픽 무료", False),
     "pubg_christmas_dinner": ("2026-12-24", "2026-12-31", "배그 크리스마스 디너", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
@@ -2368,6 +2417,7 @@ KEYWORDS = {
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
     "mh_outlanders_s1": "몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
     "nikke_new_year": "승리의여신 니케 신년방송 새해특별방송 니케쿠폰 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 도로시갓데스 도로시 갓데스 픽업 FAIRYTALESEND 애장품 레이드러시 시프트업 레벨인피니트",
+    "epic_alien_isolation": "에픽 무료게임 에이리언 아이솔레이션 AlienIsolation 에일리언 에이리언아이솔레이션 공포게임 서바이벌호러 우주정거장 세바스토폴 크리에이티브어셈블리 세가 SEGA 한국어미지원 미스터리게임 에픽게임즈",
     "epic_monument3": "에픽 무료게임 모뉴먼트밸리3 MonumentValley3 모뉴먼트 밸리 퍼즐게임 착시건축 ustwo games ustwo게임즈 배조종 한국어지원 미스터리게임 에픽게임즈", 
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
@@ -2473,6 +2523,7 @@ PLATFORMS = {
     "epic_free": ["pc"],
     "mh_outlanders_s1": ["mobile"],
     "nikke_new_year": ["pc", "mobile"],
+    "epic_alien_isolation": ["pc"],
     "epic_monument3": ["pc"],
     "lostark_showcase": ["pc"],
     "wuwa_40": ["pc", "mobile"],
@@ -2548,6 +2599,7 @@ COMPANY = {
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
     "mh_outlanders_s1": ("개발·서비스", "티미 스튜디오 그룹(TiMi Studio Group) · 가레나(Garena) · CAPCOM 라이선스"),
     "nikke_new_year": ("개발·서비스", "시프트업(SHIFT UP) · 레벨인피니트"),
+    "epic_alien_isolation": ("개발·배급", "Creative Assembly · SEGA"),
     "epic_monument3": ("개발·배급", "ustwo games"),
     "pubg_christmas_dinner": ("개발·배급", "크래프톤(KRAFTON) · PUBG: 배틀그라운드"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
@@ -2636,6 +2688,7 @@ BLOG_LINK = {
     "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
     "mh_outlanders_s1": (BLOG + "60", "몬스터헌터 아웃랜더스 시즌 1 글 보기 →"),
     "nikke_new_year": (BLOG + "62", "니케 신년 방송 쿠폰·도로시 픽업 글 보기 →"),
+    "epic_alien_isolation": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "epic_monument3": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     # 게임 업데이트 소식 허브
     "lostark_showcase": (BLOG + "43", "로스트아크 쇼케이스 글 보기 →"),
