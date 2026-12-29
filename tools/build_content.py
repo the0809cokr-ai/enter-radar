@@ -19,9 +19,13 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-29T01:10:00+09:00"
-VERSION = 54
+UPDATED_AT = "2026-12-29T10:05:00+09:00"
+VERSION = 55
 
+# v55 (2026-12-29 10:05): 고퀄리티 썸네일 4장(gwangju_pokemon_fossil·lol_season3_end·netflix_jan_2027·epic_alien_isolation) 교체 반영·imageUrl ?v=3 캐시 갱신,
+#   12/29 01:00 종료된 에픽 11일차 epic_monument3(모뉴먼트 밸리 3) 삭제(items·EVENTS·KEYWORDS·PLATFORMS·COMPANY·BLOG_LINK) — computeDailyPicks 1순위 오류(모뉴먼트 밸리 3 잔류) 해소,
+#   12/29 10시 발행 블로그 /68「오딘Q 사전예약 오늘 29일 11시 — 보상 6종·1월 26일 출시」를 항목 id odinq_prereg로 ITEMS[1](에픽 무료 에이리언 아래·넷플릭스 위)에 추가(새 썸네일 docs/images/odinq_prereg.jpg 800×450 JPEG).
+#   12.29 기준 오늘의 픽 6개 갱신(1 에픽 무료 에이리언: 아이솔레이션 → 2 오딘Q 사전예약 → 3 디즈니 × 딘토 팝업 → 4 플레이인더박스 포켓몬·가챠 팝업 → 5 아이유 정규 6집 → 6 기묘한 이야기 10주년 팝업), 종료된 SLL 결과 픽 제거. 앱 버전(latest_app_version_code 21·1.2.17) 유지 — APK/AAB 빌드·업로드 없음.
 # v54 (2026-12-29 01:10): 에픽 홀리데이 세일 12일차 무료 게임 Alien: Isolation(에이리언: 아이솔레이션, 12/29 01:00~12/30 01:00 KST) —
 #   항목 id epic_alien_isolation을 ITEMS[0] 맨 앞에 추가(새 썸네일 docs/images/epic_alien_isolation.jpg · 글자·로고·정면 얼굴 없는 오리지널 일러스트), 기존 epic_monument3는 아래에 유지.
 #   한국 스토어 정상 무료·한국어 공식 미지원(영어 등 9개 언어·유저 한글패치), 에픽 정가 43,000원(해외 $39.99) → 0원, 스팀 93% 매우 긍정적·메타크리틱 81점,
@@ -135,15 +139,18 @@ LATEST_APP_UPDATE_NOTE = "화이트+일렉트릭 인디고 플랫 디자인 전�
 # 카드 썸네일 이미지: docs/images/<id>.jpg (800x450 JPEG)
 IMG_BASE = "https://the0809cokr-ai.github.io/enter-radar/images/"
 # 썸네일을 나중에 교체한 항목은 웹뷰·이미지 캐시를 피하려고 쿼리를 붙인다.
-IMAGE_QUERY = {k: "?v=2" for k in (
+IMAGE_QUERY = {k: "?v=3" for k in (
+    "gwangju_pokemon_fossil", "lol_season3_end", "netflix_jan_2027", "epic_alien_isolation",
+)}
+IMAGE_QUERY.update({k: "?v=2" for k in (
     "black_desert", "drama_heoking", "music_drive_bol4", "music_rain_paulkim", "music_rain_younha",
     "music_snow_exo", "music_snow_iu", "music_snow_jungseunghwan", "music_top01_meomuru",
     "music_top02_bestie", "music_top03_illit", "music_top04_a2o", "music_top05_rescene_with",
     "music_top06_rescene_loveattack", "music_top07_choiyuree", "music_top08_soyeon",
     "music_top09_loveisblind", "music_top10_rescene_insideout", "music_yonezu_harugatomori",
-    "neverness_1_6", "twisted_wonderland_anime", "lol_season3_end",
+    "neverness_1_6", "twisted_wonderland_anime",
     "pokemon_metamong_myeongdong", "shinchan_bakery_jamsil", "rilakkuma_haikyuu_hongdae", "chiikawa_clinic_yeouido",
-)}
+)})
 
 
 # ─────────────────────────── 포스터 SVG ───────────────────────────
@@ -941,6 +948,23 @@ ITEMS = [
         blogUrl=BLOG + "41",
     ),
     item(
+        id="odinq_prereg", cat="game", catLabel="🎮 게임", era="new",
+        rating="4.8", tier="🎁 오늘 11시 사전예약 · 보상 6종",
+        badges=[{"text": "오늘 11시 사전예약", "cls": "hot"}, {"text": "보상 6종 · 1/26 출시", "cls": "free"}],
+        title="오딘Q 사전예약 오늘 29일 11시 — 보상 6종·1월 26일 출시",
+        hook="오늘 12월 29일 11시 한·일 동시 사전예약(대만 10시) · 2027-01-26 한·대·일 동시 출시 · 보상 6종 · 1/12 쇼케이스 · 1/14 캐릭터명 선점",
+        place="모바일 · PC (오딘Q: 발키리스콜) · 공식 사전예약 페이지",
+        scheduleTag="사전예약 12/29 11:00(대만 10:00) · 쇼케이스 1/12 · 캐릭터명 선점 1/14 · 정식 출시 2027-01-26",
+        platform=["mobile", "pc"],
+        meta1Label="사전예약·출시", meta1Val="사전예약 2026-12-29 11:00 (한·일) / 정식 출시 2027-01-26",
+        meta2Label="주요 일정", meta2Val="1/12 쇼케이스 · 1/14 캐릭터명 선점",
+        meta3Label="사전예약 보상", meta3Val="길들인 말·캐시 호각 선택 상자·골드 50만·강화석 2종·골드 던전 충전권",
+        story="라이온하트 스튜디오가 개발하고 카카오게임즈가 서비스하는 모바일·PC 크로스플랫폼 MMORPG예요. 오딘: 발할라 라이징의 세계관을 잇는 신작으로, 언리얼 엔진 5 기반 쿼터뷰 전투와 대규모 경쟁을 내세워요. 사전예약은 오늘 12월 29일 오전 11시(한·일, 대만 10시)에 열리고, 정식 출시는 2027년 1월 26일 한·대·일 동시예요.",
+        desc="오딘Q: 발키리스콜 사전예약이 2026년 12월 29일(화) 오전 11시(한국·일본 기준, 대만은 오전 10시)에 열려요. 보상은 길들인 말 1개, 캐시 호각 선택 상자 1개, 골드 50만, 무기 강화석 5개, 방어구 강화석 20개, 골드 던전 충전권 3개로 6종이에요. 카카오 계정당 1회만 참여할 수 있고, 카카오톡 연결을 끊거나 정보를 삭제하면 사전예약 기록이 지워져요. 정식 출시는 2027년 1월 26일(화) 한국·대만·일본 동시이고 모바일과 PC를 오가는 크로스플랫폼 MMORPG예요. 개발은 라이온하트 스튜디오, 서비스는 카카오게임즈가 맡았고 언리얼 엔진 5 기반 쿼터뷰 전투와 신규 종족 발키리를 내세워요. 2027년 1월 12일 미디어 쇼케이스, 1월 14일 캐릭터명 선점이 이어지고, 가격·PC 사양·사전예약 마감일은 12월 29일 기준 아직 공개되지 않았어요.",
+        keywords="오딘Q 오딘Q 사전예약 오딘Q: 발키리스콜 발키리스콜 오딘Q 출시일 오딘Q 보상 오딘Q 캐릭터명 선점 캐릭터명선점 카카오게임즈 라이온하트 라이온하트 스튜디오 라이온하트스튜디오 신작 MMORPG 사전예약 1월 26일",
+        blogUrl=BLOG + "68",
+    ),
+    item(
         id="netflix_jan_2027", cat="anime", catLabel="🎬 애니", era="new",
         rating="4.9", tier="🔥 1/5 흑백요리사3 · 1/14 삼체2 · 1/19 애니 2편",
         badges=[{"text": "1/5 흑백요리사 시즌3", "cls": "hot"}, {"text": "1/14 삼체2 · 1/19 애니", "cls": "free"}],
@@ -991,24 +1015,6 @@ ITEMS = [
         desc="국립광주과학관 '포켓몬 화석 박물관' 특별전이 2026년 12월 19일부터 2027년 8월 31일까지 기획전시실(1층)에서 열려요. 화석에서 되살아나는 포켓몬과 실제 고생물 화석을 나란히 놓은 전시로, 일본 국립과학박물관과 포켓몬컴퍼니가 함께 기획했어요. 운영 시간은 09:30~18:00이고 하루 5회차(09:30·11:00·13:30·15:00·16:30)로 회차당 90분이에요. 관람료는 성인 15,000원·청소년·어린이 10,000원·유아 5,000원이고 본관 자연사관 관람이 포함돼요. 전원 사전예약제이고 매일 오전 10시에 3주 뒤 관람분이 열려요. 12월 28일(월)은 휴관이라 새 날짜가 없고, 다음 오픈은 12월 29일(화) 10시에 열리는 1월 19일(화) 관람분이에요. 1회 5매까지, 만 14세 이상만 예매할 수 있고 회원가입 없이 휴대폰 인증만 하면 돼요. 체크인은 회차 시작 120분 전부터이고, 온라인은 정가만 팔고 할인은 정문 유인 매표소 현장 발권만 돼요.",
         keywords="광주 포켓몬 화석 박물관 광주 포켓몬 국립광주과학관 포켓몬화석박물관 화석 박물관 특별전 광주 가볼만한곳 견고라스 타르보사우루스 암나이트 암모나이트 2027년 8월31일 사전예약 매일 10시",
         blogUrl=BLOG + "65",
-    ),
-    item(
-        id="epic_monument3", cat="game", catLabel="🎮 게임", era="new",
-        svg="monument3", rating="4.7", tier="🎁 24시간만 무료 · 한국어 자막",
-        badges=[{"text": "12/28 01:00 공개", "cls": "hot"}, {"text": "스팀 93% 매우 긍정적", "cls": "free"}],
-        title="에픽 무료 — 모뉴먼트 밸리 3, 12월 29일 새벽 1시까지 (한국어 자막)",
-        hook="착시 건축 퍼즐 · 시리즈 첫 배 직접 조종 · 스팀 93% 매우 긍정적 · 15,300원 → 0원 · 한국어 자막",
-        place="에픽게임즈 스토어 (PC · 윈도우 · 스팀)",
-        scheduleTag="12/28 01:00 ~ 12/29 01:00 · 24시간",
-        platform=["pc"],
-        meta1Label="무료 기간", meta1Val="2026-12-28 01:00 ~ 12-29 01:00 (KST)",
-        meta2Label="다음 무료", meta2Val="12/29 01:00 '미스터리 게임 13'",
-        meta3Label="정가/평점", meta3Val="에픽 15,300원(스팀 16,100원·겨울세일 35% 10,460원) → 0원 · 스팀 93% 매우 긍정적(2,288개) · 플레이 2~4시간",
-        meta4Label="개발·배급", meta4Val="ustwo games",
-        story="착시 건축 퍼즐로 유명한 시리즈의 세 번째 작품. 시리즈 처음으로 배를 직접 조종하며 퍼즐을 풀어요. 한국어 인터페이스·자막을 지원하고(음성 없음), 플레이타임은 약 2~4시간이에요.",
-        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 28일 새벽 1시부터 24시간 동안은 'Monument Valley 3'(모뉴먼트 밸리 3)이에요. ustwo games가 개발·배급한 착시 건축 퍼즐의 세 번째 작품으로, 시리즈 처음으로 배를 직접 조종해요. 한국 에픽 스토어에서 정상적으로 받을 수 있고, 한국어 인터페이스와 자막을 지원해요(음성 없음). 에픽 정가는 15,300원이고 스팀 정가는 16,100원(겨울세일 35% 할인 10,460원)인데, 에픽게임즈 스토어에서는 12월 29일 새벽 1시까지 100% 할인 0원이에요. 스팀 사용자 평가는 93% 매우 긍정적(리뷰 2,288개)이고 플레이타임은 약 2~4시간이에요. 받아 두면 영구 소장이에요. 다음 무료작은 12월 29일 새벽 1시에 열리는 '미스터리 게임 13'이에요.",
-        keywords="에픽 무료게임 모뉴먼트밸리3 MonumentValley3 모뉴먼트 밸리 퍼즐게임 착시건축 ustwo games 배조종 한국어지원 미스터리게임 에픽게임즈",
-        blogUrl=BLOG + "41",
     ),
     item(
         id="nikke_new_year", cat="game", catLabel="🎮 게임", era="new",
@@ -2317,12 +2323,12 @@ ITEMS = [
 ]
 
 PICKS = [
-    {"tag": "교환 코드 5종 · 1/27까지", "tone": "hot", "title": "니케 신년 방송 쿠폰 5종", "line": "DOROTHY2027GIFT 등 5종 · 도로시 : 갓데스 픽업 1/1~1/22 · 총 115회 모집", "url": BLOG + "62"},
-    {"tag": "낙구리방범대 3:1 우승", "tone": "hot", "title": "SOOP SLL 윈터 결승 결과", "line": "교톰사고와 결승 3:1 역전 우승 · 상금 2,000만 원 · 1세트 교톰사고 → 2·3·4세트 낙구리", "url": BLOG + "23"},
     {"tag": "12/30 01시 마감", "tone": "hot", "title": "에픽 무료 에이리언: 아이솔레이션", "line": "우주 정거장 잠입 공포 · 스팀 93% 매우 긍정적 · 43,000원 → 0원 · 한국어 미지원 · 24시간", "url": BLOG + "41"},
-    {"tag": "매일 10시 · 1/17분 오픈", "tone": "gold", "title": "광주 포켓몬 화석 박물관", "line": "국립광주과학관 · 성인 15,000원 · 2027년 8월 31일까지 · 사전예약", "url": BLOG + "65"},
-    {"tag": "상영 중 · 무대인사 1/3까지", "tone": "gold", "title": "앵그리버드 3", "line": "97분 전체관람가 · 4구 키캡 상영회 12/26~27 · 무대인사 12/26~1/3", "url": BLOG + "59"},
-    {"tag": "매주 월 10시 공개", "tone": "gold", "title": "해리 포터 드라마", "line": "1·2화 공개 중 · 3화 1/4(월) 10시 · 한국어 더빙 · 12세", "url": BLOG + "61"},
+    {"tag": "오늘 11시 사전예약", "tone": "hot", "title": "오딘Q 사전예약", "line": "보상 6종(길들인 말·캐시 호각 선택 상자·골드 50만·강화석 2종·골드 던전 충전권) · 2027-01-26 한·대·일 동시 출시 · 1/12 쇼케이스 · 1/14 캐릭터명 선점", "url": BLOG + "68"},
+    {"tag": "D-1 팝업 · 12/30까지", "tone": "hot", "title": "디즈니 × 딘토 팝업", "line": "여의도 더현대 서울 · 올라프·위니 더 푸 두 구역 포토존·테스터존 · 팝업 한정 최대 55% 할인", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
+    {"tag": "D-2 팝업 · 12/31까지", "tone": "gold", "title": "플레이인더박스 포켓몬·가챠 팝업", "line": "성수 연무장길 · 포켓몬 30주년 굿즈·랜덤박스·가챠 · 예약 없이 바로, 매일 10:30~20:30", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
+    {"tag": "D-6 정규 6집 · 1/4 발매", "tone": "soon", "title": "아이유 정규 6집 'Unknown Person'", "line": "타이틀곡 'Good girl recipe' · 12곡 전곡 단독 작사 · 1/7 White Blackberry MV · 월드투어 1/16 방콕 시작", "url": "https://gamebebe.tistory.com/pages/music-calendar-2027"},
+    {"tag": "~2/1까지", "tone": "soon", "title": "기묘한 이야기 10주년 팝업", "line": "성수 렉트 커먼즈 · 1층 스타코트 몰 카페는 자유 입장 · 2층 스토어는 FAVY 예약 또는 현장 대기 · 스탬프 4개면 포토카드", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
 ]
 
 
@@ -2344,7 +2350,7 @@ EVENTS = {
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
     "mh_outlanders_s1": ("2026-12-25", "2027-02-18", "시즌 1 개막", False),
     "epic_alien_isolation": ("2026-12-29", "2026-12-30", "에픽 무료", False),
-    "epic_monument3": ("2026-12-28", "2026-12-29", "에픽 무료", False),
+    "odinq_prereg": ("2026-12-29", "2027-01-26", "사전예약", False),
     "pubg_christmas_dinner": ("2026-12-24", "2026-12-31", "배그 크리스마스 디너", False),
     "lostark_showcase": ("2026-12-23", "", "신들의 전쟁 업데이트", False),
     "wuwa_40": ("2026-12-22", "2027-02-02", "4.0 업데이트", False),
@@ -2418,7 +2424,7 @@ KEYWORDS = {
     "mh_outlanders_s1": "몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
     "nikke_new_year": "승리의여신 니케 신년방송 새해특별방송 니케쿠폰 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 도로시갓데스 도로시 갓데스 픽업 FAIRYTALESEND 애장품 레이드러시 시프트업 레벨인피니트",
     "epic_alien_isolation": "에픽 무료게임 에이리언 아이솔레이션 AlienIsolation 에일리언 에이리언아이솔레이션 공포게임 서바이벌호러 우주정거장 세바스토폴 크리에이티브어셈블리 세가 SEGA 한국어미지원 미스터리게임 에픽게임즈",
-    "epic_monument3": "에픽 무료게임 모뉴먼트밸리3 MonumentValley3 모뉴먼트 밸리 퍼즐게임 착시건축 ustwo games ustwo게임즈 배조종 한국어지원 미스터리게임 에픽게임즈", 
+    "odinq_prereg": "오딘Q 오딘Q 사전예약 오딘Q: 발키리스콜 발키리스콜 오딘Q 출시일 오딘Q 보상 오딘Q 캐릭터명 선점 캐릭터명선점 카카오게임즈 라이온하트 라이온하트 스튜디오 라이온하트스튜디오 신작 MMORPG 사전예약 1월 26일",
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
     "hsr_48": "스타레일 붕괴 엘렌 아스트라야오 젠레스",
@@ -2524,7 +2530,7 @@ PLATFORMS = {
     "mh_outlanders_s1": ["mobile"],
     "nikke_new_year": ["pc", "mobile"],
     "epic_alien_isolation": ["pc"],
-    "epic_monument3": ["pc"],
+    "odinq_prereg": ["mobile", "pc"],
     "lostark_showcase": ["pc"],
     "wuwa_40": ["pc", "mobile"],
     "hsr_48": ["pc", "mobile"],
@@ -2600,7 +2606,7 @@ COMPANY = {
     "mh_outlanders_s1": ("개발·서비스", "티미 스튜디오 그룹(TiMi Studio Group) · 가레나(Garena) · CAPCOM 라이선스"),
     "nikke_new_year": ("개발·서비스", "시프트업(SHIFT UP) · 레벨인피니트"),
     "epic_alien_isolation": ("개발·배급", "Creative Assembly · SEGA"),
-    "epic_monument3": ("개발·배급", "ustwo games"),
+    "odinq_prereg": ("개발·서비스", "라이온하트 스튜디오(LIONHEART STUDIO) · 카카오게임즈"),
     "pubg_christmas_dinner": ("개발·배급", "크래프톤(KRAFTON) · PUBG: 배틀그라운드"),
     "lostark_showcase": ("개발·배급", "스마일게이트 RPG"),
     "wuwa_40": ("개발·배급", "쿠로게임즈(Kuro Games)"),
@@ -2689,7 +2695,7 @@ BLOG_LINK = {
     "mh_outlanders_s1": (BLOG + "60", "몬스터헌터 아웃랜더스 시즌 1 글 보기 →"),
     "nikke_new_year": (BLOG + "62", "니케 신년 방송 쿠폰·도로시 픽업 글 보기 →"),
     "epic_alien_isolation": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
-    "epic_monument3": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
+    "odinq_prereg": (BLOG + "68", "오딘Q 사전예약 글 보기 →"),
     # 게임 업데이트 소식 허브
     "lostark_showcase": (BLOG + "43", "로스트아크 쇼케이스 글 보기 →"),
     "wuwa_40": (BLOG + "45", "명조 4.0 사전 다운로드 글 보기 →"),
@@ -2805,7 +2811,6 @@ TRAILERS = {
     "epic_free": "0VV4ioVUtcU",
     # v38 (2026-12-25): 공식 채널 '몬스터헌터 아웃랜더스'(@MHO_KR) 모험가 소개 | 유미아 (oEmbed·200 확인)
     "mh_outlanders_s1": "eKHz42rbJBg",
-    # epic_monument3(Monument Valley 3)는 공식 예고편 영상 미확인 — 12/28 11일차 교체 시점 trailerUrl 없음
     "sll_winter": "X7gW4FUWH0Y",
     "goblin_drama": "QKo8j4QQFfc",
     "signal_drama": "LVNFVj6j-ms",
