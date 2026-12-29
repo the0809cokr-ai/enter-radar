@@ -1018,7 +1018,7 @@
   <div class="header-top">
     <div class="brand">
       <h1 class="brand-title">핫작<span class="brand-dot"></span></h1>
-      <span class="brand-date">2026.12.29 LIVE</span>
+      <span class="brand-date">2026.12.30 LIVE</span>
     </div>
     <button class="fav-toggle" id="favFilterBtn" type="button" aria-pressed="false">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3c-1-.8-7.5-5.4-7.5-10.3A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.8c0 4.9-6.5 9.5-7.5 10.3Z"/></svg>
@@ -1057,7 +1057,7 @@
 <section class="pick-section" id="pickSection" aria-label="오늘의 픽">
   <div class="pick-head">
     <h2 class="pick-title">오늘의 픽<span class="pick-sub">매일 자동 선정</span></h2>
-    <span class="brand-date" id="pickDate">12.29 TUE</span>
+    <span class="brand-date" id="pickDate">12.30 WED</span>
   </div>
   <div class="pick-row" id="pickRow"></div>
   <div class="pick-dots" id="pickDots" role="tablist" aria-label="오늘의 픽 더 보기" hidden></div>
@@ -1165,6 +1165,7 @@ const POSTER_SVG = {
   unbeatable: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#151235"/><circle cx="668" cy="112" r="158" fill="#C4B5FD" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C4B5FD" opacity="0.09"/><g transform="translate(612,206)"><circle r="124" fill="none" stroke="#C4B5FD" stroke-width="10" opacity="0.35"/><path d="M-112 8 H-74 L-52 -46 L-24 52 L4 -34 L28 22 L48 8 H112" fill="none" stroke="#C4B5FD" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 -70 L52 -100 L78 -70" fill="none" stroke="#C4B5FD" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 74 L52 104 L78 74" fill="none" stroke="#C4B5FD" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-70" cy="-82" r="15" fill="#C4B5FD"/><path d="M-55 -82 V-124 L-20 -112 V-64" fill="none" stroke="#C4B5FD" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-34" cy="-64" r="15" fill="#C4B5FD"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">언비터블</text><text x="66" y="336" fill="#C4B5FD" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 미지원</text></svg>`,
   monument3: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#161338"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><circle r="124" fill="none" stroke="#A5B4FC" stroke-width="10" opacity="0.35"/><path d="M-92 74 H-28 V20 H28 V-34 H92" fill="none" stroke="#A5B4FC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M-70 74 V48 H-40" fill="none" stroke="#A5B4FC" stroke-width="7" opacity="0.6"/><path d="M28 -68 a34 34 0 1 0 34 34 a26 26 0 1 1 -34 -34 z" fill="#A5B4FC" opacity="0.9"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">모뉴먼트 밸리 3</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 자막</text></svg>`,
   alienisolation: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#161338"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><circle r="124" fill="none" stroke="#A5B4FC" stroke-width="10" opacity="0.35"/><rect x="-130" y="-84" width="260" height="168" rx="20" fill="none" stroke="#A5B4FC" stroke-width="10"/><path d="M-130 -24 H130 M-130 44 H130" stroke="#A5B4FC" stroke-width="6" opacity="0.45"/><path d="M-64 84 q-54 -22 -46 -92 q4 -34 34 -28" fill="none" stroke="#A5B4FC" stroke-width="9" stroke-linecap="round"/><path d="M52 -84 v100 q0 26 -22 34" fill="none" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/><circle cx="52" cy="-92" r="14" fill="#A5B4FC"/><path d="M74 -56 L132 4 L74 44 Z" fill="#A5B4FC" opacity="0.22"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">에이리언: 아이솔레이션</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 미지원</text></svg>`,
+  survivalists: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#161338"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><circle r="124" fill="none" stroke="#A5B4FC" stroke-width="10" opacity="0.35"/><path d="M-104 92 H104" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/><path d="M34 92 V-8" stroke="#A5B4FC" stroke-width="12" stroke-linecap="round"/><path d="M34 -8 q-54 -42 -104 -12 q42 6 54 22 M34 -8 q54 -42 104 -12 q-42 6 -54 22 M34 -8 q-30 -62 -84 -60 q32 28 40 52 M34 -8 q30 -62 84 -60 q-32 28 -40 52" fill="none" stroke="#A5B4FC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M-44 92 q-16 -36 6 -62 q10 20 24 0 q18 28 4 62 z" fill="#A5B4FC" opacity="0.9"/><circle cx="-92" cy="50" r="12" fill="#A5B4FC" opacity="0.7"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">더 서바이벌리스트</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 지원</text></svg>`,
   mhoutlanders: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1B1436"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><circle r="132" fill="#A5B4FC" opacity="0.10"/><path d="M-130 92 L-40 -22 L-4 30 L40 -52 L132 92 Z" fill="none" stroke="#A5B4FC" stroke-width="11" stroke-linejoin="round"/><path d="M-40 -22 L-26 4 L-14 -10 L-2 18 L9 -2 L20 24" fill="none" stroke="#A5B4FC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="104" rx="112" ry="14" fill="#A5B4FC" opacity="0.35"/><circle cx="80" cy="-86" r="17" fill="#A5B4FC" opacity="0.9"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">몬스터헌터 아웃랜더스</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">시즌 1 개막 · 12/25 05:00</text></svg>`,
   pubgxmas: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#161236"/><circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/><g transform="translate(612,206)"><path d="M-110 -58 A110 110 0 0 1 110 -58 Z" fill="none" stroke="#A5B4FC" stroke-width="12"/><path d="M-56 -114 Q0 -134 56 -114" fill="none" stroke="#A5B4FC" stroke-width="7" opacity="0.6"/><path d="M0 -116 V-26 M-56 -104 L0 -26 M56 -104 L0 -26" stroke="#A5B4FC" stroke-width="5" opacity="0.5"/><rect x="-46" y="-22" width="92" height="80" rx="10" fill="none" stroke="#A5B4FC" stroke-width="12"/><path d="M-46 4 H46 M0 -22 V58" stroke="#A5B4FC" stroke-width="8" opacity="0.8"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">크리스마스 디너</text><text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">12/24 11시~31일 · 룰렛 5,000 G코인</text></svg>`,
   gift_drama: `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#0B132B"/><circle cx="668" cy="112" r="158" fill="#C7D2FE" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#C7D2FE" opacity="0.09"/><g transform="translate(612,206)"><circle r="96" fill="none" stroke="#C7D2FE" stroke-width="12"/><path d="M-58 -76 q34 38 0 76 q-34 38 0 76" fill="none" stroke="#C7D2FE" stroke-width="8" opacity="0.75"/><path d="M58 -76 q-34 38 0 76 q34 38 0 76" fill="none" stroke="#C7D2FE" stroke-width="8" opacity="0.75"/></g><text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">기프트</text><text x="66" y="336" fill="#C7D2FE" font-size="19" font-weight="700" font-family="sans-serif">tvN 토일 · 12부작</text></svg>`,
@@ -1197,33 +1198,33 @@ const DEFAULT_COVER = `<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/
 
 let ITEMS = [
   {
-    id: "epic_alien_isolation",
+    id: "epic_survivalists",
     cat: "game",
     catLabel: "🎮 게임",
     era: "new",
-    imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/epic_alien_isolation.jpg?v=3",
-    svg: "alienisolation",
+    imageUrl: "https://the0809cokr-ai.github.io/enter-radar/images/epic_survivalists.jpg",
+    svg: "survivalists",
     rating: "4.8",
-    tier: "🎁 24시간만 무료 · 한국어 미지원",
-    badges: [{ text: "12/29 01:00 공개", cls: "badge-hot" }, { text: "스팀 93% 매우 긍정적", cls: "badge-free" }],
-    title: "에픽 무료 — 에이리언: 아이솔레이션, 12월 30일 새벽 1시까지 (43,000원→0원)",
-    hook: "우주 정거장 잠입 서바이벌 호러 · 스팀 93% 매우 긍정적 · 메타크리틱 81점 · 43,000원 → 0원 · 한국어 공식 미지원(유저 한글패치)",
+    tier: "🎁 24시간만 무료 · 한국어 지원",
+    badges: [{ text: "12/30 01:00 공개", cls: "badge-hot" }, { text: "한국어 지원", cls: "badge-free" }],
+    title: "에픽 무료 — 더 서바이벌리스트, 12월 31일 새벽 1시까지 (26,000원→0원)",
+    hook: "무인도 생존 샌드박스 · 원숭이 길들이기 · 최대 4인 온라인 협동 · 26,000원 → 0원 · 한국어 지원",
     place: "에픽게임즈 스토어 (PC · 윈도우 · 스팀)",
-    scheduleTag: "12/29 01:00 ~ 12/30 01:00 · 24시간",
+    scheduleTag: "12/30 01:00 ~ 12/31 01:00 · 24시간",
     meta1Label: "무료 기간",
-    meta1Val: "2026-12-29 01:00 ~ 12-30 01:00 (KST)",
+    meta1Val: "2026-12-30 01:00 ~ 12-31 01:00 (KST)",
     meta2Label: "다음 무료",
-    meta2Val: "12/30 01:00 '미스터리 게임 14'",
+    meta2Val: "12/31 01:00 '미스터리 게임 15'",
     meta3Label: "정가/평점",
-    meta3Val: "에픽 43,000원(해외 $39.99) → 0원 · 스팀 93% 매우 긍정적 · 메타크리틱 81점",
+    meta3Val: "에픽 26,000원(해외 $24.99) → 0원 · 스팀 76% 긍정적(8,181개) · 메타크리틱 69점",
     meta4Label: "개발·배급",
-    meta4Val: "Creative Assembly · SEGA",
-    story: "2014년 나온 SF 서바이벌 호러. 외딴 우주 정거장 '세바스토폴'에 남은 기록을 찾으러 간 주인공이 숨을 곳도 마음대로 없는 외계 생명체에게 쫓겨요. 한국어는 공식 지원되지 않아요(영어 등 9개 언어, 유저 한글패치 존재).",
-    desc: "연말 하루씩 바뀌는 에픽 무료 게임, 12월 29일 새벽 1시부터 24시간 동안은 'Alien: Isolation'(에이리언: 아이솔레이션)이에요. Creative Assembly가 개발하고 SEGA가 배급한 2014년작 SF 서바이벌 호러로, 외딴 우주 정거장 '세바스토폴'을 무대로 해요. 무기보다 숨고 도망치는 1인칭 잠입 공포 게임이고, 움직임을 읽는 적에게 쫓기는 긴장감이 핵심이에요. 한국 에픽 스토어에서 정상적으로 받을 수 있지만 한국어는 공식 지원하지 않아요(영어·프랑스어·독일어 등 9개 언어 지원, 유저 한글패치 존재). 에픽 정가는 43,000원(해외 $39.99)인데, 에픽게임즈 스토어에서 12월 30일 새벽 1시까지 100% 할인 0원이에요. 스팀 사용자 평가는 93% 매우 긍정적이고 메타크리틱은 81점이에요. 받아 두면 영구 소장이에요. 다음 무료작은 12월 30일 새벽 1시에 열리는 '미스터리 게임 14'예요.",
-    keywords: "에픽 무료게임 에이리언 아이솔레이션 AlienIsolation 에일리언 에이리언아이솔레이션 공포게임 서바이벌호러 우주정거장 세바스토폴 크리에이티브어셈블리 세가 SEGA 한국어미지원 미스터리게임 에픽게임즈",
+    meta4Val: "Team17",
+    story: "2020년 10월 나온 무인도 생존 샌드박스. 표류한 섬에서 자원을 캐고 요리하고 기지를 세우며, 원숭이를 길들여 일을 맡기고 최대 4인 온라인 협동으로 함께 살아남아요. 한국어 화면·자막을 공식 지원해요.",
+    desc: "연말 하루씩 바뀌는 에픽 무료 게임, 12월 30일 새벽 1시부터 24시간 동안은 'The Survivalists'(더 서바이벌리스트)예요. Team17이 개발·배급한 2020년작 무인도 생존 샌드박스로, 표류한 섬에서 채집·제작·건설을 하며 원숭이를 길들여 부리는 게 핵심이에요. 최대 4인 온라인 협동을 지원하고, 한국어 화면과 자막을 공식 지원해요. 한국 에픽 스토어에서 정상적으로 받을 수 있고 에픽 정가는 26,000원(해외 $24.99)인데, 12월 31일 새벽 1시까지 100% 할인 0원이에요. 스팀 사용자 평가는 76% 긍정적(8,181개)이고 메타크리틱은 69점이에요. 받아 두면 영구 소장이에요. 다음 무료작은 12월 31일 새벽 1시에 열리는 '미스터리 게임 15'예요.",
+    keywords: "에픽 무료게임 더 서바이벌리스트 TheSurvivalists The Survivalists 팀17 Team17 무인도 생존 샌드박스 원숭이 길들이기 협동게임 4인협동 한국어지원 미스터리게임15 에픽게임즈",
     platform: ["pc"],
-    eventDate: "2026-12-29",
-    eventEnd: "2026-12-30",
+    eventDate: "2026-12-30",
+    eventEnd: "2026-12-31",
     eventLabel: "에픽 무료",
     eventOpen: false,
     blogUrl: "https://gamebebe.tistory.com/41",
@@ -3549,9 +3550,8 @@ let ITEMS = [
     keywords: "메이플 메이플스토리 350 울티마 챌린저스",
     platform: ["pc"],
     eventDate: "2026-12-17",
-    eventEnd: "2026-12-30",
     eventLabel: "겨울 업데이트",
-    eventOpen: false,
+    eventOpen: true,
     blogUrl: "https://gamebebe.tistory.com/35",
     trailerUrl: "https://www.youtube.com/watch?v=1ddYR2UQtZ8",
     blogCta: "메이플 점검 글 보기 →",
@@ -5063,11 +5063,11 @@ const BADGE_CLASS = { hot: "badge-hot", classic: "badge-classic", free: "badge-f
    - 원격 data.picks 가 내려오면 같은 작품의 큐레이션 문구만 다듬어 쓰고, 지난 날짜 픽은 버린다.
    - 아래 PICKS 는 날짜가 있는 항목이 하나도 없을 때를 위한 예전 수동 픽 폴백. */
 const PICKS = [
-  { tag: "12/30 01시 마감", tone: "hot", title: "에픽 무료 에이리언: 아이솔레이션", line: "우주 정거장 잠입 공포 · 스팀 93% 매우 긍정적 · 43,000원 → 0원 · 한국어 미지원 · 24시간", url: "https://gamebebe.tistory.com/41" },
-  { tag: "오늘 11시 사전예약", tone: "hot", title: "오딘Q 사전예약", line: "보상 6종(길들인 말·캐시 호각 선택 상자·골드 50만·강화석 2종·골드 던전 충전권) · 2027-01-26 한·대·일 동시 출시 · 1/12 쇼케이스 · 1/14 캐릭터명 선점", url: "https://gamebebe.tistory.com/68" },
-  { tag: "D-1 팝업 · 12/30까지", tone: "hot", title: "디즈니 × 딘토 팝업", line: "여의도 더현대 서울 · 올라프·위니 더 푸 두 구역 포토존·테스터존 · 팝업 한정 최대 55% 할인", url: "https://gamebebe.tistory.com/pages/collab-popup-calendar" },
-  { tag: "D-2 팝업 · 12/31까지", tone: "gold", title: "플레이인더박스 포켓몬·가챠 팝업", line: "성수 연무장길 · 포켓몬 30주년 굿즈·랜덤박스·가챠 · 예약 없이 바로, 매일 10:30~20:30", url: "https://gamebebe.tistory.com/pages/collab-popup-calendar" },
-  { tag: "D-6 정규 6집 · 1/4 발매", tone: "soon", title: "아이유 정규 6집 'Unknown Person'", line: "타이틀곡 'Good girl recipe' · 12곡 전곡 단독 작사·무피처링 · 음원 1/4 18시·실물 1/5 · MV 1/7 0시", url: "https://gamebebe.tistory.com/71" },
+  { tag: "12/31 01시 마감", tone: "hot", title: "에픽 무료 더 서바이벌리스트", line: "무인도 생존 샌드박스 · 원숭이 길들이기 · 최대 4인 협동 · 26,000원 → 0원 · 한국어 지원 · 24시간", url: "https://gamebebe.tistory.com/41" },
+  { tag: "~1/26까지 사전예약", tone: "hot", title: "오딘Q 사전예약", line: "보상 6종(길들인 말·캐시 호각 선택 상자·골드 50만·강화석 2종·골드 던전 충전권) · 2027-01-26 한·대·일 동시 출시 · 1/12 쇼케이스 · 1/14 캐릭터명 선점", url: "https://gamebebe.tistory.com/68" },
+  { tag: "오늘 12/30 마감", tone: "hot", title: "디즈니 × 딘토 팝업", line: "여의도 더현대 서울 · 올라프·위니 더 푸 두 구역 포토존·테스터존 · 팝업 한정 최대 55% 할인", url: "https://gamebebe.tistory.com/pages/collab-popup-calendar" },
+  { tag: "D-1 팝업 · 12/31까지", tone: "gold", title: "플레이인더박스 포켓몬·가챠 팝업", line: "성수 연무장길 · 포켓몬 30주년 굿즈·랜덤박스·가챠 · 예약 없이 바로, 매일 10:30~20:30", url: "https://gamebebe.tistory.com/pages/collab-popup-calendar" },
+  { tag: "D-5 정규 6집 · 1/4 발매", tone: "soon", title: "아이유 정규 6집 'Unknown Person'", line: "타이틀곡 'Good girl recipe' · 12곡 전곡 단독 작사·무피처링 · 음원 1/4 18시·실물 1/5 · MV 1/7 0시", url: "https://gamebebe.tistory.com/71" },
   { tag: "~2/1까지", tone: "soon", title: "기묘한 이야기 10주년 팝업", line: "성수 렉트 커먼즈 · 1층 스타코트 몰 카페는 자유 입장 · 2층 스토어는 FAVY 예약 또는 현장 대기 · 스탬프 4개면 포토카드", url: "https://gamebebe.tistory.com/pages/collab-popup-calendar" }
 ];
 const PICK_LIMIT = 6;

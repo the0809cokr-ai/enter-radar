@@ -19,9 +19,18 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-29T18:25:00+09:00"
-VERSION = 57
+UPDATED_AT = "2026-12-30T01:05:00+09:00"
+VERSION = 58
 
+# v58 (2026-12-30 01:05): 에픽 홀리데이 세일 13일차 무료 게임 The Survivalists(더 서바이벌리스트, 12/30 01:00~12/31 01:00 KST) —
+#   종료된 12일차 epic_alien_isolation(에이리언: 아이솔레이션) 삭제(items·EVENTS·KEYWORDS·PLATFORMS·COMPANY·BLOG_LINK·IMAGE_QUERY, 이미지 파일 제거),
+#   항목 id epic_survivalists를 ITEMS[0] 맨 앞에 추가(새 썸네일 docs/images/epic_survivalists.jpg 800×450 JPEG · 글자·로고·UI 없는 오리지널 시네마틱 무인도 야영지 일러스트), svg·POSTERS "survivalists" 신설.
+#   한국 스토어 정상 무료·한국어 화면·자막 공식 지원, 에픽 정가 26,000원(해외 $24.99) → 0원, 스팀 76% 긍정적(8,181개)·메타크리틱 69점,
+#   Team17, 2020-10-09 출시, 최대 4인 온라인 협동, 원숭이 길들이기·무인도 생존 샌드박스. 다음 무료 '미스터리 게임 15'(12/31 01:00).
+#   오늘의 픽 12.30 기준 갱신(1 에픽 무료 더 서바이벌리스트 → 2 오딘Q 사전예약 → 3 디즈니 × 딘토 팝업(오늘 마감) → 4 플레이인더박스 포켓몬·가챠 팝업 → 5 아이유 정규 6집 → 6 기묘한 이야기 10주년 팝업).
+#   maple_winter EVENTS 정정(쇼케이스 선물 마감 12/30이 아니라 '겨울 업데이트' 자체는 진행 중 → 2026-12-17 ~ 종료일 없음 · eventOpen True) —
+#   12/30 기준 computeDailyPicks 1순위 disney_dinto_yeouido(오늘 마감 100) → 2순위 epic_survivalists(오늘 시작 96) → 3순위 angels_egg(96) 확인.
+#   앱 버전(latest_app_version_code 21·1.2.17) 유지 — APK/AAB 빌드·업로드 없음.
 # v57 (2026-12-29 18:25): 오늘 17:13 공개된 오후 글 /77 「2027년 1월 개봉 영화 — 1일 뽀로로, 6일 와일드우드·13일 쥬만지」를 항목 id jan_2027_movies(movie · 2027-01-01~01-27 · 1/1 뽀로로·1/6 5편·1/13 6편·1/20 약사의 혼잣말·1/21 브레드이발소·1/27 광야시대)로 ITEMS[2](오딘Q 아래·4파트 앞)에 추가.
 #   새 썸네일 docs/images/jan_2027_movies.jpg = downloads/gamebebe-dec29-31/2026-12-29-pm-movie-jan2027-800.jpg(800×450 JPEG, /77 대표 이미지 복사). blogUrl=BLOG+77, 이벤트 2027-01-01~01-27(1월 개봉 영화·eventOpen), 정보 기준 KOBIS·KMDb 2026-12-28.
 #   오늘의 픽·앱 버전(21·1.2.17) 유지 — APK/AAB 빌드 없음.
@@ -147,7 +156,7 @@ LATEST_APP_UPDATE_NOTE = "화이트+일렉트릭 인디고 플랫 디자인 전�
 IMG_BASE = "https://the0809cokr-ai.github.io/enter-radar/images/"
 # 썸네일을 나중에 교체한 항목은 웹뷰·이미지 캐시를 피하려고 쿼리를 붙인다.
 IMAGE_QUERY = {k: "?v=3" for k in (
-    "gwangju_pokemon_fossil", "lol_season3_end", "netflix_jan_2027", "epic_alien_isolation",
+    "gwangju_pokemon_fossil", "lol_season3_end", "netflix_jan_2027",
 )}
 IMAGE_QUERY.update({k: "?v=2" for k in (
     "black_desert", "drama_heoking", "music_drive_bol4", "music_rain_paulkim", "music_rain_younha",
@@ -378,6 +387,15 @@ def art(kind, a):
             f'<path d="M52 -84 v100 q0 26 -22 34" fill="none" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
             f'<circle cx="52" cy="-92" r="14" fill="{a}"/>'
             f'<path d="M74 -56 L132 4 L74 44 Z" fill="{a}" opacity="0.22"/></g>'
+        ),
+        "survivalists": (
+            f'<g transform="translate(612,206)">'
+            f'<circle r="124" fill="none" stroke="{a}" stroke-width="10" opacity="0.35"/>'
+            f'<path d="M-104 92 H104" stroke="{a}" stroke-width="10" stroke-linecap="round"/>'
+            f'<path d="M34 92 V-8" stroke="{a}" stroke-width="12" stroke-linecap="round"/>'
+            f'<path d="M34 -8 q-54 -42 -104 -12 q42 6 54 22 M34 -8 q54 -42 104 -12 q-42 6 -54 22 M34 -8 q-30 -62 -84 -60 q32 28 40 52 M34 -8 q30 -62 84 -60 q-32 28 -40 52" fill="none" stroke="{a}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M-44 92 q-16 -36 6 -62 q10 20 24 0 q18 28 4 62 z" fill="{a}" opacity="0.9"/>'
+            f'<circle cx="-92" cy="50" r="12" fill="{a}" opacity="0.7"/></g>'
         ),
         "outlanders": (
             f'<g transform="translate(612,206)">'
@@ -676,6 +694,19 @@ POSTERS = {
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">에이리언: 아이솔레이션</text>'
         '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 미지원</text></svg>'
     ),
+    "survivalists": (
+        '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#161338"/>'
+        '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
+        '<g transform="translate(612,206)">'
+        '<circle r="124" fill="none" stroke="#A5B4FC" stroke-width="10" opacity="0.35"/>'
+        '<path d="M-104 92 H104" stroke="#A5B4FC" stroke-width="10" stroke-linecap="round"/>'
+        '<path d="M34 92 V-8" stroke="#A5B4FC" stroke-width="12" stroke-linecap="round"/>'
+        '<path d="M34 -8 q-54 -42 -104 -12 q42 6 54 22 M34 -8 q54 -42 104 -12 q-42 6 -54 22 M34 -8 q-30 -62 -84 -60 q32 28 40 52 M34 -8 q30 -62 84 -60 q-32 28 -40 52" fill="none" stroke="#A5B4FC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<path d="M-44 92 q-16 -36 6 -62 q10 20 24 0 q18 28 4 62 z" fill="#A5B4FC" opacity="0.9"/>'
+        '<circle cx="-92" cy="50" r="12" fill="#A5B4FC" opacity="0.7"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">더 서바이벌리스트</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 지원</text></svg>'
+    ),
     "mhoutlanders": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1B1436"/>'
         '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
@@ -937,21 +968,21 @@ def item(**kw):
 
 ITEMS = [
     item(
-        id="epic_alien_isolation", cat="game", catLabel="🎮 게임", era="new",
-        svg="alienisolation", rating="4.8", tier="🎁 24시간만 무료 · 한국어 미지원",
-        badges=[{"text": "12/29 01:00 공개", "cls": "hot"}, {"text": "스팀 93% 매우 긍정적", "cls": "free"}],
-        title="에픽 무료 — 에이리언: 아이솔레이션, 12월 30일 새벽 1시까지 (43,000원→0원)",
-        hook="우주 정거장 잠입 서바이벌 호러 · 스팀 93% 매우 긍정적 · 메타크리틱 81점 · 43,000원 → 0원 · 한국어 공식 미지원(유저 한글패치)",
+        id="epic_survivalists", cat="game", catLabel="🎮 게임", era="new",
+        svg="survivalists", rating="4.8", tier="🎁 24시간만 무료 · 한국어 지원",
+        badges=[{"text": "12/30 01:00 공개", "cls": "hot"}, {"text": "한국어 지원", "cls": "free"}],
+        title="에픽 무료 — 더 서바이벌리스트, 12월 31일 새벽 1시까지 (26,000원→0원)",
+        hook="무인도 생존 샌드박스 · 원숭이 길들이기 · 최대 4인 온라인 협동 · 26,000원 → 0원 · 한국어 지원",
         place="에픽게임즈 스토어 (PC · 윈도우 · 스팀)",
-        scheduleTag="12/29 01:00 ~ 12/30 01:00 · 24시간",
+        scheduleTag="12/30 01:00 ~ 12/31 01:00 · 24시간",
         platform=["pc"],
-        meta1Label="무료 기간", meta1Val="2026-12-29 01:00 ~ 12-30 01:00 (KST)",
-        meta2Label="다음 무료", meta2Val="12/30 01:00 '미스터리 게임 14'",
-        meta3Label="정가/평점", meta3Val="에픽 43,000원(해외 $39.99) → 0원 · 스팀 93% 매우 긍정적 · 메타크리틱 81점",
-        meta4Label="개발·배급", meta4Val="Creative Assembly · SEGA",
-        story="2014년 나온 SF 서바이벌 호러. 외딴 우주 정거장 '세바스토폴'에 남은 기록을 찾으러 간 주인공이 숨을 곳도 마음대로 없는 외계 생명체에게 쫓겨요. 한국어는 공식 지원되지 않아요(영어 등 9개 언어, 유저 한글패치 존재).",
-        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 29일 새벽 1시부터 24시간 동안은 'Alien: Isolation'(에이리언: 아이솔레이션)이에요. Creative Assembly가 개발하고 SEGA가 배급한 2014년작 SF 서바이벌 호러로, 외딴 우주 정거장 '세바스토폴'을 무대로 해요. 무기보다 숨고 도망치는 1인칭 잠입 공포 게임이고, 움직임을 읽는 적에게 쫓기는 긴장감이 핵심이에요. 한국 에픽 스토어에서 정상적으로 받을 수 있지만 한국어는 공식 지원하지 않아요(영어·프랑스어·독일어 등 9개 언어 지원, 유저 한글패치 존재). 에픽 정가는 43,000원(해외 $39.99)인데, 에픽게임즈 스토어에서 12월 30일 새벽 1시까지 100% 할인 0원이에요. 스팀 사용자 평가는 93% 매우 긍정적이고 메타크리틱은 81점이에요. 받아 두면 영구 소장이에요. 다음 무료작은 12월 30일 새벽 1시에 열리는 '미스터리 게임 14'예요.",
-        keywords="에픽 무료게임 에이리언 아이솔레이션 AlienIsolation 에일리언 에이리언아이솔레이션 공포게임 서바이벌호러 우주정거장 세바스토폴 크리에이티브어셈블리 세가 SEGA 한국어미지원 미스터리게임 에픽게임즈",
+        meta1Label="무료 기간", meta1Val="2026-12-30 01:00 ~ 12-31 01:00 (KST)",
+        meta2Label="다음 무료", meta2Val="12/31 01:00 '미스터리 게임 15'",
+        meta3Label="정가/평점", meta3Val="에픽 26,000원(해외 $24.99) → 0원 · 스팀 76% 긍정적(8,181개) · 메타크리틱 69점",
+        meta4Label="개발·배급", meta4Val="Team17",
+        story="2020년 10월 나온 무인도 생존 샌드박스. 표류한 섬에서 자원을 캐고 요리하고 기지를 세우며, 원숭이를 길들여 일을 맡기고 최대 4인 온라인 협동으로 함께 살아남아요. 한국어 화면·자막을 공식 지원해요.",
+        desc="연말 하루씩 바뀌는 에픽 무료 게임, 12월 30일 새벽 1시부터 24시간 동안은 'The Survivalists'(더 서바이벌리스트)예요. Team17이 개발·배급한 2020년작 무인도 생존 샌드박스로, 표류한 섬에서 채집·제작·건설을 하며 원숭이를 길들여 부리는 게 핵심이에요. 최대 4인 온라인 협동을 지원하고, 한국어 화면과 자막을 공식 지원해요. 한국 에픽 스토어에서 정상적으로 받을 수 있고 에픽 정가는 26,000원(해외 $24.99)인데, 12월 31일 새벽 1시까지 100% 할인 0원이에요. 스팀 사용자 평가는 76% 긍정적(8,181개)이고 메타크리틱은 69점이에요. 받아 두면 영구 소장이에요. 다음 무료작은 12월 31일 새벽 1시에 열리는 '미스터리 게임 15'예요.",
+        keywords="에픽 무료게임 더 서바이벌리스트 TheSurvivalists The Survivalists 팀17 Team17 무인도 생존 샌드박스 원숭이 길들이기 협동게임 4인협동 한국어지원 미스터리게임15 에픽게임즈",
         blogUrl=BLOG + "41",
     ),
     item(
@@ -2363,11 +2394,11 @@ ITEMS = [
 ]
 
 PICKS = [
-    {"tag": "12/30 01시 마감", "tone": "hot", "title": "에픽 무료 에이리언: 아이솔레이션", "line": "우주 정거장 잠입 공포 · 스팀 93% 매우 긍정적 · 43,000원 → 0원 · 한국어 미지원 · 24시간", "url": BLOG + "41"},
-    {"tag": "오늘 11시 사전예약", "tone": "hot", "title": "오딘Q 사전예약", "line": "보상 6종(길들인 말·캐시 호각 선택 상자·골드 50만·강화석 2종·골드 던전 충전권) · 2027-01-26 한·대·일 동시 출시 · 1/12 쇼케이스 · 1/14 캐릭터명 선점", "url": BLOG + "68"},
-    {"tag": "D-1 팝업 · 12/30까지", "tone": "hot", "title": "디즈니 × 딘토 팝업", "line": "여의도 더현대 서울 · 올라프·위니 더 푸 두 구역 포토존·테스터존 · 팝업 한정 최대 55% 할인", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
-    {"tag": "D-2 팝업 · 12/31까지", "tone": "gold", "title": "플레이인더박스 포켓몬·가챠 팝업", "line": "성수 연무장길 · 포켓몬 30주년 굿즈·랜덤박스·가챠 · 예약 없이 바로, 매일 10:30~20:30", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
-    {"tag": "D-6 정규 6집 · 1/4 발매", "tone": "soon", "title": "아이유 정규 6집 'Unknown Person'", "line": "타이틀곡 'Good girl recipe' · 12곡 전곡 단독 작사·무피처링 · 음원 1/4 18시·실물 1/5 · MV 1/7 0시", "url": BLOG + "71"},
+    {"tag": "12/31 01시 마감", "tone": "hot", "title": "에픽 무료 더 서바이벌리스트", "line": "무인도 생존 샌드박스 · 원숭이 길들이기 · 최대 4인 협동 · 26,000원 → 0원 · 한국어 지원 · 24시간", "url": BLOG + "41"},
+    {"tag": "~1/26까지 사전예약", "tone": "hot", "title": "오딘Q 사전예약", "line": "보상 6종(길들인 말·캐시 호각 선택 상자·골드 50만·강화석 2종·골드 던전 충전권) · 2027-01-26 한·대·일 동시 출시 · 1/12 쇼케이스 · 1/14 캐릭터명 선점", "url": BLOG + "68"},
+    {"tag": "오늘 12/30 마감", "tone": "hot", "title": "디즈니 × 딘토 팝업", "line": "여의도 더현대 서울 · 올라프·위니 더 푸 두 구역 포토존·테스터존 · 팝업 한정 최대 55% 할인", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
+    {"tag": "D-1 팝업 · 12/31까지", "tone": "gold", "title": "플레이인더박스 포켓몬·가챠 팝업", "line": "성수 연무장길 · 포켓몬 30주년 굿즈·랜덤박스·가챠 · 예약 없이 바로, 매일 10:30~20:30", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
+    {"tag": "D-5 정규 6집 · 1/4 발매", "tone": "soon", "title": "아이유 정규 6집 'Unknown Person'", "line": "타이틀곡 'Good girl recipe' · 12곡 전곡 단독 작사·무피처링 · 음원 1/4 18시·실물 1/5 · MV 1/7 0시", "url": BLOG + "71"},
     {"tag": "~2/1까지", "tone": "soon", "title": "기묘한 이야기 10주년 팝업", "line": "성수 렉트 커먼즈 · 1층 스타코트 몰 카페는 자유 입장 · 2층 스토어는 FAVY 예약 또는 현장 대기 · 스탬프 4개면 포토카드", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
 ]
 
@@ -2387,10 +2418,10 @@ EVENTS = {
     "kratea": ("2026-12-21", "", "크라테야 개방", True),
     "genshin_73": ("2026-12-16", "2027-01-05", "전반 기원", False),
     "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
-    "maple_winter": ("2026-12-17", "2026-12-30", "겨울 업데이트", False),
+    "maple_winter": ("2026-12-17", "", "겨울 업데이트", True),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
     "mh_outlanders_s1": ("2026-12-25", "2027-02-18", "시즌 1 개막", False),
-    "epic_alien_isolation": ("2026-12-29", "2026-12-30", "에픽 무료", False),
+    "epic_survivalists": ("2026-12-30", "2026-12-31", "에픽 무료", False),
     "odinq_prereg": ("2026-12-29", "2027-01-26", "사전예약", False),
     "gukjesijang2": ("2027-01-27", "", "극장 개봉", True),
     "pubg_christmas_dinner": ("2026-12-24", "2026-12-31", "배그 크리스마스 디너", False),
@@ -2466,7 +2497,7 @@ KEYWORDS = {
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
     "mh_outlanders_s1": "몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
     "nikke_new_year": "승리의여신 니케 신년방송 새해특별방송 니케쿠폰 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 도로시갓데스 도로시 갓데스 픽업 FAIRYTALESEND 애장품 레이드러시 시프트업 레벨인피니트",
-    "epic_alien_isolation": "에픽 무료게임 에이리언 아이솔레이션 AlienIsolation 에일리언 에이리언아이솔레이션 공포게임 서바이벌호러 우주정거장 세바스토폴 크리에이티브어셈블리 세가 SEGA 한국어미지원 미스터리게임 에픽게임즈",
+    "epic_survivalists": "에픽 무료게임 더 서바이벌리스트 TheSurvivalists The Survivalists 팀17 Team17 무인도 생존 샌드박스 원숭이 길들이기 협동게임 4인협동 한국어지원 미스터리게임15 에픽게임즈",
     "odinq_prereg": "오딘Q 오딘Q 사전예약 오딘Q: 발키리스콜 발키리스콜 오딘Q 출시일 오딘Q 보상 오딘Q 캐릭터명 선점 캐릭터명선점 카카오게임즈 라이온하트 라이온하트 스튜디오 라이온하트스튜디오 신작 MMORPG 사전예약 1월 26일",
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
@@ -2574,7 +2605,7 @@ PLATFORMS = {
     "epic_free": ["pc"],
     "mh_outlanders_s1": ["mobile"],
     "nikke_new_year": ["pc", "mobile"],
-    "epic_alien_isolation": ["pc"],
+    "epic_survivalists": ["pc"],
     "odinq_prereg": ["mobile", "pc"],
     "gukjesijang2": ["theater"],
     "lostark_showcase": ["pc"],
@@ -2652,7 +2683,7 @@ COMPANY = {
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
     "mh_outlanders_s1": ("개발·서비스", "티미 스튜디오 그룹(TiMi Studio Group) · 가레나(Garena) · CAPCOM 라이선스"),
     "nikke_new_year": ("개발·서비스", "시프트업(SHIFT UP) · 레벨인피니트"),
-    "epic_alien_isolation": ("개발·배급", "Creative Assembly · SEGA"),
+    "epic_survivalists": ("개발·배급", "Team17"),
     "odinq_prereg": ("개발·서비스", "라이온하트 스튜디오(LIONHEART STUDIO) · 카카오게임즈"),
     "gukjesijang2": ("제작·배급", "CJ ENM · CJ ENM STUDIOS · JK FILM (감독 윤제균)"),
     "pubg_christmas_dinner": ("개발·배급", "크래프톤(KRAFTON) · PUBG: 배틀그라운드"),
@@ -2742,7 +2773,7 @@ BLOG_LINK = {
     "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
     "mh_outlanders_s1": (BLOG + "60", "몬스터헌터 아웃랜더스 시즌 1 글 보기 →"),
     "nikke_new_year": (BLOG + "62", "니케 신년 방송 쿠폰·도로시 픽업 글 보기 →"),
-    "epic_alien_isolation": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
+    "epic_survivalists": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "odinq_prereg": (BLOG + "68", "오딘Q 사전예약 글 보기 →"),
     "drama_uiwon": (BLOG + "69", "의원님이 보우하사 글 보기 →"),
     "gukjesijang2": (BLOG + "70", "국제시장2 개봉일 글 보기 →"),
