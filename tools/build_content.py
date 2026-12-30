@@ -19,9 +19,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-30T01:05:00+09:00"
-VERSION = 58
+UPDATED_AT = "2026-12-30T11:25:00+09:00"
+VERSION = 59
 
+# v59 (2026-12-30 11:25): 오늘 11:06 공개한 오전 게임 글 /78 「소녀전선2 2주년 쿠폰 18종 — 12월 30일 18시 59분 마감」을 항목 id gfl2_2nd_coupon(items[0] 최상단 · 새 썸네일 docs/images/gfl2_2nd_coupon.jpg = 12/30 오전 대표 이미지 800×450 JPEG 복사)로 즉시 반영.
+#   maple_winter 경고 수정 — eventEnd "2026-12-17" · eventOpen False로 내려 오늘의 픽에서 완전히 제외(앱에 설치된 v1.2.17 내장값의 eventEnd 2026-12-30이 원격 eventEnd "" 때문에 되살아나 "오늘 겨울 업데이트" 100점 1순위로 뜨던 버그).
+#   epic_survivalists eventEnd "2026-12-30"(오늘 밤 1시 마감 → 오늘 마감 100점), 12/30 기준 computeDailyPicks 최상위: 디즈니×딘토 팝업(100·오늘 마감·toStart -6) → 에픽 무료 더 서바이벌리스트(100) → 소녀전선2 2주년 쿠폰(100) → 천사의 알(96) → 1월 개봉 영화(74) → 아이유(53). 앱 버전(21·1.2.17) 유지 — APK/AAB 빌드 없음.
 # v58 (2026-12-30 01:05): 에픽 홀리데이 세일 13일차 무료 게임 The Survivalists(더 서바이벌리스트, 12/30 01:00~12/31 01:00 KST) —
 #   종료된 12일차 epic_alien_isolation(에이리언: 아이솔레이션) 삭제(items·EVENTS·KEYWORDS·PLATFORMS·COMPANY·BLOG_LINK·IMAGE_QUERY, 이미지 파일 제거),
 #   항목 id epic_survivalists를 ITEMS[0] 맨 앞에 추가(새 썸네일 docs/images/epic_survivalists.jpg 800×450 JPEG · 글자·로고·UI 없는 오리지널 시네마틱 무인도 야영지 일러스트), svg·POSTERS "survivalists" 신설.
@@ -967,6 +970,24 @@ def item(**kw):
 
 
 ITEMS = [
+    item(
+        id="gfl2_2nd_coupon", cat="game", catLabel="🎮 게임", era="new",
+        rating="4.8", tier="🎁 오늘 18:59 마감 · 교환 코드 18종",
+        badges=[{"text": "오늘 18:59 마감", "cls": "hot"}, {"text": "코드 18종 · 샤드 400", "cls": "free"}],
+        title="소녀전선2 2주년 쿠폰 18종 — 12월 30일 18시 59분 마감",
+        hook="2주년 교환 코드 18종 · 전부 12/30 18:59 마감 · 방송 코드 3종이면 샤드 400·골드·보고·도면 1만 · 로비 톱니바퀴 → 설정 → 교환 코드",
+        place="소녀전선2: 망명 (모바일 · PC) · 하오플레이 서버",
+        scheduleTag="교환 코드 마감 12/30 18:59 · 일리온 포위전·축하 선물도 같은 시각 · 재화 교환만 1/6 18:59",
+        platform=["mobile", "pc"],
+        meta1Label="마감", meta1Val="2026-12-30(수) 18:59 (코드 18종 공통)",
+        meta2Label="코드 수", meta2Val="18종 (공식 X @EXILIUMKR 12/28 총정리)",
+        meta3Label="입력 경로", meta3Val="로비 좌하단 톱니바퀴 → 설정 → 교환 코드 (계정당 1회)",
+        meta4Label="대표 보상", meta4Val="방송 코드 3종 = 샤드 400 · 골드·전장 보고·해석 도면 각 1만",
+        story="2주년을 맞은 소녀전선2: 망명의 교환 코드 18종. 공식 X가 12월 28일 총정리한 코드가 전부 12월 30일 18시 59분에 끝나요. 방송 코드 3종만 넣어도 샤드 400개와 골드·전장 보고·해석 도면 각 1만 개가 우편함으로 들어와요.",
+        desc="소녀전선2 2주년 교환 코드 18종은 2026년 12월 30일(수) 18시 59분에 한꺼번에 끝나요. 공식 X(@EXILIUMKR)가 12월 28일 올린 총정리 게시물 기준이고, 방송 코드 3종(BBRSTP86ES·T8AKFT8KCY·3FW7K69JXR)을 다 넣으면 샤드 400개와 사르디스 골드·전장 보고·해석 도면 각 1만 개가 쌓여요. 나머지 코드는 골드·보고·도면 2,222개씩이 대부분이고, 일부는 샤드 22~99개예요. 입력은 로비 왼쪽 아래 톱니바퀴 → 설정 → 교환 코드, 계정당 1회이고 대소문자를 구분해요. 일리온 포위전과 메이링의 축하 선물·축제의 시간도 같은 시각에 닫히고, 이벤트 재화 교환만 1월 6일 18시 59분까지 열려 있어요. 한국은 하오플레이 서버예요.",
+        keywords="소녀전선2 소녀전선2 쿠폰 소녀전선2 2주년 쿠폰 소녀전선2 망명 교환 코드 리딤코드 2주년쿠폰 일리온 포위전 하오플레이 12월 30일 쿠폰 BBRSTP86ES",
+        blogUrl=BLOG + "78",
+    ),
     item(
         id="epic_survivalists", cat="game", catLabel="🎮 게임", era="new",
         svg="survivalists", rating="4.8", tier="🎁 24시간만 무료 · 한국어 지원",
@@ -2394,7 +2415,8 @@ ITEMS = [
 ]
 
 PICKS = [
-    {"tag": "12/31 01시 마감", "tone": "hot", "title": "에픽 무료 더 서바이벌리스트", "line": "무인도 생존 샌드박스 · 원숭이 길들이기 · 최대 4인 협동 · 26,000원 → 0원 · 한국어 지원 · 24시간", "url": BLOG + "41"},
+    {"tag": "오늘 18:59 마감", "tone": "hot", "title": "소녀전선2 2주년 쿠폰 18종", "line": "교환 코드 18종 전부 12/30 18:59 마감 · 방송 코드 3종이면 샤드 400·골드·보고·도면 1만 · 로비 톱니바퀴 → 설정 → 교환 코드", "url": BLOG + "78"},
+    {"tag": "오늘 밤 1시 마감", "tone": "hot", "title": "에픽 무료 더 서바이벌리스트", "line": "무인도 생존 샌드박스 · 원숭이 길들이기 · 최대 4인 협동 · 26,000원 → 0원 · 한국어 지원 · 24시간", "url": BLOG + "41"},
     {"tag": "~1/26까지 사전예약", "tone": "hot", "title": "오딘Q 사전예약", "line": "보상 6종(길들인 말·캐시 호각 선택 상자·골드 50만·강화석 2종·골드 던전 충전권) · 2027-01-26 한·대·일 동시 출시 · 1/12 쇼케이스 · 1/14 캐릭터명 선점", "url": BLOG + "68"},
     {"tag": "오늘 12/30 마감", "tone": "hot", "title": "디즈니 × 딘토 팝업", "line": "여의도 더현대 서울 · 올라프·위니 더 푸 두 구역 포토존·테스터존 · 팝업 한정 최대 55% 할인", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
     {"tag": "D-1 팝업 · 12/31까지", "tone": "gold", "title": "플레이인더박스 포켓몬·가챠 팝업", "line": "성수 연무장길 · 포켓몬 30주년 굿즈·랜덤박스·가챠 · 예약 없이 바로, 매일 10:30~20:30", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
@@ -2418,10 +2440,11 @@ EVENTS = {
     "kratea": ("2026-12-21", "", "크라테야 개방", True),
     "genshin_73": ("2026-12-16", "2027-01-05", "전반 기원", False),
     "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
-    "maple_winter": ("2026-12-17", "", "겨울 업데이트", True),
+    "maple_winter": ("2026-12-17", "2026-12-17", "겨울 업데이트", False),
+    "gfl2_2nd_coupon": ("2026-12-30", "2026-12-30", "2주년 쿠폰 마감", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
     "mh_outlanders_s1": ("2026-12-25", "2027-02-18", "시즌 1 개막", False),
-    "epic_survivalists": ("2026-12-30", "2026-12-31", "에픽 무료", False),
+    "epic_survivalists": ("2026-12-30", "2026-12-30", "에픽 무료", False),
     "odinq_prereg": ("2026-12-29", "2027-01-26", "사전예약", False),
     "gukjesijang2": ("2027-01-27", "", "극장 개봉", True),
     "pubg_christmas_dinner": ("2026-12-24", "2026-12-31", "배그 크리스마스 디너", False),
@@ -2497,6 +2520,7 @@ KEYWORDS = {
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
     "mh_outlanders_s1": "몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
     "nikke_new_year": "승리의여신 니케 신년방송 새해특별방송 니케쿠폰 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 도로시갓데스 도로시 갓데스 픽업 FAIRYTALESEND 애장품 레이드러시 시프트업 레벨인피니트",
+    "gfl2_2nd_coupon": "소녀전선2 소녀전선2쿠폰 소녀전선2 2주년 쿠폰 소녀전선2 망명 교환 코드 리딤코드 2주년쿠폰 일리온포위전 하오플레이 12월30일 쿠폰 BBRSTP86ES",
     "epic_survivalists": "에픽 무료게임 더 서바이벌리스트 TheSurvivalists The Survivalists 팀17 Team17 무인도 생존 샌드박스 원숭이 길들이기 협동게임 4인협동 한국어지원 미스터리게임15 에픽게임즈",
     "odinq_prereg": "오딘Q 오딘Q 사전예약 오딘Q: 발키리스콜 발키리스콜 오딘Q 출시일 오딘Q 보상 오딘Q 캐릭터명 선점 캐릭터명선점 카카오게임즈 라이온하트 라이온하트 스튜디오 라이온하트스튜디오 신작 MMORPG 사전예약 1월 26일",
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
@@ -2605,6 +2629,7 @@ PLATFORMS = {
     "epic_free": ["pc"],
     "mh_outlanders_s1": ["mobile"],
     "nikke_new_year": ["pc", "mobile"],
+    "gfl2_2nd_coupon": ["mobile", "pc"],
     "epic_survivalists": ["pc"],
     "odinq_prereg": ["mobile", "pc"],
     "gukjesijang2": ["theater"],
@@ -2683,6 +2708,7 @@ COMPANY = {
     "epic_free": ("운영", "밸브(Valve) · 스팀 스토어"),
     "mh_outlanders_s1": ("개발·서비스", "티미 스튜디오 그룹(TiMi Studio Group) · 가레나(Garena) · CAPCOM 라이선스"),
     "nikke_new_year": ("개발·서비스", "시프트업(SHIFT UP) · 레벨인피니트"),
+    "gfl2_2nd_coupon": ("개발·배급", "MICA Team · 하오플레이(HaoPlay) · 한국 서비스"),
     "epic_survivalists": ("개발·배급", "Team17"),
     "odinq_prereg": ("개발·서비스", "라이온하트 스튜디오(LIONHEART STUDIO) · 카카오게임즈"),
     "gukjesijang2": ("제작·배급", "CJ ENM · CJ ENM STUDIOS · JK FILM (감독 윤제균)"),
@@ -2773,6 +2799,7 @@ BLOG_LINK = {
     "epic_free": (BLOG + "41", "스팀 겨울세일 글 보기 →"),
     "mh_outlanders_s1": (BLOG + "60", "몬스터헌터 아웃랜더스 시즌 1 글 보기 →"),
     "nikke_new_year": (BLOG + "62", "니케 신년 방송 쿠폰·도로시 픽업 글 보기 →"),
+    "gfl2_2nd_coupon": (BLOG + "78", "소녀전선2 2주년 쿠폰 글 보기 →"),
     "epic_survivalists": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "odinq_prereg": (BLOG + "68", "오딘Q 사전예약 글 보기 →"),
     "drama_uiwon": (BLOG + "69", "의원님이 보우하사 글 보기 →"),
