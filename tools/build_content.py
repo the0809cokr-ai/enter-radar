@@ -19,9 +19,15 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-31T12:05:00+09:00"
-VERSION = 63
+UPDATED_AT = "2027-01-01T01:10:00+09:00"
+VERSION = 64
 
+# v64 (2027-01-01 01:10): 에픽 홀리데이 세일 15일차(마지막 주간) 무료 게임 PAYDAY 3(페이데이 3, 2027-01-01 01:00~2027-01-08 01:00 KST) —
+#   종료된 14일차 epic_another_crab(어나더 크랩스 트레저) 완전 삭제(items·EVENTS·KEYWORDS·PLATFORMS·COMPANY·BLOG_LINK, docs/images/epic_another_crab.jpg 제거),
+#   항목 id epic_payday3을 ITEMS[0] 맨 앞에 추가(새 썸네일 docs/images/epic_payday3.jpg 800×450 JPEG · 글자·로고·캐릭터 없는 오리지널 밤 금고 하이스트 일러스트), svg·POSTERS "payday3" 신설.
+#   Starbreeze Entertainment · 2023-09-21 출시 · 1~4인 협동 하이스트 FPS · 에픽 정가 32,300원 → 0원(스팀 정가 30,400원·지금 -50% 15,200원·역대 최저 9,120원),
+#   스팀 47% 복합적(52,146개)·한국어 32% 대체로 부정적(1,201개)·메타크리틱 66점(유저 3.5) · 한국어 화면·자막 공식 지원(음성 미지원) · eventEnd 2027-01-08 · eventEndTime 01:00.
+#   PICKS 첫 항목을 에픽 무료 페이데이 3로 교체, EVENTS·KEYWORDS·PLATFORMS·COMPANY·BLOG_LINK 갱신. 앱 버전(21·1.2.17) 유지 — APK/AAB 빌드 없음.
 # v63 (2026-12-31 12:05): ① nikke_new_year 최신화 — 12/31 11:00~18:00 점검, 점검 후 FAIRY TALE'S END·레이드 러시·챔피언 아레나 시즌 5, 1/1 00:00~1/22 04:59 도로시 : 갓데스·스노우 화이트 : 헤비암즈 재모집, 신년 스텝업(4단계 31회) · 선택 확정 9종 · BONUS RECRUIT 1,400Pt, 최대 115회 모집, 교환 코드 5종 1/27까지. ② black_desert 최신화 — 12/31 23:59 마감 쿠폰 9종(LIGHTUPNIGHT2026·AWAKENINGAGENT·LOSTCHAPTER·BEYONDTHEVEIL·TOMORROWUNFOLDS·WHISPERSWITHIN·FACEWHATREMAINS·THEBALLISCOMING·FINALCOUNTDOWN), eventEndTime 23:59, 남은 쿠폰(26PlayersChoice·RADIANTADVENTURE 등) 안내. ③ 두 항목을 ITEMS 맨 앞으로 이동(오늘 기준 활성 최신순), EVENTS·KEYWORDS·COUPON_CODES 갱신. 앱 버전(21·1.2.17) 유지 — APK/AAB 빌드 없음.
 # v62 (2026-12-31 05:10): 93건 전수 점검 — ① story(상단 박스: 어떤 작품·한 줄 판단·위트) ↔ desc(하단 본문: 보상·조건·주의점·일정) 역할 분리, 중복 0 ② 스펙 나열식·설명서 말투 제거(사람 말투·연결어미) ③ 상대 날짜 0 ④ gfl2_2nd_coupon·disney_dinto_yeouido 등 마감 지난 항목 정리 + eventEndTime(18:59·11:00) 도입 ⑤ 카테고리별 라벨(보상·조건 한눈에 / 행사·입장 안내 / 곡·공연 포인트 …) ⑥ 근거 없는 rating 별점 데이터 전부 제거 ⑦ couponCodes 필드(소녀전선2·니케·검은사막·로스트아크) — 앱 상세 원탭 복사 버튼용.
 # v61 (2026-12-31 04:35): 에픽 홀리데이 세일 14일차 무료 게임 Another Crab's Treasure(어나더 크랩스 트레저, 12/31 01:00~2027-01-01 01:00 KST) —
@@ -400,14 +406,15 @@ def art(kind, a):
             f'<circle cx="52" cy="-92" r="14" fill="{a}"/>'
             f'<path d="M74 -56 L132 4 L74 44 Z" fill="{a}" opacity="0.22"/></g>'
         ),
-        "anothercrab": (
+        "payday3": (
             f'<g transform="translate(612,206)">'
             f'<circle r="124" fill="none" stroke="{a}" stroke-width="10" opacity="0.35"/>'
-            f'<path d="M-86 20 a86 86 0 1 1 172 0" fill="{a}" opacity="0.16"/>'
-            f'<path d="M-86 20 a86 86 0 1 1 172 0" fill="none" stroke="{a}" stroke-width="10"/>'
-            f'<path d="M-68 20 l-16 16 M-40 8 l-8 22 M-2 0 v24 M36 8 l8 22 M64 20 l16 16" stroke="{a}" stroke-width="7" stroke-linecap="round" opacity="0.7"/>'
-            f'<path d="M-44 104 q-22 26 -44 12 M-20 118 v30 M-62 72 q-34 4 -44 34 M12 118 v30 M44 104 q22 26 44 12 M62 72 q34 4 44 34" fill="none" stroke="{a}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<circle cx="-26" cy="96" r="9" fill="{a}"/><circle cx="26" cy="96" r="9" fill="{a}"/></g>'
+            f'<circle r="84" fill="{a}" opacity="0.14"/>'
+            f'<circle r="84" fill="none" stroke="{a}" stroke-width="9"/>'
+            f'<circle r="22" fill="{a}"/>'
+            f'<path d="M0 -84 V-22 M0 22 V84 M-84 0 H-22 M22 0 H84 M-59 -59 L-22 -22 M59 59 L22 22 M-59 59 L-22 22 M59 -59 L22 -22" stroke="{a}" stroke-width="8" stroke-linecap="round" opacity="0.75"/>'
+            f'<path d="M-118 96 h52 l10 26 h-72 z" fill="{a}" opacity="0.9"/>'
+            f'<path d="M-104 70 h40 l9 24 h-58 z" fill="{a}" opacity="0.65"/></g>'
         ),
         "outlanders": (
             f'<g transform="translate(612,206)">'
@@ -706,18 +713,19 @@ POSTERS = {
         '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">에이리언: 아이솔레이션</text>'
         '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 미지원</text></svg>'
     ),
-    "anothercrab": (
+    "payday3": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#161338"/>'
         '<circle cx="668" cy="112" r="158" fill="#A5B4FC" opacity="0.12"/><circle cx="150" cy="392" r="128" fill="#A5B4FC" opacity="0.09"/>'
         '<g transform="translate(612,206)">'
         '<circle r="124" fill="none" stroke="#A5B4FC" stroke-width="10" opacity="0.35"/>'
-        '<path d="M-86 20 a86 86 0 1 1 172 0" fill="#A5B4FC" opacity="0.16"/>'
-        '<path d="M-86 20 a86 86 0 1 1 172 0" fill="none" stroke="#A5B4FC" stroke-width="10"/>'
-        '<path d="M-68 20 l-16 16 M-40 8 l-8 22 M-2 0 v24 M36 8 l8 22 M64 20 l16 16" stroke="#A5B4FC" stroke-width="7" stroke-linecap="round" opacity="0.7"/>'
-        '<path d="M-44 104 q-22 26 -44 12 M-20 118 v30 M-62 72 q-34 4 -44 34 M12 118 v30 M44 104 q22 26 44 12 M62 72 q34 4 44 34" fill="none" stroke="#A5B4FC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
-        '<circle cx="-26" cy="96" r="9" fill="#A5B4FC"/><circle cx="26" cy="96" r="9" fill="#A5B4FC"/></g>'
-        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">어나더 크랩스 트레저</text>'
-        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 24시간 · 한국어 지원</text></svg>'
+        '<circle r="84" fill="#A5B4FC" opacity="0.14"/>'
+        '<circle r="84" fill="none" stroke="#A5B4FC" stroke-width="9"/>'
+        '<circle r="22" fill="#A5B4FC"/>'
+        '<path d="M0 -84 V-22 M0 22 V84 M-84 0 H-22 M22 0 H84 M-59 -59 L-22 -22 M59 59 L22 22 M-59 59 L-22 22 M59 -59 L22 -22" stroke="#A5B4FC" stroke-width="8" stroke-linecap="round" opacity="0.75"/>'
+        '<path d="M-118 96 h52 l10 26 h-72 z" fill="#A5B4FC" opacity="0.9"/>'
+        '<path d="M-104 70 h40 l9 24 h-58 z" fill="#A5B4FC" opacity="0.65"/></g>'
+        '<text x="64" y="298" fill="#FFFFFF" font-size="40" font-weight="900" font-family="sans-serif">페이데이 3</text>'
+        '<text x="66" y="336" fill="#A5B4FC" font-size="19" font-weight="700" font-family="sans-serif">에픽 무료 · 7일 · 한국어 지원</text></svg>'
     ),
     "mhoutlanders": (
         '<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg"><rect width="800" height="450" fill="#1B1436"/>'
@@ -980,6 +988,24 @@ def item(**kw):
 
 ITEMS = [
     item(
+        id="epic_payday3", cat="game", catLabel="🎮 게임", era="new",
+        svg="payday3", tier="🎁 1주일 무료 · 한국어 화면·자막",
+        badges=[{"text": "1/1 01:00 공개", "cls": "hot"}, {"text": "한국어 지원", "cls": "free"}],
+        title="에픽 무료 — 페이데이 3, 1월 8일 새벽 1시까지 (32,300원→0원)",
+        hook="1~4인 협동 하이스트 FPS · 2023-09-21 출시 · 32,300원 → 0원 · 스팀 47% 복합적 · 한국어 화면·자막",
+        place="에픽게임즈 스토어 (PC · 윈도우 · 스팀)",
+        scheduleTag="1/1 01:00 ~ 1/8 01:00 · 7일",
+        platform=["pc"],
+        meta1Label="무료 기간", meta1Val="2027-01-01 01:00 ~ 2027-01-08 01:00 (KST)",
+        meta2Label="정가/평가", meta2Val="에픽 32,300원 → 0원 · 스팀 47% 복합적(52,146개) · 메타크리틱 66점",
+        meta3Label="한국어", meta3Val="화면·자막 공식 지원 (음성 미지원)",
+        meta4Label="개발·배급", meta4Val="Starbreeze Entertainment",
+        story="친구 1~4명이 은행과 금고를 터는 하이스트 FPS예요. 그래픽과 협동 긴장감은 괜찮지만, 2026년 12월 스킬 3.0 개편 이후 도전과제 해금이 번거롭고 매칭·튕김 버그가 지적돼 평점은 낮은 편입니다. 정가 32,300원을 내고 살 만한지는 회의적이지만, 0원이면 친구와 한두 판 찍먹하기 충분하죠.",
+        desc="에픽게임즈 스토어 홀리데이 세일의 15일차이자 마지막 무료 게임으로, 1월 1일 새벽 1시부터 1월 8일 새벽 1시까지 7일 동안 한국 에픽 스토어에서 정상 수령할 수 있어요. 에픽 정가 32,300원이 0원으로 내려가고, 스팀 정가 30,400원은 지금 50% 할인한 15,200원, 역대 최저가도 9,120원이라 이번만큼은 0원이 가장 쌉니다. 스팀 전체 평가는 52,146개 중 47%로 '복합적', 한국어 평가는 1,201개 중 32%로 '대체로 부정적'이고 메타크리틱은 66점(유저 3.5)에 그쳤어요. 한국어는 화면과 자막만 공식 지원되고, 음성 더빙은 빠져 있으니 받기 전에 스토어의 지원 언어 표시에서 한 번 더 확인해야 한다. 받아 두면 계정에 영구히 남고, 이 뒤에 열리는 주간 무료 게임은 1월 8일 이후 스토어 공지에서 확인할 수 있다.",
+        keywords="에픽 무료게임 페이데이 3 PAYDAY3 Payday 3 스타브리즈 Starbreeze 하이스트 FPS 1~4인 협동 은행 금고 한국어지원 미스터리게임16 홀리데이세일 에픽게임즈",
+        blogUrl=BLOG + "41",
+    ),
+    item(
         id="nikke_new_year", cat="game", catLabel="🎮 게임", era="new",
         svg="nikke2027", tier="🛠 12/31 11:00~18:00 점검 · 1/1 00:00 픽업",
         badges=[{"text": "12/31 18:00 점검 후 스토리·레이드 러시", "cls": "hot"}, {"text": "1/1 00:00~1/22 04:59 픽업", "cls": "free"}],
@@ -1031,24 +1057,6 @@ ITEMS = [
         desc="코드는 공식 X(@EXILIUMKR)가 12월 28일 올린 총정리 기준으로, 방송 코드 3종(BBRSTP86ES·T8AKFT8KCY·3FW7K69JXR)을 다 넣으면 사르디스 골드·전장 보고·해석 도면 각 1만 개가 우편함에 쌓였어요. 나머지 15종은 골드·보고·도면 2,222개씩이 대부분이고 일부는 샤드 22~99개를 줬으며, 입력은 로비 왼쪽 아래 톱니바퀴 → 설정 → 교환 코드에서 계정당 1회, 대소문자를 구분했죠. 또한 일리온 포위전과 메이링의 축하 선물·축제의 시간도 같은 시각에 닫혔고, 한국 서버는 하오플레이입니다.",
         keywords="소녀전선2 소녀전선2 쿠폰 소녀전선2 2주년 쿠폰 소녀전선2 망명 교환 코드 리딤코드 2주년쿠폰 일리온 포위전 하오플레이 12월 30일 쿠폰 BBRSTP86ES",
         blogUrl=BLOG + "78",
-    ),
-    item(
-        id="epic_another_crab", cat="game", catLabel="🎮 게임", era="new",
-        svg="anothercrab", tier="🎁 24시간만 무료 · 한국어 지원",
-        badges=[{"text": "12/31 01:00 공개", "cls": "hot"}, {"text": "한국어 지원", "cls": "free"}],
-        title="에픽 무료 — 어나더 크랩스 트레저, 1월 1일 새벽 1시까지 (32,000원→0원)",
-        hook="수중 소울라이크 '게크소울' · 빚쟁이에게 뺏긴 등껍데기 · 32,000원 → 0원 · 스팀 93% · 한국어 화면·자막",
-        place="에픽게임즈 스토어 (PC · 윈도우 · 스팀)",
-        scheduleTag="12/31 01:00 ~ 1/1 01:00 · 24시간",
-        platform=["pc"],
-        meta1Label="무료 기간", meta1Val="2026-12-31 01:00 ~ 2027-01-01 01:00 (KST)",
-        meta2Label="다음 무료", meta2Val="1/1 01:00 '미스터리 게임 16' ~ 1/8 01:00 주간 무료",
-        meta3Label="정가/평점", meta3Val="에픽 32,000원 → 0원 · 스팀 93% 매우 긍정적(17,270개) · 메타크리틱 78점",
-        meta4Label="개발·배급", meta4Val="Aggro Crab",
-        story="빚쟁이에게 등껍데기를 뺏긴 소라게 '크릴'이 병뚜껑과 머그컵 같은 바닷속 쓰레기를 껍데기 삼아 싸우는 수중 소울라이크예요. 2024년에 나온 데다 난이도 보조 옵션이 세세해서 소울라이크가 처음인 분도 끝까지 가 볼 만하고, 정밀 점프와 맵 길찾기가 취향이 아니면 살짝 비추천입니다.",
-        desc="연말 내내 하루씩 바뀌는 에픽 무료 게임의 14일차로, 12월 31일 새벽 1시부터 2027년 1월 1일 새벽 1시까지 한국 에픽 스토어에서 정상 수령할 수 있어요. 정가 32,000원짜리가 이 24시간 동안 100% 할인돼 0원으로 내려갔고 받아 두면 영구 소장이죠. 스팀 사용자 평가는 17,270개 중 93%가 긍정적인 '매우 긍정적'이고 메타크리틱 78점이라, 이름값만 해도 지갑에서 32,000원을 아끼는 셈입니다. 다음 무료작은 2027년 1월 1일 새벽 1시에 열려 1월 8일까지 이어지는 '미스터리 게임 16'이에요.",
-        keywords="에픽 무료게임 어나더 크랩스 트레저 AnotherCrabsTreasure Another Crab's Treasure 아그로 크랩 Aggro Crab 게크소울 수중 소울라이크 병뚜껑 껍데기 인디게임 한국어지원 미스터리게임16 에픽게임즈",
-        blogUrl=BLOG + "41",
     ),
     item(
         id="odinq_prereg", cat="game", catLabel="🎮 게임", era="new",
@@ -2426,7 +2434,7 @@ ITEMS = [
 ]
 
 PICKS = [
-    {"tag": "1월 1일 새벽 1시 마감", "tone": "hot", "title": "에픽 무료 어나더 크랩스 트레저", "line": "수중 소울라이크 '게크소울' · 32,000원 → 0원 · 스팀 93% 매우 긍정적 · 한국어 화면·자막 · 24시간", "url": BLOG + "41"},
+    {"tag": "1월 8일 새벽 1시까지", "tone": "hot", "title": "에픽 무료 페이데이 3", "line": "1~4인 협동 하이스트 FPS · 32,300원 → 0원 · 스팀 47% 복합적 · 한국어 화면·자막 · 7일", "url": BLOG + "41"},
     {"tag": "~1/26까지 사전예약", "tone": "hot", "title": "오딘Q 사전예약", "line": "보상 6종(길들인 말·캐시 호각 선택 상자·골드 50만·강화석 2종·골드 던전 충전권) · 2027-01-26 한·대·일 동시 출시 · 1/12 쇼케이스 · 1/14 캐릭터명 선점", "url": BLOG + "68"},
     {"tag": "12/31 마감 · 자유 입장", "tone": "hot", "title": "플레이인더박스 포켓몬·가챠 팝업", "line": "성수 연무장길 · 포켓몬 30주년 굿즈·랜덤박스·가챠 · 예약 없이 바로, 매일 10:30~20:30", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
     {"tag": "12/31 마감", "tone": "hot", "title": "가나디 우체국 팝업", "line": "여의도 더현대 서울 B1 · 네이버 사전예약자 우선 입장 · 예약 없으면 당일 현장 웨이팅", "url": "https://gamebebe.tistory.com/pages/collab-popup-calendar"},
@@ -2456,7 +2464,7 @@ EVENTS = {
     "gfl2_2nd_coupon": ("2026-12-30", "2026-12-30", "2주년 쿠폰 마감", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
     "mh_outlanders_s1": ("2026-12-25", "2027-02-18", "시즌 1 개막", False),
-    "epic_another_crab": ("2026-12-31", "2026-12-31", "에픽 무료", False),
+    "epic_payday3": ("2027-01-01", "2027-01-08", "에픽 무료", False),
     "odinq_prereg": ("2026-12-29", "2027-01-26", "사전예약", False),
     "gukjesijang2": ("2027-01-27", "", "극장 개봉", True),
     "pubg_christmas_dinner": ("2026-12-24", "2026-12-31", "배그 크리스마스 디너", False),
@@ -2533,7 +2541,7 @@ KEYWORDS = {
     "mh_outlanders_s1": "몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
     "nikke_new_year": "승리의여신 니케 신년업데이트 대형업데이트 도로시갓데스 도로시 갓데스 스노우화이트 헤비암즈 재모집 1월1일 픽업 12월31일 점검 FAIRYTALESEND 레이드러시 챔피언아레나 신년스텝업 선택확정모집 BONUSRECRUIT 115회 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 시프트업 레벨인피니트",
     "gfl2_2nd_coupon": "소녀전선2 소녀전선2쿠폰 소녀전선2 2주년 쿠폰 소녀전선2 망명 교환 코드 리딤코드 2주년쿠폰 일리온포위전 하오플레이 12월30일 쿠폰 BBRSTP86ES",
-    "epic_another_crab": "에픽 무료게임 어나더 크랩스 트레저 AnotherCrabsTreasure Another Crab's Treasure 아그로 크랩 Aggro Crab 게크소울 수중 소울라이크 병뚜껑 껍데기 인디게임 한국어지원 미스터리게임16 에픽게임즈",
+    "epic_payday3": "에픽 무료게임 페이데이 3 PAYDAY3 Payday 3 스타브리즈 Starbreeze 하이스트 FPS 1~4인 협동 은행 금고 한국어지원 미스터리게임16 홀리데이세일 에픽게임즈",
     "odinq_prereg": "오딘Q 오딘Q 사전예약 오딘Q: 발키리스콜 발키리스콜 오딘Q 출시일 오딘Q 보상 오딘Q 캐릭터명 선점 캐릭터명선점 카카오게임즈 라이온하트 라이온하트 스튜디오 라이온하트스튜디오 신작 MMORPG 사전예약 1월 26일",
     "lostark_showcase": "로아 로스트아크 신들의전쟁 사전등록 세이크리아 트레이서 샤르니에",
     "wuwa_40": "명조 웨이브 안나 루시엘 사전다운로드 점검 보상 버팔로 산맥 스트라이더",
@@ -2626,6 +2634,7 @@ for _it in ITEMS:
 
 # v62 (2026-12-31): 마감 시각(분 단위) — eventEnd 당일 이 시각이 지나면 종료(지난 일정)로 본다.
 EVENT_END_TIMES = {
+    "epic_payday3": "01:00",
     "gfl2_2nd_coupon": "18:59",
     "pubg_christmas_dinner": "11:00",
     "black_desert": "23:59",
@@ -2661,7 +2670,7 @@ PLATFORMS = {
     "mh_outlanders_s1": ["mobile"],
     "nikke_new_year": ["pc", "mobile"],
     "gfl2_2nd_coupon": ["mobile", "pc"],
-    "epic_another_crab": ["pc"],
+    "epic_payday3": ["pc"],
     "odinq_prereg": ["mobile", "pc"],
     "gukjesijang2": ["theater"],
     "lostark_showcase": ["pc"],
@@ -2740,7 +2749,7 @@ COMPANY = {
     "mh_outlanders_s1": ("개발·서비스", "티미 스튜디오 그룹(TiMi Studio Group) · 가레나(Garena) · CAPCOM 라이선스"),
     "nikke_new_year": ("개발·서비스", "시프트업(SHIFT UP) · 레벨인피니트"),
     "gfl2_2nd_coupon": ("개발·배급", "MICA Team · 하오플레이(HaoPlay) · 한국 서비스"),
-    "epic_another_crab": ("개발·배급", "Aggro Crab"),
+    "epic_payday3": ("개발·배급", "Starbreeze Entertainment"),
     "odinq_prereg": ("개발·서비스", "라이온하트 스튜디오(LIONHEART STUDIO) · 카카오게임즈"),
     "gukjesijang2": ("제작·배급", "CJ ENM · CJ ENM STUDIOS · JK FILM (감독 윤제균)"),
     "pubg_christmas_dinner": ("개발·배급", "크래프톤(KRAFTON) · PUBG: 배틀그라운드"),
@@ -2831,7 +2840,7 @@ BLOG_LINK = {
     "mh_outlanders_s1": (BLOG + "60", "몬스터헌터 아웃랜더스 시즌 1 글 보기 →"),
     "nikke_new_year": (BLOG + "62", "니케 신년 방송 쿠폰·도로시 픽업 글 보기 →"),
     "gfl2_2nd_coupon": (BLOG + "78", "소녀전선2 2주년 쿠폰 글 보기 →"),
-    "epic_another_crab": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
+    "epic_payday3": (BLOG + "41", "에픽 무료 게임 글 보기 →"),
     "odinq_prereg": (BLOG + "68", "오딘Q 사전예약 글 보기 →"),
     "drama_uiwon": (BLOG + "69", "의원님이 보우하사 글 보기 →"),
     "gukjesijang2": (BLOG + "70", "국제시장2 개봉일 글 보기 →"),
