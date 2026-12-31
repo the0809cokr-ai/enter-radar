@@ -19,9 +19,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG = "https://gamebebe.tistory.com/"
-UPDATED_AT = "2026-12-31T05:10:00+09:00"
-VERSION = 62
+UPDATED_AT = "2026-12-31T12:05:00+09:00"
+VERSION = 63
 
+# v63 (2026-12-31 12:05): ① nikke_new_year 최신화 — 12/31 11:00~18:00 점검, 점검 후 FAIRY TALE'S END·레이드 러시·챔피언 아레나 시즌 5, 1/1 00:00~1/22 04:59 도로시 : 갓데스·스노우 화이트 : 헤비암즈 재모집, 신년 스텝업(4단계 31회) · 선택 확정 9종 · BONUS RECRUIT 1,400Pt, 최대 115회 모집, 교환 코드 5종 1/27까지. ② black_desert 최신화 — 12/31 23:59 마감 쿠폰 9종(LIGHTUPNIGHT2026·AWAKENINGAGENT·LOSTCHAPTER·BEYONDTHEVEIL·TOMORROWUNFOLDS·WHISPERSWITHIN·FACEWHATREMAINS·THEBALLISCOMING·FINALCOUNTDOWN), eventEndTime 23:59, 남은 쿠폰(26PlayersChoice·RADIANTADVENTURE 등) 안내. ③ 두 항목을 ITEMS 맨 앞으로 이동(오늘 기준 활성 최신순), EVENTS·KEYWORDS·COUPON_CODES 갱신. 앱 버전(21·1.2.17) 유지 — APK/AAB 빌드 없음.
 # v62 (2026-12-31 05:10): 93건 전수 점검 — ① story(상단 박스: 어떤 작품·한 줄 판단·위트) ↔ desc(하단 본문: 보상·조건·주의점·일정) 역할 분리, 중복 0 ② 스펙 나열식·설명서 말투 제거(사람 말투·연결어미) ③ 상대 날짜 0 ④ gfl2_2nd_coupon·disney_dinto_yeouido 등 마감 지난 항목 정리 + eventEndTime(18:59·11:00) 도입 ⑤ 카테고리별 라벨(보상·조건 한눈에 / 행사·입장 안내 / 곡·공연 포인트 …) ⑥ 근거 없는 rating 별점 데이터 전부 제거 ⑦ couponCodes 필드(소녀전선2·니케·검은사막·로스트아크) — 앱 상세 원탭 복사 버튼용.
 # v61 (2026-12-31 04:35): 에픽 홀리데이 세일 14일차 무료 게임 Another Crab's Treasure(어나더 크랩스 트레저, 12/31 01:00~2027-01-01 01:00 KST) —
 #   종료된 13일차 epic_survivalists(더 서바이벌리스트) 완전 삭제(items·EVENTS·KEYWORDS·PLATFORMS·COMPANY·BLOG_LINK, 이미지 파일 제거),
@@ -979,6 +980,41 @@ def item(**kw):
 
 ITEMS = [
     item(
+        id="nikke_new_year", cat="game", catLabel="🎮 게임", era="new",
+        svg="nikke2027", tier="🛠 12/31 11:00~18:00 점검 · 1/1 00:00 픽업",
+        badges=[{"text": "12/31 18:00 점검 후 스토리·레이드 러시", "cls": "hot"}, {"text": "1/1 00:00~1/22 04:59 픽업", "cls": "free"}],
+        title="승리의 여신: 니케 신년 대형 업데이트 — 도로시 : 갓데스·스노우 화이트 1/1 0시 픽업",
+        hook="12/31 11:00~18:00 점검 · 점검 후 FAIRY TALE'S END·레이드 러시 · 1/1 00:00 도로시 : 갓데스·스노우 화이트 : 헤비암즈 픽업 · 신년 이벤트 합산 최대 115회 모집 · 교환 코드 5종은 1/27까지",
+        place="승리의 여신: 니케 (PC · 모바일) · 교환 코드 blablalink.com/cdk",
+        scheduleTag="12/31 11:00~18:00 점검 · 1/1 00:00~1/22 04:59 픽업 · 12/31 점검 후~1/21 04:59 FAIRY TALE'S END · 12/31~1/28 04:59 레이드 러시 · 교환 코드 1/27 23:59",
+        platform=["pc", "mobile"],
+        meta1Label="점검", meta1Val="2026-12-31 11:00~18:00 (KST) · 종료 후 FAIRY TALE'S END·레이드 러시·챔피언 아레나 시즌 5 개방",
+        meta2Label="신규 픽업", meta2Val="도로시 : 갓데스(필그림 SSR·지원형·수냉·버스트 II·SMG 그레이트풀 오즈) · 스노우 화이트 : 헤비암즈 재모집 · 2027-01-01 00:00~01-22 04:59",
+        meta3Label="신년 모집", meta3Val="스텝업 4단계 31회(쥬얼 합 6,600개 → 2027 신년 SSR 니케 선택 상자) · 선택 확정 9종 · BONUS RECRUIT 최대 14회",
+        meta4Label="교환 코드", meta4Val="DOROTHY2027GIFT·MATIS2027GIFT·EDEN2027GIFT·COUNTERS2027GIFT·GODDESS2027GIFT (5종) · 2027-01-27 23:59까지 · blablalink.com/cdk 또는 인게임 [공지]→[교환 코드]",
+        story="12월 31일 오전 11시부터 오후 6시까지 점검이 잡혀 있고, 끝나는 대로 신년 풀 보이스 스토리와 2026년 솔로 레이드를 정산하는 레이드 러시가 열려요. 새 필그림 SSR '도로시 : 갓데스'와 '스노우 화이트 : 헤비암즈' 재모집은 1월 1일 0시에 출발하며, 신년 이벤트를 합치면 최대 115회 모집 기회가 풀리죠. 해를 넘기기 전에 교환 코드와 클라이언트부터 챙겨 두면 새해 첫 뽑기가 수월하답니다.",
+        desc="도로시 : 갓데스는 지원형·수냉·버스트 II에 SMG '그레이트풀 오즈'를 든 필그림 SSR로, 특수 모집은 2027년 1월 1일 0시부터 1월 22일 오전 4시 59분까지 이어져요. 같은 기간에 화력형·버스트 III·SR '세븐스 드워프 I+II'를 든 스노우 화이트도 재모집을 시작하죠. 두 픽업 모두 SSR 4% 가운데 1%이고 골드 마일리지 200장으로 마일리지 상점에서 확실히 데려올 수 있습니다. 신년 스텝업은 1단계 100쥬얼 1회, 2단계 1,500쥬얼, 3단계 2,000쥬얼, 4단계 3,000쥬얼로 각 10회씩 총 31회이고, 4단계를 마치면 2027 신년 SSR 니케 선택 상자를 주며 필그림·오버스펙·기간 한정은 빠져요. 선택 확정 모집은 홍련·라푼젤·스노우 화이트·하란·이사벨·노아·모더니아·홍련 : 흑영·라피 : 레드 후드 9종 가운데 하나를 10회 모집에서 확정으로 얻고, BONUS RECRUIT는 교환 대상에 목단·마스트 : 로망틱 메이드를 더해 상한이 1,400Pt로 올랐어요. FAIRY TALE'S END는 1월 21일 오전 4시 59분까지이고 STORY II는 1월 7일 5시에 열립니다. 레이드 러시 마감은 1월 28일, 교환 코드 5종은 1월 27일 23시 59분이에요.",
+        keywords="승리의여신 니케 신년업데이트 도로시갓데스 도로시 갓데스 스노우화이트 헤비암즈 재모집 1월1일 픽업 12월31일 점검 FAIRYTALESEND 레이드러시 챔피언아레나 신년스텝업 선택확정모집 BONUSRECRUIT 115회 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 시프트업 레벨인피니트",
+        blogUrl=BLOG + "62",
+    ),
+    item(
+        id="black_desert", cat="game", catLabel="🎮 게임", era="new",
+        svg="blackdesert", tier="⏰ 12/31 23:59 마감 · 쿠폰 9종",
+        badges=[{"text": "12/31 23:59 마감", "cls": "hot"}, {"text": "가방 8칸 확장권·의상 상자", "cls": "free"}],
+        title="검은사막 연말 쿠폰 9종 — 12월 31일 23시 59분 마감 (FINALCOUNTDOWN·LOSTCHAPTER)",
+        hook="12/31 23:59에 9종 동시 만료 · FINALCOUNTDOWN(가방 슬롯 8칸 확장권)·AWAKENINGAGENT(프리미엄 의상 상자)·LIGHTUPNIGHT2026(붉은 말 풍등 10개) 등 · ESC → 모험가 지원센터(F11) → 쿠폰 사용",
+        place="PC · 콘솔 (검은사막) · 쿠폰 입력 ESC → 모험가 지원센터(F11)",
+        scheduleTag="12/31 23:59 마감 9종 · 26PlayersChoice·RADIANTADVENTURE 등은 2027년 1~7월까지",
+        meta1Label="마감", meta1Val="2026-12-31 23:59 (9종 공통) · 지나면 쿠폰 등록도, 웹 창고·편지 보관분도 불가",
+        meta2Label="12/31 만료 9종", meta2Val="LIGHTUPNIGHT2026·AWAKENINGAGENT·LOSTCHAPTER·BEYONDTHEVEIL·TOMORROWUNFOLDS·WHISPERSWITHIN·FACEWHATREMAINS·THEBALLISCOMING·FINALCOUNTDOWN",
+        meta3Label="입력 경로", meta3Val="게임 내 ESC → 모험가 지원센터(F11) → [쿠폰 사용] · 가문당 1회 · 보상은 편지(B)",
+        meta4Label="개발·배급", meta4Val="펄어비스",
+        story="검은사막이 연말 내내 풀어 둔 쿠폰 9종이 12월 31일 밤 11시 59분에 한꺼번에 닫혀요. 가방 칸을 늘려 주는 확장권이나 프리미엄 의상 상자처럼 값어치가 쏠쏠한 물건이 섞여 있어 그냥 넘기기 아깝죠. 3~7일짜리 버프도 가문당 한 번씩은 우편함에 넣어 두면 며칠은 한결 편해집니다.",
+        desc="2026-12-31 23:59 만료 대상은 LIGHTUPNIGHT2026(붉은 말 풍등 10개), AWAKENINGAGENT(감사한 마음의 프리미엄 의상 상자), LOSTCHAPTER(밸류 패키지 7일), BEYONDTHEVEIL(카마실브의 축복 7일), TOMORROWUNFOLDS(그믐달 비전서 7일), WHISPERSWITHIN(크론석의 축복 3일), FACEWHATREMAINS(희미한 어둠 포식의 기원 5개), THEBALLISCOMING(엘리언의 은총 10개), FINALCOUNTDOWN(가방 슬롯 8칸 확장권) 9종이에요. 26PlayersChoice(프리미엄 의상 상자·아이템 획득 증가 주문서 10개·플로린 비법서 10개)는 2027년 7월 21일 23시 59분까지, RADIANTADVENTURE·26ULTIMATEHAMMER·26CALPHEONSCROLL도 2027년 7월 21일 정기점검 전까지라 서두르지 않아도 됩니다. 12주년 코드 함께걸어온열두해감사합니다(크론석 5,000개 등)는 2027년 1월 31일, 26DREAMFERRICA·26FERRICAEMBLEM은 2027년 2월 3일 정기점검 전까지예요. 입력은 ESC → 모험가 지원센터(F11) → [쿠폰 사용]이고 가문당 1회, 10회 연속으로 틀리면 1시간 동안 막히며 보상은 편지(B)로 들어와요.",
+        keywords="검은사막 쿠폰 검은사막 연말 쿠폰 12월 31일 마감 FINALCOUNTDOWN LOSTCHAPTER BEYONDTHEVEIL AWAKENINGAGENT LIGHTUPNIGHT2026 THEBALLISCOMING FACEWHATREMAINS WHISPERSWITHIN TOMORROWUNFOLDS 26PlayersChoice RADIANTADVENTURE 모험가지원센터 펄어비스",
+        blogUrl=BLOG + "30",
+    ),
+    item(
         id="gfl2_2nd_coupon", cat="game", catLabel="🎮 게임", era="new",
         tier="🎁 12/30 18:59 마감 완료 · 교환 코드 18종",
         badges=[{"text": "12/30 18:59 마감 완료", "cls": "hot"}, {"text": "코드 18종 · 샤드 400", "cls": "free"}],
@@ -1166,24 +1202,6 @@ ITEMS = [
         desc="국립광주과학관 기획전시실(1층)에서 2026년 12월 19일부터 2027년 8월 31일까지 열리며, 일본 국립과학박물관과 포켓몬컴퍼니가 함께 기획했어요. 운영 시간은 09:30~18:00이고 하루 5회차(09:30·11:00·13:30·15:00·16:30) 회차당 90분, 관람료는 성인 15,000원·청소년·어린이 10,000원·유아 5,000원이고 본관 자연사관 관람이 포함됐습니다. 전원 사전예약제라 매일 오전 10시에 3주 뒤 관람분이 열리고(12월 28일 월요일은 휴관), 1회 5매까지 만 14세 이상만 예매할 수 있으며 회원가입 없이 휴대폰 인증만 하면 돼요. 체크인은 회차 시작 120분 전부터이고, 온라인은 정가만 팔며 할인은 정문 유인 매표소 현장 발권만 돼요.",
         keywords="광주 포켓몬 화석 박물관 광주 포켓몬 국립광주과학관 포켓몬화석박물관 화석 박물관 특별전 광주 가볼만한곳 견고라스 타르보사우루스 암나이트 암모나이트 2027년 8월31일 사전예약 매일 10시",
         blogUrl=BLOG + "65",
-    ),
-    item(
-        id="nikke_new_year", cat="game", catLabel="🎮 게임", era="new",
-        svg="nikke2027", tier="🎟️ 교환 코드 5종 · 1/27 23:59까지",
-        badges=[{"text": "교환 코드 5종 공개", "cls": "hot"}, {"text": "도로시 : 갓데스 1/1~1/22 픽업", "cls": "free"}],
-        title="승리의 여신: 니케 신년 방송 — 교환 코드 5종·도로시 갓데스 픽업 (1/27까지)",
-        hook="교환 코드 5종 1/27 23:59까지 · 도로시 : 갓데스 1/1 00:00~1/22 04:59 픽업 · FAIRY TALE'S END 12/31~1/21 · 총 115회 이상 모집 · 애장품 4종",
-        place="승리의 여신: 니케 (PC · 모바일) · 교환 코드 blablalink.com/cdk",
-        scheduleTag="교환 코드 5종 1/27 23:59까지 · 도로시 : 갓데스 픽업 1/1 00:00~1/22 04:59 · FAIRY TALE'S END 12/31 점검 후~1/21 04:59 · 겨울 이벤트 12/31 04:59 마감",
-        platform=["pc", "mobile"],
-        meta1Label="교환 코드", meta1Val="DOROTHY2027GIFT·MATIS2027GIFT·EDEN2027GIFT·COUNTERS2027GIFT·GODDESS2027GIFT (5종) · 2027-01-27 23:59까지 · blablalink.com/cdk 또는 인게임 [공지]→[교환 코드]",
-        meta2Label="도로시 : 갓데스 픽업", meta2Val="2027-01-01 00:00 ~ 01-22 04:59 · 필그림 SSR · 지원형·수냉·버스트 II·SMG 그레이트풀 오즈",
-        meta3Label="스토리 이벤트·모집", meta3Val="FAIRY TALE'S END 12/31 점검 후 ~ 2027-01-21 04:59 · 새해 혜택 메일·이벤트 합산 총 115회 이상 모집 기회",
-        meta4Label="개발·서비스", meta4Val="시프트업(SHIFT UP) · 레벨인피니트",
-        story="12월 27일 새해 특별 방송에서 교환 코드 5종과 신규 필그림 SSR '도로시 : 갓데스'가 공개됐어요. 코드는 2027년 1월 27일 23:59까지, 픽업은 1월 1일 0시부터 1월 22일 오전 4시 59분까지라, 니케를 조금이라도 붙잡고 있다면 코드만 먼저 넣어도 고급 모집 티켓 10장이 들어옵니다. 방송에서 대놓고 퍼준 보상이라 진짜 놓치면 억울하죠.",
-        desc="다섯 코드는 DOROTHY2027GIFT·MATIS2027GIFT·EDEN2027GIFT·COUNTERS2027GIFT·GODDESS2027GIFT이고, 각각 고급 모집 티켓 2장씩과 재료를 줘요. 입력은 blablalink.com/cdk나 게임 로비 [공지]→[교환 코드]에서 하면 되고, 새 풀 보이스 스토리 이벤트 FAIRY TALE'S END는 12월 31일 점검 후부터 2027년 1월 21일 04:59까지 이어집니다. '도로시 : 갓데스'는 지원형·수냉·버스트 II·SMG 그레이트풀 오즈이고 한정 코스튬 「승리의 여신」도 같은 기간 코스튬 픽으로 팔며, 새해 혜택 메일과 이벤트를 합쳐 총 115회 이상 모집 기회가 풀렸어요. 애장품 4종(티아·D·리터·율하) 추가와 신규 콜라보 이벤트 퀘스트도 예고됐고, 겨울 이벤트와 키리 모집은 12월 31일에 끝나며 레이드 러시는 12월 31일부터 1월 27일까지 열려요.",
-        keywords="승리의여신 니케 신년방송 새해특별방송 니케쿠폰 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 도로시갓데스 도로시 갓데스 픽업 FAIRYTALESEND 애장품 티아 D 리터 율하 레이드러시 코스튬 승리의여신 시프트업 레벨인피니트",
-        blogUrl=BLOG + "62",
     ),
     item(
         id="harry_potter_drama", cat="drama", catLabel="📺 드라마", era="new",
@@ -2133,21 +2151,6 @@ ITEMS = [
         blogUrl=BLOG + "33",
     ),
     item(
-        id="black_desert", cat="game", catLabel="🎮 게임", era="new",
-        svg="blackdesert", tier="🎮 콘솔 12/24",
-        badges=[{"text": "12/16 PC 업데이트 완료", "cls": "hot"}, {"text": "쿠폰 5종", "cls": "free"}],
-        title="검은사막 — 각성 에이전트 12월 16일 업데이트",
-        hook="혼령낫 든 사신이 PC에 상륙, 쿠폰 5종과 콘솔 12/24",
-        place="PC · 콘솔(12/24)",
-        scheduleTag="12/16 PC 업데이트 · 쿠폰 기한 있음",
-        meta1Label="업데이트", meta1Val="12/16(수) PC · 12/24 콘솔",
-        meta2Label="신규 각성", meta2Val="에이전트 · 혼령낫",
-        meta3Label="쿠폰 5종", meta3Val="~2027-02-03 / 2027-07-21",
-        story="검은 모래와 낫이 만나는 밤. 망자의 혼을 거둬 힘으로 바꾸는 사신이 되어 낫을 휘두르는 근접전과 영혼을 쏘는 원거리를 오가는 각성 에이전트가 12월 16일 정기점검 뒤 PC 본서버에 들어왔어요. 새 클래스를 빨리 키워 보고 싶다면 쿠폰부터 챙겨야 하니, 5종 코드를 넣어 두면 육성 시작이 조금 편해지죠. 다만 크론석 5만 같은 알짜 쿠폰은 2027년 7월 21일까지라 여유가 있습니다.",
-        desc="혼령낫으로 근접·원거리를 오가고, '영혼 강탈' 3중첩에서 최대 생명력과 일부 기술이 강해져요. 콘솔은 12/24 적용됐고, 쿠폰은 5종입니다 — RADIANTADVENTURE(크론석 5만 등, ~2027-07-21), 26FERRICAEMBLEM·26DREAMFERRICA(8세대 페리카·환상 오르피스, ~2027-02-03), 16일 추가된 26CALPHEONSCROLL(위대한 모험의 주문서 10)·26ULTIMATEHAMMER(궁극의 망치 선택 상자 5, 둘 다 ~2027-07-21). ESC → 모험가 지원센터(F11)에서 넣고 편지(B)로 받으세요.",
-        blogUrl=BLOG + "30",
-    ),
-    item(
         id="maple_winter", cat="game", catLabel="🎮 게임", era="new",
         svg="maple", tier="✅ 점검 완료",
         badges=[{"text": "12/17 09:00 업데이트 완료", "cls": "hot"}, {"text": "최고 레벨 350", "cls": "cat"}],
@@ -2443,11 +2446,12 @@ EVENTS = {
     "netflix_jan_2027": ("2027-01-05", "2027-01-27", "넷플릭스 1월 신작", False),
     "gwangju_pokemon_fossil": ("2026-12-19", "2027-08-31", "포켓몬 화석 박물관 특별전", False),
     "lol_season3_end": ("2027-01-06", "2027-01-06", "2026 시즌 3 종료", False),
-    "nikke_new_year": ("2027-01-01", "2027-01-27", "도로시 : 갓데스 픽업·교환 코드", True),
+    "nikke_new_year": ("2026-12-31", "2027-01-27", "신년 업데이트·픽업", True),
+    # (v63) 12/31 점검·업데이트 당일 기준 — 종료일 1/27(교환 코드), 픽업 1/22
     "harry_potter_drama": ("2026-12-25", "", "1·2화 공개 · 매주 월 10시", True),
     "kratea": ("2026-12-21", "", "크라테야 개방", True),
     "genshin_73": ("2026-12-16", "2027-01-05", "전반 기원", False),
-    "black_desert": ("2026-12-24", "", "콘솔 업데이트", False),
+    "black_desert": ("2026-12-25", "2026-12-31", "쿠폰 9종 마감", False),
     "maple_winter": ("2026-12-17", "2026-12-17", "겨울 업데이트", False),
     "gfl2_2nd_coupon": ("2026-12-30", "2026-12-30", "2주년 쿠폰 마감", False),
     "epic_free": ("2026-12-18", "2027-01-05", "스팀 세일", False),
@@ -2523,11 +2527,11 @@ KEYWORDS = {
     "harry_potter_drama": "해리포터 해리포터드라마 해리포터와마법사의돌 해리포터쿠팡플레이 쿠팡플레이 HBO해리포터 해리포터출연진 해리포터드라마공개일 도미닉맥러플린 해리포터자막 해리포터더빙",
     "kratea": "마비노기모바일 크라테야 적염의군주 적색아티팩트 룬다어비스 아에라칸 어스름불 전투력 마도저항",
     "genshin_73": "원신 겐신 아나스타샤 다니카 기원 가챠",
-    "black_desert": "검은사막 각성 에이전트 쿠폰 사신",
+    "black_desert": "검은사막 쿠폰 검은사막 연말 쿠폰 12월 31일 마감 FINALCOUNTDOWN LOSTCHAPTER BEYONDTHEVEIL AWAKENINGAGENT LIGHTUPNIGHT2026 THEBALLISCOMING FACEWHATREMAINS WHISPERSWITHIN TOMORROWUNFOLDS 26PlayersChoice RADIANTADVENTURE 모험가지원센터 펄어비스",
     "maple_winter": "메이플 메이플스토리 350 울티마 챌린저스",
     "epic_free": "스팀 세일 겨울할인 윈터세일 스팀어워드 어워드 투표 할인",
     "mh_outlanders_s1": "몬스터헌터 아웃랜더스 몬헌 아웃랜더스 시즌1 작일의 하늘 창광의 밤 용암 호수 유미아 비트라나 진오우거 루가 에알다 테오 테스카토르 베로다 융정화 융광종",
-    "nikke_new_year": "승리의여신 니케 신년방송 새해특별방송 니케쿠폰 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 도로시갓데스 도로시 갓데스 픽업 FAIRYTALESEND 애장품 레이드러시 시프트업 레벨인피니트",
+    "nikke_new_year": "승리의여신 니케 신년업데이트 대형업데이트 도로시갓데스 도로시 갓데스 스노우화이트 헤비암즈 재모집 1월1일 픽업 12월31일 점검 FAIRYTALESEND 레이드러시 챔피언아레나 신년스텝업 선택확정모집 BONUSRECRUIT 115회 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 시프트업 레벨인피니트",
     "gfl2_2nd_coupon": "소녀전선2 소녀전선2쿠폰 소녀전선2 2주년 쿠폰 소녀전선2 망명 교환 코드 리딤코드 2주년쿠폰 일리온포위전 하오플레이 12월30일 쿠폰 BBRSTP86ES",
     "epic_another_crab": "에픽 무료게임 어나더 크랩스 트레저 AnotherCrabsTreasure Another Crab's Treasure 아그로 크랩 Aggro Crab 게크소울 수중 소울라이크 병뚜껑 껍데기 인디게임 한국어지원 미스터리게임16 에픽게임즈",
     "odinq_prereg": "오딘Q 오딘Q 사전예약 오딘Q: 발키리스콜 발키리스콜 오딘Q 출시일 오딘Q 보상 오딘Q 캐릭터명 선점 캐릭터명선점 카카오게임즈 라이온하트 라이온하트 스튜디오 라이온하트스튜디오 신작 MMORPG 사전예약 1월 26일",
@@ -2624,12 +2628,13 @@ for _it in ITEMS:
 EVENT_END_TIMES = {
     "gfl2_2nd_coupon": "18:59",
     "pubg_christmas_dinner": "11:00",
+    "black_desert": "23:59",
 }
 # v62: 쿠폰·교환 코드 원탭 복사 버튼용 코드 목록(상세 창에만 표시)
 COUPON_CODES = {
     "gfl2_2nd_coupon": ["BBRSTP86ES", "T8AKFT8KCY", "3FW7K69JXR"],
     "nikke_new_year": ["DOROTHY2027GIFT", "MATIS2027GIFT", "EDEN2027GIFT", "COUNTERS2027GIFT", "GODDESS2027GIFT"],
-    "black_desert": ["RADIANTADVENTURE", "26FERRICAEMBLEM", "26DREAMFERRICA", "26CALPHEONSCROLL", "26ULTIMATEHAMMER"],
+    "black_desert": ["FINALCOUNTDOWN", "AWAKENINGAGENT", "LOSTCHAPTER", "BEYONDTHEVEIL", "TOMORROWUNFOLDS", "WHISPERSWITHIN", "FACEWHATREMAINS", "THEBALLISCOMING", "LIGHTUPNIGHT2026"],
     "lostark_showcase": ["26윈터쇼케이스감사선물"],
 }
 for _it in ITEMS:
@@ -2920,7 +2925,7 @@ TRAILERS = {
     "harry_potter_drama": "9lu3luUnlIg",
     "kratea": "m7oR0tqm06k",
     "genshin_73": "QmlpZjYQAak",
-    "black_desert": "FDFNOsLqVbI",
+    # v63: black_desert 항목이 연말 쿠폰 안내로 바뀌어 각성 에이전트 예고편(FDFNOsLqVbI) 연결 해제
     "maple_winter": "1ddYR2UQtZ8",
     "wuwa_40": "lhfmkjzVQ-4",
     "hsr_48": "eYPJqHbbYZM",

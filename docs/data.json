@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T05:10:00+09:00",
-  "version": 62,
+  "updated_at": "2026-12-31T12:05:00+09:00",
+  "version": 63,
   "latest_app_version_code": 21,
   "latest_app_version_name": "1.2.17",
   "latest_app_update_note": "화이트+일렉트릭 인디고 플랫 디자인 전면 개편 · 그라데이션 제거",
@@ -56,6 +56,112 @@
     }
   ],
   "items": [
+    {
+      "cat": "game",
+      "catLabel": "🎮 게임",
+      "era": "new",
+      "tier": "🛠 12/31 11:00~18:00 점검 · 1/1 00:00 픽업",
+      "badges": [
+        {
+          "text": "12/31 18:00 점검 후 스토리·레이드 러시",
+          "cls": "hot"
+        },
+        {
+          "text": "1/1 00:00~1/22 04:59 픽업",
+          "cls": "free"
+        }
+      ],
+      "scheduleTag": "12/31 11:00~18:00 점검 · 1/1 00:00~1/22 04:59 픽업 · 12/31 점검 후~1/21 04:59 FAIRY TALE'S END · 12/31~1/28 04:59 레이드 러시 · 교환 코드 1/27 23:59",
+      "blogUrl": "https://gamebebe.tistory.com/62",
+      "id": "nikke_new_year",
+      "svg": "nikke2027",
+      "title": "승리의 여신: 니케 신년 대형 업데이트 — 도로시 : 갓데스·스노우 화이트 1/1 0시 픽업",
+      "hook": "12/31 11:00~18:00 점검 · 점검 후 FAIRY TALE'S END·레이드 러시 · 1/1 00:00 도로시 : 갓데스·스노우 화이트 : 헤비암즈 픽업 · 신년 이벤트 합산 최대 115회 모집 · 교환 코드 5종은 1/27까지",
+      "place": "승리의 여신: 니케 (PC · 모바일) · 교환 코드 blablalink.com/cdk",
+      "platform": [
+        "pc",
+        "mobile"
+      ],
+      "meta1Label": "점검",
+      "meta1Val": "2026-12-31 11:00~18:00 (KST) · 종료 후 FAIRY TALE'S END·레이드 러시·챔피언 아레나 시즌 5 개방",
+      "meta2Label": "신규 픽업",
+      "meta2Val": "도로시 : 갓데스(필그림 SSR·지원형·수냉·버스트 II·SMG 그레이트풀 오즈) · 스노우 화이트 : 헤비암즈 재모집 · 2027-01-01 00:00~01-22 04:59",
+      "meta3Label": "신년 모집",
+      "meta3Val": "스텝업 4단계 31회(쥬얼 합 6,600개 → 2027 신년 SSR 니케 선택 상자) · 선택 확정 9종 · BONUS RECRUIT 최대 14회",
+      "meta4Label": "개발·서비스",
+      "meta4Val": "시프트업(SHIFT UP) · 레벨인피니트",
+      "story": "12월 31일 오전 11시부터 오후 6시까지 점검이 잡혀 있고, 끝나는 대로 신년 풀 보이스 스토리와 2026년 솔로 레이드를 정산하는 레이드 러시가 열려요. 새 필그림 SSR '도로시 : 갓데스'와 '스노우 화이트 : 헤비암즈' 재모집은 1월 1일 0시에 출발하며, 신년 이벤트를 합치면 최대 115회 모집 기회가 풀리죠. 해를 넘기기 전에 교환 코드와 클라이언트부터 챙겨 두면 새해 첫 뽑기가 수월하답니다.",
+      "desc": "도로시 : 갓데스는 지원형·수냉·버스트 II에 SMG '그레이트풀 오즈'를 든 필그림 SSR로, 특수 모집은 2027년 1월 1일 0시부터 1월 22일 오전 4시 59분까지 이어져요. 같은 기간에 화력형·버스트 III·SR '세븐스 드워프 I+II'를 든 스노우 화이트도 재모집을 시작하죠. 두 픽업 모두 SSR 4% 가운데 1%이고 골드 마일리지 200장으로 마일리지 상점에서 확실히 데려올 수 있습니다. 신년 스텝업은 1단계 100쥬얼 1회, 2단계 1,500쥬얼, 3단계 2,000쥬얼, 4단계 3,000쥬얼로 각 10회씩 총 31회이고, 4단계를 마치면 2027 신년 SSR 니케 선택 상자를 주며 필그림·오버스펙·기간 한정은 빠져요. 선택 확정 모집은 홍련·라푼젤·스노우 화이트·하란·이사벨·노아·모더니아·홍련 : 흑영·라피 : 레드 후드 9종 가운데 하나를 10회 모집에서 확정으로 얻고, BONUS RECRUIT는 교환 대상에 목단·마스트 : 로망틱 메이드를 더해 상한이 1,400Pt로 올랐어요. FAIRY TALE'S END는 1월 21일 오전 4시 59분까지이고 STORY II는 1월 7일 5시에 열립니다. 레이드 러시 마감은 1월 28일, 교환 코드 5종은 1월 27일 23시 59분이에요.",
+      "keywords": "승리의여신 니케 신년업데이트 대형업데이트 도로시갓데스 도로시 갓데스 스노우화이트 헤비암즈 재모집 1월1일 픽업 12월31일 점검 FAIRYTALESEND 레이드러시 챔피언아레나 신년스텝업 선택확정모집 BONUSRECRUIT 115회 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 시프트업 레벨인피니트",
+      "eventDate": "2026-12-31",
+      "eventEnd": "2027-01-27",
+      "eventLabel": "신년 업데이트·픽업",
+      "eventOpen": true,
+      "couponCodes": [
+        "DOROTHY2027GIFT",
+        "MATIS2027GIFT",
+        "EDEN2027GIFT",
+        "COUNTERS2027GIFT",
+        "GODDESS2027GIFT"
+      ],
+      "blogCta": "니케 신년 방송 쿠폰·도로시 픽업 글 보기 →",
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/nikke_new_year.jpg"
+    },
+    {
+      "cat": "game",
+      "catLabel": "🎮 게임",
+      "era": "new",
+      "tier": "⏰ 12/31 23:59 마감 · 쿠폰 9종",
+      "badges": [
+        {
+          "text": "12/31 23:59 마감",
+          "cls": "hot"
+        },
+        {
+          "text": "가방 8칸 확장권·의상 상자",
+          "cls": "free"
+        }
+      ],
+      "scheduleTag": "12/31 23:59 마감 9종 · 26PlayersChoice·RADIANTADVENTURE 등은 2027년 1~7월까지",
+      "blogUrl": "https://gamebebe.tistory.com/30",
+      "id": "black_desert",
+      "svg": "blackdesert",
+      "title": "검은사막 연말 쿠폰 9종 — 12월 31일 23시 59분 마감 (FINALCOUNTDOWN·LOSTCHAPTER)",
+      "hook": "12/31 23:59에 9종 동시 만료 · FINALCOUNTDOWN(가방 슬롯 8칸 확장권)·AWAKENINGAGENT(프리미엄 의상 상자)·LIGHTUPNIGHT2026(붉은 말 풍등 10개) 등 · ESC → 모험가 지원센터(F11) → 쿠폰 사용",
+      "place": "PC · 콘솔 (검은사막) · 쿠폰 입력 ESC → 모험가 지원센터(F11)",
+      "meta1Label": "마감",
+      "meta1Val": "2026-12-31 23:59 (9종 공통) · 지나면 쿠폰 등록도, 웹 창고·편지 보관분도 불가",
+      "meta2Label": "12/31 만료 9종",
+      "meta2Val": "LIGHTUPNIGHT2026·AWAKENINGAGENT·LOSTCHAPTER·BEYONDTHEVEIL·TOMORROWUNFOLDS·WHISPERSWITHIN·FACEWHATREMAINS·THEBALLISCOMING·FINALCOUNTDOWN",
+      "meta3Label": "입력 경로",
+      "meta3Val": "게임 내 ESC → 모험가 지원센터(F11) → [쿠폰 사용] · 가문당 1회 · 보상은 편지(B)",
+      "meta4Label": "개발·배급",
+      "meta4Val": "펄어비스",
+      "story": "검은사막이 연말 내내 풀어 둔 쿠폰 9종이 12월 31일 밤 11시 59분에 한꺼번에 닫혀요. 가방 칸을 늘려 주는 확장권이나 프리미엄 의상 상자처럼 값어치가 쏠쏠한 물건이 섞여 있어 그냥 넘기기 아깝죠. 3~7일짜리 버프도 가문당 한 번씩은 우편함에 넣어 두면 며칠은 한결 편해집니다.",
+      "desc": "2026-12-31 23:59 만료 대상은 LIGHTUPNIGHT2026(붉은 말 풍등 10개), AWAKENINGAGENT(감사한 마음의 프리미엄 의상 상자), LOSTCHAPTER(밸류 패키지 7일), BEYONDTHEVEIL(카마실브의 축복 7일), TOMORROWUNFOLDS(그믐달 비전서 7일), WHISPERSWITHIN(크론석의 축복 3일), FACEWHATREMAINS(희미한 어둠 포식의 기원 5개), THEBALLISCOMING(엘리언의 은총 10개), FINALCOUNTDOWN(가방 슬롯 8칸 확장권) 9종이에요. 26PlayersChoice(프리미엄 의상 상자·아이템 획득 증가 주문서 10개·플로린 비법서 10개)는 2027년 7월 21일 23시 59분까지, RADIANTADVENTURE·26ULTIMATEHAMMER·26CALPHEONSCROLL도 2027년 7월 21일 정기점검 전까지라 서두르지 않아도 됩니다. 12주년 코드 함께걸어온열두해감사합니다(크론석 5,000개 등)는 2027년 1월 31일, 26DREAMFERRICA·26FERRICAEMBLEM은 2027년 2월 3일 정기점검 전까지예요. 입력은 ESC → 모험가 지원센터(F11) → [쿠폰 사용]이고 가문당 1회, 10회 연속으로 틀리면 1시간 동안 막히며 보상은 편지(B)로 들어와요.",
+      "keywords": "검은사막 쿠폰 검은사막 연말 쿠폰 12월 31일 마감 FINALCOUNTDOWN LOSTCHAPTER BEYONDTHEVEIL AWAKENINGAGENT LIGHTUPNIGHT2026 THEBALLISCOMING FACEWHATREMAINS WHISPERSWITHIN TOMORROWUNFOLDS 26PlayersChoice RADIANTADVENTURE 모험가지원센터 펄어비스",
+      "eventDate": "2026-12-25",
+      "eventEnd": "2026-12-31",
+      "eventLabel": "쿠폰 9종 마감",
+      "eventOpen": false,
+      "eventEndTime": "23:59",
+      "couponCodes": [
+        "FINALCOUNTDOWN",
+        "AWAKENINGAGENT",
+        "LOSTCHAPTER",
+        "BEYONDTHEVEIL",
+        "TOMORROWUNFOLDS",
+        "WHISPERSWITHIN",
+        "FACEWHATREMAINS",
+        "THEBALLISCOMING",
+        "LIGHTUPNIGHT2026"
+      ],
+      "platform": [
+        "pc",
+        "mobile"
+      ],
+      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/black_desert.jpg?v=2"
+    },
     {
       "cat": "game",
       "catLabel": "🎮 게임",
@@ -531,57 +637,6 @@
       "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/gwangju_pokemon_fossil.jpg?v=3",
       "meta4Label": "주최·기획",
       "meta4Val": "국립광주과학관 · 포켓몬코리아 (일본 국립과학박물관·포켓몬컴퍼니 기획)"
-    },
-    {
-      "cat": "game",
-      "catLabel": "🎮 게임",
-      "era": "new",
-      "tier": "🎟️ 교환 코드 5종 · 1/27 23:59까지",
-      "badges": [
-        {
-          "text": "교환 코드 5종 공개",
-          "cls": "hot"
-        },
-        {
-          "text": "도로시 : 갓데스 1/1~1/22 픽업",
-          "cls": "free"
-        }
-      ],
-      "scheduleTag": "교환 코드 5종 1/27 23:59까지 · 도로시 : 갓데스 픽업 1/1 00:00~1/22 04:59 · FAIRY TALE'S END 12/31 점검 후~1/21 04:59 · 겨울 이벤트 12/31 04:59 마감",
-      "blogUrl": "https://gamebebe.tistory.com/62",
-      "id": "nikke_new_year",
-      "svg": "nikke2027",
-      "title": "승리의 여신: 니케 신년 방송 — 교환 코드 5종·도로시 갓데스 픽업 (1/27까지)",
-      "hook": "교환 코드 5종 1/27 23:59까지 · 도로시 : 갓데스 1/1 00:00~1/22 04:59 픽업 · FAIRY TALE'S END 12/31~1/21 · 총 115회 이상 모집 · 애장품 4종",
-      "place": "승리의 여신: 니케 (PC · 모바일) · 교환 코드 blablalink.com/cdk",
-      "platform": [
-        "pc",
-        "mobile"
-      ],
-      "meta1Label": "교환 코드",
-      "meta1Val": "DOROTHY2027GIFT·MATIS2027GIFT·EDEN2027GIFT·COUNTERS2027GIFT·GODDESS2027GIFT (5종) · 2027-01-27 23:59까지 · blablalink.com/cdk 또는 인게임 [공지]→[교환 코드]",
-      "meta2Label": "도로시 : 갓데스 픽업",
-      "meta2Val": "2027-01-01 00:00 ~ 01-22 04:59 · 필그림 SSR · 지원형·수냉·버스트 II·SMG 그레이트풀 오즈",
-      "meta3Label": "스토리 이벤트·모집",
-      "meta3Val": "FAIRY TALE'S END 12/31 점검 후 ~ 2027-01-21 04:59 · 새해 혜택 메일·이벤트 합산 총 115회 이상 모집 기회",
-      "meta4Label": "개발·서비스",
-      "meta4Val": "시프트업(SHIFT UP) · 레벨인피니트",
-      "story": "12월 27일 새해 특별 방송에서 교환 코드 5종과 신규 필그림 SSR '도로시 : 갓데스'가 공개됐어요. 코드는 2027년 1월 27일 23:59까지, 픽업은 1월 1일 0시부터 1월 22일 오전 4시 59분까지라, 니케를 조금이라도 붙잡고 있다면 코드만 먼저 넣어도 고급 모집 티켓 10장이 들어옵니다. 방송에서 대놓고 퍼준 보상이라 진짜 놓치면 억울하죠.",
-      "desc": "다섯 코드는 DOROTHY2027GIFT·MATIS2027GIFT·EDEN2027GIFT·COUNTERS2027GIFT·GODDESS2027GIFT이고, 각각 고급 모집 티켓 2장씩과 재료를 줘요. 입력은 blablalink.com/cdk나 게임 로비 [공지]→[교환 코드]에서 하면 되고, 새 풀 보이스 스토리 이벤트 FAIRY TALE'S END는 12월 31일 점검 후부터 2027년 1월 21일 04:59까지 이어집니다. '도로시 : 갓데스'는 지원형·수냉·버스트 II·SMG 그레이트풀 오즈이고 한정 코스튬 「승리의 여신」도 같은 기간 코스튬 픽으로 팔며, 새해 혜택 메일과 이벤트를 합쳐 총 115회 이상 모집 기회가 풀렸어요. 애장품 4종(티아·D·리터·율하) 추가와 신규 콜라보 이벤트 퀘스트도 예고됐고, 겨울 이벤트와 키리 모집은 12월 31일에 끝나며 레이드 러시는 12월 31일부터 1월 27일까지 열려요.",
-      "keywords": "승리의여신 니케 신년방송 새해특별방송 니케쿠폰 교환코드 DOROTHY2027GIFT MATIS2027GIFT EDEN2027GIFT COUNTERS2027GIFT GODDESS2027GIFT 도로시갓데스 도로시 갓데스 픽업 FAIRYTALESEND 애장품 레이드러시 시프트업 레벨인피니트",
-      "eventDate": "2027-01-01",
-      "eventEnd": "2027-01-27",
-      "eventLabel": "도로시 : 갓데스 픽업·교환 코드",
-      "eventOpen": true,
-      "couponCodes": [
-        "DOROTHY2027GIFT",
-        "MATIS2027GIFT",
-        "EDEN2027GIFT",
-        "COUNTERS2027GIFT",
-        "GODDESS2027GIFT"
-      ],
-      "blogCta": "니케 신년 방송 쿠폰·도로시 픽업 글 보기 →",
-      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/nikke_new_year.jpg"
     },
     {
       "cat": "drama",
@@ -3159,57 +3214,6 @@
       "meta4Label": "개발·배급",
       "meta4Val": "호요버스(HoYoverse)",
       "trailerUrl": "https://www.youtube.com/watch?v=QmlpZjYQAak"
-    },
-    {
-      "cat": "game",
-      "catLabel": "🎮 게임",
-      "era": "new",
-      "tier": "🎮 콘솔 12/24",
-      "badges": [
-        {
-          "text": "12/16 PC 업데이트 완료",
-          "cls": "hot"
-        },
-        {
-          "text": "쿠폰 5종",
-          "cls": "free"
-        }
-      ],
-      "scheduleTag": "12/16 PC 업데이트 · 쿠폰 기한 있음",
-      "blogUrl": "https://gamebebe.tistory.com/30",
-      "id": "black_desert",
-      "svg": "blackdesert",
-      "title": "검은사막 — 각성 에이전트 12월 16일 업데이트",
-      "hook": "혼령낫 든 사신이 PC에 상륙, 쿠폰 5종과 콘솔 12/24",
-      "place": "PC · 콘솔(12/24)",
-      "meta1Label": "업데이트",
-      "meta1Val": "12/16(수) PC · 12/24 콘솔",
-      "meta2Label": "신규 각성",
-      "meta2Val": "에이전트 · 혼령낫",
-      "meta3Label": "쿠폰 5종",
-      "meta3Val": "~2027-02-03 / 2027-07-21",
-      "story": "검은 모래와 낫이 만나는 밤. 망자의 혼을 거둬 힘으로 바꾸는 사신이 되어 낫을 휘두르는 근접전과 영혼을 쏘는 원거리를 오가는 각성 에이전트가 12월 16일 정기점검 뒤 PC 본서버에 들어왔어요. 새 클래스를 빨리 키워 보고 싶다면 쿠폰부터 챙겨야 하니, 5종 코드를 넣어 두면 육성 시작이 조금 편해지죠. 다만 크론석 5만 같은 알짜 쿠폰은 2027년 7월 21일까지라 여유가 있습니다.",
-      "desc": "혼령낫으로 근접·원거리를 오가고, '영혼 강탈' 3중첩에서 최대 생명력과 일부 기술이 강해져요. 콘솔은 12/24 적용됐고, 쿠폰은 5종입니다 — RADIANTADVENTURE(크론석 5만 등, ~2027-07-21), 26FERRICAEMBLEM·26DREAMFERRICA(8세대 페리카·환상 오르피스, ~2027-02-03), 16일 추가된 26CALPHEONSCROLL(위대한 모험의 주문서 10)·26ULTIMATEHAMMER(궁극의 망치 선택 상자 5, 둘 다 ~2027-07-21). ESC → 모험가 지원센터(F11)에서 넣고 편지(B)로 받으세요.",
-      "eventDate": "2026-12-24",
-      "eventEnd": "",
-      "eventLabel": "콘솔 업데이트",
-      "eventOpen": false,
-      "keywords": "검은사막 각성 에이전트 쿠폰 사신",
-      "couponCodes": [
-        "RADIANTADVENTURE",
-        "26FERRICAEMBLEM",
-        "26DREAMFERRICA",
-        "26CALPHEONSCROLL",
-        "26ULTIMATEHAMMER"
-      ],
-      "platform": [
-        "pc",
-        "mobile"
-      ],
-      "imageUrl": "https://the0809cokr-ai.github.io/enter-radar/images/black_desert.jpg?v=2",
-      "meta4Label": "개발·배급",
-      "meta4Val": "펄어비스",
-      "trailerUrl": "https://www.youtube.com/watch?v=FDFNOsLqVbI"
     },
     {
       "cat": "game",
