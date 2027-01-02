@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""(구) 오늘뭐봐 런처 아이콘 생성 — v1.3.0부터 핫작 아이콘은 work/hotjak_make_icons.py (v2 — 삼성 One UI 스퀴클 여백 보정).
+"""(구) 오늘뭐봐(v1.1.x) 런처 아이콘 생성 — 지금은 쓰지 않는다.
+
+v1.3.0부터 핫작 아이콘은 유리 프리즘 플레이(tools/make_icon_prism.py — 원본 tools/app-icon-source-prism.png)로
+생성한다. 이 파일은 v1.1.0~v1.1.1 시절 「오늘뭐봐?」 글자 아이콘 기록용으로만 남겨 둔다.
 
 원본: tools/app-icon-source.png (네이버·플레이스토어 프리뷰용 1254px 마스터, 모서리 바깥이 검정)
 원본의 둥근 사각형 바깥 검정 여백을 배경 네이비로 채운 뒤,
